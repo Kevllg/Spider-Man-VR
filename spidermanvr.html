@@ -3,422 +3,1424 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>Spider-Man VR & PC: Manhattan</title>
+<title>Spider-Man VR &amp; PC: Manhattan</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;overflow:hidden;background:#070b14;font-family:'Segoe UI',system-ui,sans-serif;color:#f4f7ff;user-select:none}
 canvas{position:fixed;inset:0;display:block;z-index:1}
-#err{display:none;position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:100;width:min(680px,94vw);background:rgba(160,22,30,.97);border:1px solid #ff9499;border-radius:10px;padding:10px 14px;font-size:13px;line-height:1.4;color:#fff}
-#ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(20,28,48,.82),rgba(5,8,16,.96));z-index:30;padding:12px}
-.card{width:min(540px,94vw);max-height:94vh;overflow:auto;padding:22px 24px;border-radius:16px;background:rgba(12,17,30,.98);border:1px solid rgba(235,50,58,.55);box-shadow:0 24px 60px rgba(0,0,0,.72);text-align:center}
-.badge{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(230,36,41,.22);border:1px solid rgba(230,36,41,.5);color:#ff6b6f;font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:8px}
+#err{display:none;position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:100;width:min(680px,94vw);background:rgba(160,22,30,.95);border:1px solid #ff8c92;border-radius:10px;padding:12px 16px;font-size:13px;line-height:1.4;white-space:pre-wrap}
+#ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(18,26,48,.76),rgba(5,8,16,.93));z-index:20}
+.card{width:min(540px,94vw);max-height:94vh;overflow:auto;padding:22px 24px;border-radius:16px;background:rgba(12,17,30,.98);border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 70px rgba(0,0,0,.65);text-align:center}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(230,36,41,.22);border:1px solid rgba(230,36,41,.5);color:#ff868a;font-size:11px;font-weight:700;letter-spacing:1.2px;margin-bottom:10px}
 h1{margin:0 0 8px;font-size:24px;line-height:1.2}h1 span{color:#ff474d}
-.sub{margin:0 0 14px;color:#b7c4dd;font-size:13px;line-height:1.4}
+.sub{margin:0 0 14px;color:#b7c4dd;font-size:13px;line-height:1.45}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:12px}
-button{border:none;border-radius:10px;padding:11px 18px;font-size:13.5px;font-weight:700;cursor:pointer;pointer-events:auto}
-button:hover{filter:brightness(1.1)}
-#vrBtn{background:linear-gradient(135deg,#e62429,#b81119);color:#fff}
-#pcBtn{background:linear-gradient(135deg,#1d6df2,#1240a0);color:#fff;box-shadow:0 0 0 2px rgba(105,180,255,.6)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;font-size:11.8px;line-height:1.45;color:#d6e0f5}
-.grid h3{margin:0 0 3px;font-size:11px;color:#ff6b6f;text-transform:uppercase}
-#msg{margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,.07);font-size:12.5px;color:#ffd27a;font-weight:600}
-#hud{position:fixed;inset:0;pointer-events:none;z-index:10}
-.box{position:absolute;background:rgba(8,12,22,.82);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:8px 12px;font-size:12px}
-#stats{top:12px;left:12px;display:flex;gap:14px;align-items:center}
-.st{display:flex;flex-direction:column}.sl{font-size:10px;text-transform:uppercase;color:#95a7c7}.sv{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
-#spd{color:#ff5b5f}#alt{color:#5eb0ff}#tok{color:#ffd447}
-#tr{top:12px;right:12px;text-align:right}#dist{font-weight:800;font-size:13.5px}
-#toast{position:fixed;bottom:58px;left:50%;transform:translateX(-50%);z-index:60;pointer-events:none;background:rgba(10,14,24,.92);border:1px solid rgba(255,80,86,.6);border-radius:999px;padding:7px 16px;font-size:12.5px;font-weight:700;max-width:92vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .25s}
-#bar{position:absolute;bottom:10px;left:10px;right:10px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;pointer-events:auto}
-.chip{padding:6px 9px;font-size:11px;border-radius:7px;background:rgba(12,18,32,.9);color:#e6eeff;border:1px solid rgba(255,255,255,.24)}
-.chip.acc{background:rgba(20,62,130,.92);border-color:rgba(94,176,255,.55)}
-#ch{position:absolute;top:50%;left:50%;width:24px;height:24px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(255,255,255,.55)}
-#ch::after{content:'';position:absolute;top:50%;left:50%;width:4px;height:4px;transform:translate(-50%,-50%);border-radius:50%;background:#fff}
-#ch.lk{border-color:#ff474d;transform:translate(-50%,-50%) scale(1.18);box-shadow:0 0 10px rgba(255,71,77,.8)}
-#adist{position:absolute;top:calc(50% + 16px);left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;color:#ffdfdf;text-shadow:0 1px 3px #000}
-#vig{position:fixed;inset:0;pointer-events:none;z-index:8;background:radial-gradient(circle,transparent 50%,rgba(0,0,0,.85) 100%);opacity:0}
-#flash{position:fixed;inset:0;pointer-events:none;z-index:7;box-shadow:inset 0 0 80px rgba(255,255,255,.25);opacity:0}
+button{border:0;border-radius:10px;padding:12px 18px;font-size:14px;font-weight:700;cursor:pointer;transition:.15s transform,.15s opacity}
+button:hover{transform:translateY(-1px)}
+#vrBtn{background:linear-gradient(135deg,#e62429,#a81217);color:#fff;box-shadow:0 8px 24px rgba(230,36,41,.42)}
+#vrBtn:disabled{opacity:.48;cursor:not-allowed;transform:none}
+#pcBtn{background:linear-gradient(135deg,#1d4ed8,#1e3a8a);color:#fff}
+#status{font-size:13px;font-weight:700;color:#4ade80;margin-bottom:10px}
+.keys{text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 14px;font-size:12px;color:#c9d6ee;line-height:1.6}
+#hud{display:none;position:fixed;left:14px;bottom:14px;z-index:10;background:rgba(8,12,24,.72);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:8px 12px;font-size:12px;color:#dbeafe;line-height:1.5;pointer-events:none}
+#cross{display:none;position:fixed;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border:2px solid rgba(255,255,255,.85);border-radius:50%;z-index:10;pointer-events:none}
 </style>
 </head>
 <body>
-<div id="err"></div><div id="vig"></div><div id="flash"></div>
-<div id="toast">3B motor yükleniyor...</div>
-<div id="hud">
-  <div id="stats" class="box">
-    <div class="st"><span class="sl">Hız</span><span class="sv" id="spd">0 km/h</span></div>
-    <div class="st"><span class="sl">Yükseklik</span><span class="sv" id="alt">86m</span></div>
-    <div class="st"><span class="sl">Jeton</span><span class="sv" id="tok">0/30</span></div>
-  </div>
-  <div id="tr" class="box"><div id="dist">MIDTOWN MANHATTAN</div><div id="tLbl">Mod: Gün Batımı (T)</div></div>
-  <div id="ch"></div><div id="adist"></div>
-  <div id="bar">
-    <button type="button" class="chip acc" id="bAv">Avengers Kulesi</button>
-    <button type="button" class="chip acc" id="bLb">Özgürlük Heykeli</button>
-    <button type="button" class="chip" id="bCam">Kamera: 1. Şahıs</button>
-    <button type="button" class="chip" id="bTime">Vakit: Gün Batımı</button>
-    <button type="button" class="chip" id="bGfx">Grafik: Orta</button>
-    <button type="button" class="chip" id="bMute">Ses: Açık</button>
-    <button type="button" class="chip" id="bVig">Vinyet: Açık</button>
-    <button type="button" class="chip" id="bRst">Çatı</button>
+<div id="err"></div>
+<div id="cross"></div>
+<div id="hud">Hız: <b id="sp">0</b> km/s | Yükseklik: <b id="al">0</b> m | Avengers: <b id="av">0</b> m<br>Sol Tık: Ağ At • W/A/S/D: Hareket • Shift: Çek • Boşluk: Zıpla • R: Başlangıç</div>
+<div id="ov">
+  <div class="card">
+    <div class="badge">MANHATTAN WEBXR</div>
+    <h1>Spider-Man <span>VR &amp; PC</span></h1>
+    <p class="sub">3B Spider-Man elleri, titreşimsiz yollar, yükseltilmiş gökdelenler ve iniş pistli Avengers Kulesi ile Quest 3S'te ağ at.</p>
+    <div id="status">Yükleniyor...</div>
+    <div class="row">
+      <button id="vrBtn" disabled>QUEST 3S VR BAŞLAT</button>
+      <button id="pcBtn">PC MODUNDA OYNA</button>
+    </div>
+    <div class="keys">
+      <b>El Takibi:</b> İşaret + serçe parmak açık (<b>Thwip</b>) = ağ at • Yumruk = hızlan/çek • Açık el = bırak<br>
+      <b>Kontrolcü:</b> Tetik = ağ at • Kavrama (Grip) = çek/yumruk • Sol çubuk = hareket • Sağ çubuk = dönüş<br>
+      <b>PC:</b> Fare sürükle/kilitle = bak • Sol tık basılı tut = ağ at • Shift = çek • R = Avengers karşısına dön
+    </div>
   </div>
 </div>
-<div id="ov"><div class="card">
-  <div class="badge">Quest 3S WebXR + PC</div>
-  <h1><span>Spider-Man VR &amp; PC:</span><br>Manhattan Open World</h1>
-  <p class="sub">Avengers Kulesi, Empire State, One WTC, Chrysler, brownstone evler, Central Park, vapurlar, trafik ve Özgürlük Heykeli.</p>
-  <div class="row">
-    <button type="button" id="pcBtn">PC'de Başlat (Fare + WASD)</button>
-    <button type="button" id="vrBtn">QUEST 3S VR BAŞLAT</button>
-  </div>
-  <div class="grid">
-    <div><h3>VR (Quest 3S)</h3>• <b>Thwip:</b> Ağ at<br>• <b>Yumruk + Çek:</b> Fırlat<br>• <b>Çift Yumruk:</b> Mega Boost<br>• <b>Açık El:</b> Bırak • Tetik/Grip</div>
-    <div><h3>PC Kontrolleri</h3>• <b>Sol/Sağ Tık:</b> Ağ at &amp; sallan<br>• <b>E / Q:</b> Çek (Çift=Mega)<br>• <b>WASD / Shift / Space:</b> Hareket<br>• <b>Sürükle/Ok:</b> Bak • <b>V:</b> Kamera</div>
-  </div>
-  <div id="msg">3B motor yükleniyor (1/3)...</div>
-</div></div>
-<script>
-(function(){
-'use strict';
-var ready=false,autoPc=false;
-var errEl=document.getElementById('err'),msgEl=document.getElementById('msg'),toastEl=document.getElementById('toast');
-function setMsg(t,c){msgEl.textContent=t;msgEl.style.color=c||'#ffd27a';}
-function showErr(m){errEl.style.display='block';errEl.textContent='Hata: '+m;setMsg('Hata: '+m,'#ff8a8f');toastEl.textContent='Hata: '+m;toastEl.style.opacity='1';}
-window.addEventListener('error',function(e){if(e&&e.message)showErr(e.message);});
-window.addEventListener('unhandledrejection',function(e){showErr(e&&e.reason?(e.reason.message||String(e.reason)):'Promise hatası');});
-document.getElementById('pcBtn').addEventListener('click',function(){if(!ready){autoPc=true;setMsg('Motor yükleniyor, bitince otomatik açılacak...','#7cf29c');}});
-document.getElementById('vrBtn').addEventListener('click',function(){if(!ready)setMsg('Motor henüz yüklenmedi, birkaç saniye bekle.','#ffd27a');});
 
-var CDNS=[
-  'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
-  'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js',
-  'https://unpkg.com/three@0.128.0/build/three.min.js'
-];
-function loadThree(i){
-  if(window.THREE){boot(window.THREE);return;}
-  if(i>=CDNS.length){showErr('Three.js yüklenemedi. İnternet bağlantını veya reklam engelleyici/güvenlik duvarını kontrol edip Ctrl+F5 yap.');return;}
-  setMsg('3B motor yükleniyor ('+(i+1)+'/'+CDNS.length+')...');
-  var s=document.createElement('script'),done=false;
-  var tm=setTimeout(function(){if(done)return;done=true;s.onload=s.onerror=null;if(s.parentNode)s.parentNode.removeChild(s);loadThree(i+1);},5500);
-  s.src=CDNS[i];s.async=true;
-  s.onload=function(){if(done)return;done=true;clearTimeout(tm);if(window.THREE)boot(window.THREE);else loadThree(i+1);};
-  s.onerror=function(){if(done)return;done=true;clearTimeout(tm);if(s.parentNode)s.parentNode.removeChild(s);loadThree(i+1);};
-  document.head.appendChild(s);
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const errEl = document.getElementById('err');
+const statusEl = document.getElementById('status');
+const vrBtn = document.getElementById('vrBtn');
+const pcBtn = document.getElementById('pcBtn');
+const ovEl = document.getElementById('ov');
+const hudEl = document.getElementById('hud');
+const crossEl = document.getElementById('cross');
+const spEl = document.getElementById('sp');
+const alEl = document.getElementById('al');
+const avEl = document.getElementById('av');
+
+function showErr(e) {
+  errEl.style.display = 'block';
+  errEl.textContent = 'Hata: ' + (e && e.message ? e.message : String(e));
 }
-function srgb(T,t){if('sRGBEncoding' in T)t.encoding=T.sRGBEncoding;}
-function boot(T){try{init(T);}catch(e){showErr(e&&e.message?e.message:String(e));}}
+window.addEventListener('error', (ev) => showErr(ev.message || ev.error));
+window.addEventListener('unhandledrejection', (ev) => showErr(ev.reason));
 
-function init(THREE){
-  var UP=new THREE.Vector3(0,1,0),ZA=new THREE.Vector3(0,0,1);
-  var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
-  var seed=20261231;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
-  var rR=function(a,b){return a+rnd()*(b-a);},pk=function(a){return a[Math.floor(rnd()*a.length)];};
-  var $=function(id){return document.getElementById(id);};
-  var ui={ov:$('ov'),vr:$('vrBtn'),pc:$('pcBtn'),msg:$('msg'),spd:$('spd'),alt:$('alt'),tok:$('tok'),dist:$('dist'),tLbl:$('tLbl'),toast:$('toast'),ch:$('ch'),adist:$('adist'),vig:$('vig'),flash:$('flash'),bAv:$('bAv'),bLb:$('bLb'),bCam:$('bCam'),bTime:$('bTime'),bGfx:$('bGfx'),bMute:$('bMute'),bVig:$('bVig'),bRst:$('bRst')};
-  var tTimer=0;function toast(m,d){ui.toast.textContent=m;ui.toast.style.opacity='1';tTimer=d===undefined?2.4:d;}
+try {
+  // === SAHNE & RENDERER (Zero Z-Fighting için optimum near/far) ===
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0c1730);
+  scene.fog = new THREE.FogExp2(0x162440, 0.00115);
 
-  var sfx={ctx:null,nb:null,wg:null,wf:null,muted:false,ok:false,
-    init:function(){if(this.ok){if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume().catch(function(){});return;}
-      try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;this.ctx=new AC();var sr=this.ctx.sampleRate;
-      this.nb=this.ctx.createBuffer(1,sr*2,sr);var d=this.nb.getChannelData(0),l=0;
-      for(var i=0;i<d.length;i++){var w=Math.random()*2-1;l=(l+.04*w)/1.04;d[i]=w*.6+l*1.4;}
-      var ws=this.ctx.createBufferSource();ws.buffer=this.nb;ws.loop=true;
-      this.wf=this.ctx.createBiquadFilter();this.wf.type='bandpass';this.wf.frequency.value=260;this.wf.Q.value=.85;
-      this.wg=this.ctx.createGain();this.wg.gain.value=0;ws.connect(this.wf);this.wf.connect(this.wg);this.wg.connect(this.ctx.destination);ws.start();this.ok=true;}catch(e){}},
-    mute:function(m){this.muted=m;if(this.wg&&this.ctx)this.wg.gain.setTargetAtTime(0,this.ctx.currentTime,.05);},
-    wind:function(sp){if(!this.ok||this.muted)return;var t=this.ctx.currentTime,n=clamp((sp-8)/52,0,1);this.wg.gain.setTargetAtTime(n*.2,t,.08);this.wf.frequency.setTargetAtTime(220+n*1600,t,.08);},
-    thwip:function(){if(!this.ok||this.muted)return;var t=this.ctx.currentTime,s=this.ctx.createBufferSource();s.buffer=this.nb;var bp=this.ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.setValueAtTime(3400,t);bp.frequency.exponentialRampToValueAtTime(750,t+.14);bp.Q.value=2.2;var g=this.ctx.createGain();g.gain.setValueAtTime(.38,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);s.connect(bp);bp.connect(g);g.connect(this.ctx.destination);s.start(t);s.stop(t+.18);},
-    rel:function(){if(!this.ok||this.muted)return;var t=this.ctx.currentTime,s=this.ctx.createBufferSource();s.buffer=this.nb;var hp=this.ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=1400;var g=this.ctx.createGain();g.gain.setValueAtTime(.11,t);g.gain.exponentialRampToValueAtTime(.001,t+.08);s.connect(hp);hp.connect(g);g.connect(this.ctx.destination);s.start(t);s.stop(t+.09);},
-    boost:function(mg){if(!this.ok||this.muted)return;var t=this.ctx.currentTime,o=this.ctx.createOscillator();o.type=mg?'sawtooth':'sine';o.frequency.setValueAtTime(mg?120:160,t);o.frequency.exponentialRampToValueAtTime(mg?520:340,t+.26);var g=this.ctx.createGain();g.gain.setValueAtTime(mg?.18:.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.connect(g);g.connect(this.ctx.destination);o.start(t);o.stop(t+.34);},
-    land:function(k){if(!this.ok||this.muted)return;var t=this.ctx.currentTime,o=this.ctx.createOscillator();o.type='sine';o.frequency.setValueAtTime(115,t);o.frequency.exponentialRampToValueAtTime(34,t+.15);var g=this.ctx.createGain();g.gain.setValueAtTime(clamp(k,.1,1)*.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g);g.connect(this.ctx.destination);o.start(t);o.stop(t+.19);},
-    tok:function(cb){if(!this.ok||this.muted)return;var s=this,t=this.ctx.currentTime,b=523.25*Math.pow(1.06,Math.min(cb,10));[1,1.25,1.5].forEach(function(m,i){var o=s.ctx.createOscillator();o.type='triangle';o.frequency.setValueAtTime(b*m,t+i*.055);var g=s.ctx.createGain();g.gain.setValueAtTime(.13,t+i*.055);g.gain.exponentialRampToValueAtTime(.001,t+i*.055+.26);o.connect(g);g.connect(s.ctx.destination);o.start(t+i*.055);o.stop(t+i*.055+.28);});}
-  };
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  renderer.xr.enabled = true;
+  document.body.appendChild(renderer.domElement);
 
-  function mkTex(w,h,fn,rx,ry){var c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx||1,ry||1);srgb(THREE,t);return t;}
-  function mkFacade(cf){
-    var cD=document.createElement('canvas'),cE=document.createElement('canvas');cD.width=cE.width=256;cD.height=cE.height=512;
-    var d=cD.getContext('2d'),e=cE.getContext('2d');d.fillStyle=cf.b;d.fillRect(0,0,256,512);e.fillStyle='#000';e.fillRect(0,0,256,512);
-    for(var ly=0;ly<512;ly+=cf.rh){d.fillStyle=cf.lg;d.fillRect(0,ly,256,cf.lh);}
-    for(var y=cf.lh+3;y<508;y+=cf.rh)for(var x=7;x<248;x+=cf.cw){
-      if(rnd()<cf.lc){var col=rnd()<cf.wc?(rnd()<.5?'#ffd88a':'#ffebb5'):(rnd()<.5?'#b3dcff':'#d6f0ff');d.fillStyle=e.fillStyle=col;d.fillRect(x,y,cf.ww,cf.wh);e.fillRect(x,y,cf.ww,cf.wh);}
-      else{d.fillStyle=cf.dw;d.fillRect(x,y,cf.ww,cf.wh);}
+  const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.2, 1800);
+  const rig = new THREE.Group();
+  rig.add(camera);
+  scene.add(rig);
+
+  // Gökyüzü Kubbesi (Alacakaranlık Manhattan)
+  const skyCanvas = document.createElement('canvas');
+  skyCanvas.width = 4; skyCanvas.height = 512;
+  const sctx = skyCanvas.getContext('2d');
+  const sg = sctx.createLinearGradient(0, 0, 0, 512);
+  sg.addColorStop(0.0, '#070f24');
+  sg.addColorStop(0.36, '#142b52');
+  sg.addColorStop(0.56, '#36507d');
+  sg.addColorStop(0.68, '#b56e54');
+  sg.addColorStop(0.76, '#43314a');
+  sg.addColorStop(1.0, '#0b1224');
+  sctx.fillStyle = sg;
+  sctx.fillRect(0, 0, 4, 512);
+  const skyTex = new THREE.CanvasTexture(skyCanvas);
+  skyTex.colorSpace = THREE.SRGBColorSpace;
+  scene.add(new THREE.Mesh(
+    new THREE.SphereGeometry(1450, 24, 16),
+    new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false, depthWrite: false })
+  ));
+
+  // Işıklandırma (Shadow-acne olmadan temiz, hızlı 72/90Hz VR aydınlatma)
+  scene.add(new THREE.HemisphereLight(0x88b4ff, 0x26293a, 1.05));
+  const sun = new THREE.DirectionalLight(0xffcf9e, 1.7);
+  sun.position.set(190, 290, 210);
+  scene.add(sun);
+  const rim = new THREE.DirectionalLight(0x4ea3ff, 0.85);
+  rim.position.set(-220, 140, -180);
+  scene.add(rim);
+
+  // === YARDIMCI DOKU ÜRETİCİLERİ ===
+  function makeRoadTileTexture() {
+    const c = document.createElement('canvas');
+    c.width = c.height = 1024;
+    const x = c.getContext('2d');
+    x.fillStyle = '#20242c';
+    x.fillRect(0, 0, 1024, 1024);
+    for (let i = 0; i < 6500; i++) {
+      const px = Math.random() * 1024, py = Math.random() * 1024;
+      const v = 28 + Math.floor(Math.random() * 20);
+      x.fillStyle = `rgb(${v},${v + 2},${v + 6})`;
+      x.fillRect(px, py, 2, 2);
     }
-    var m=new THREE.CanvasTexture(cD),em=new THREE.CanvasTexture(cE);m.wrapS=m.wrapT=em.wrapS=em.wrapT=THREE.RepeatWrapping;m.repeat.set(1,cf.ry||2);em.repeat.set(1,cf.ry||2);srgb(THREE,m);srgb(THREE,em);return{map:m,em:em};
-  }
-  var suitTex=mkTex(256,256,function(c,w,h){c.fillStyle='#d11c25';c.fillRect(0,0,w,h);c.fillStyle='#14388c';c.fillRect(0,h-36,w,36);c.strokeStyle='#111';c.lineWidth=3;for(var i=0;i<=8;i++){c.beginPath();c.moveTo(w/8*i,0);c.lineTo(w/8*i,h-36);c.stroke();c.beginPath();c.moveTo(0,(h-36)/8*i);c.lineTo(w,(h-36)/8*i);c.stroke();}});
-  var embTex=mkTex(128,128,function(c,w,h){c.fillStyle='#c81922';c.fillRect(0,0,w,h);c.fillStyle=c.strokeStyle='#111';c.lineWidth=6;c.beginPath();c.ellipse(64,70,11,18,0,0,Math.PI*2);c.fill();[-1,1].forEach(function(s){[[-14,-28,-28,-46],[-22,-10,-44,-22],[-22,8,-44,24],[-16,20,-34,44]].forEach(function(a){c.beginPath();c.moveTo(64,64);c.quadraticCurveTo(64+s*a[0],64+a[1],64+s*a[2],64+a[3]);c.stroke();});});});
-  var roadTex=mkTex(256,256,function(c,w,h){var R=36;c.fillStyle='#262b34';c.fillRect(0,0,w,h);c.fillStyle='#8b919c';c.fillRect(R,R,w-R*2,h-R*2);c.fillStyle='#6c727c';c.fillRect(R+14,R+14,w-(R+14)*2,h-(R+14)*2);c.fillStyle='#eab32b';c.fillRect(2,R+12,2,h-R*2-24);c.fillRect(w-4,R+12,2,h-R*2-24);c.fillRect(R+12,2,w-R*2-24,2);c.fillRect(R+12,h-4,w-R*2-24,2);},12,18);
-  var waterTex=mkTex(128,128,function(c,w,h){c.fillStyle='#15446b';c.fillRect(0,0,w,h);for(var i=0;i<220;i++){c.fillStyle=i%3?'rgba(8,30,56,.28)':'rgba(165,220,255,.22)';c.fillRect(rnd()*w,rnd()*h,12+rnd()*20,2);}},34,34);
-  var splatTex=mkTex(128,128,function(c){c.clearRect(0,0,128,128);c.strokeStyle='#fff';for(var i=0;i<10;i++){var a=i/10*Math.PI*2;c.lineWidth=4;c.beginPath();c.moveTo(64,64);c.lineTo(64+Math.cos(a)*54,64+Math.sin(a)*54);c.stroke();}[18,34,48].forEach(function(r){c.lineWidth=2.5;c.beginPath();c.arc(64,64,r,0,Math.PI*2);c.stroke();});});
-  var aLogoTex=(function(){var c=document.createElement('canvas');c.width=c.height=256;var x=c.getContext('2d');x.strokeStyle='#45f3ff';x.lineWidth=18;x.beginPath();x.arc(128,128,88,.25,Math.PI*1.92);x.stroke();x.fillStyle='#45f3ff';x.beginPath();x.moveTo(135,28);x.lineTo(159,28);x.lineTo(159,214);x.lineTo(130,214);x.lineTo(130,106);x.lineTo(74,222);x.lineTo(45,222);x.closePath();x.fill();x.fillStyle='#e8fbff';x.fillRect(96,144,86,14);var t=new THREE.CanvasTexture(c);srgb(THREE,t);return t;})();
-
-  var scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0xe29268,.00072);
-  var rig=new THREE.Group();scene.add(rig);
-  var cam=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.08,3600);cam.position.set(0,1.65,0);rig.add(cam);
-  var renderer;try{renderer=new THREE.WebGLRenderer({antialias:true});}catch(e){renderer=new THREE.WebGLRenderer({antialias:false});}
-  if('sRGBEncoding' in THREE&&'outputEncoding' in renderer)renderer.outputEncoding=THREE.sRGBEncoding;
-  renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25));
-  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
-  if(renderer.xr)renderer.xr.enabled=true;document.body.appendChild(renderer.domElement);
-
-  var skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:{uT:{value:new THREE.Color(0x1f3a6e)},uM:{value:new THREE.Color(0xc96d5c)},uH:{value:new THREE.Color(0xffbe7d)},uS:{value:new THREE.Vector3(-.6,.24,-.76).normalize()},uSC:{value:new THREE.Color(0xffe7b3)}},vertexShader:'varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',fragmentShader:'uniform vec3 uT,uM,uH,uS,uSC;varying vec3 vW;void main(){vec3 d=normalize(vW);float h=clamp(d.y,0.,1.);vec3 c=mix(uH,uM,smoothstep(0.,.28,h));c=mix(c,uT,smoothstep(.22,.85,h));float sd=max(dot(d,uS),0.);c+=uSC*pow(sd,18.)*.45+vec3(1.,.96,.85)*smoothstep(.9965,.9992,sd)*1.3;gl_FragColor=vec4(c,1.);}'});
-  var sky=new THREE.Mesh(new THREE.SphereGeometry(3100,20,12),skyMat);scene.add(sky);
-  var hemi=new THREE.HemisphereLight(0xffd7b5,0x26324a,.96);scene.add(hemi);
-  var sun=new THREE.DirectionalLight(0xffbc80,1.9);sun.position.set(-480,260,-560);scene.add(sun);
-  var clouds=new THREE.Group(),clMat=new THREE.MeshLambertMaterial({color:0xffe4d0,transparent:true,opacity:.54}),clGeo=new THREE.IcosahedronGeometry(1,1);
-  for(var ci=0;ci<28;ci++){var cm=new THREE.Mesh(clGeo,clMat);cm.scale.set(rR(55,110),rR(14,26),rR(40,80));cm.position.set(rR(-1400,1400),rR(340,540),rR(-1400,1400));clouds.add(cm);}scene.add(clouds);
-
-  var BS=96,HX=576,HZ=864,LX=-180,LZ=1140,AX=-2*BS,AZ=2*BS,SX=0,SZ=3*BS,SY=86;
-  var cols=[],bMats=[],beacons=[],cars=[],boats=[],tokens=[];
-  function addCol(x1,y1,z1,x2,y2,z2){cols.push({x1:x1,y1:y1,z1:z1,x2:x2,y2:y2,z2:z2,cx:(x1+x2)*.5,cz:(z1+z2)*.5,hx:(x2-x1)*.5,hz:(z2-z1)*.5});}
-  var fSpecs=[
-    {b:'#1a3858',lg:'#29517a',lh:5,rh:20,cw:20,ww:16,wh:13,dw:'#0e2033',lc:.44,wc:.25,r:.2,m:.72,ry:3},
-    {b:'#242934',lg:'#394050',lh:6,rh:24,cw:24,ww:16,wh:14,dw:'#10141c',lc:.38,wc:.6,r:.45,m:.35,ry:2},
-    {b:'#7e3b2e',lg:'#9e5846',lh:7,rh:26,cw:28,ww:13,wh:15,dw:'#1e1c24',lc:.52,wc:.9,r:.85,m:.05,ry:2},
-    {b:'#b09e82',lg:'#cabca4',lh:7,rh:24,cw:24,ww:12,wh:15,dw:'#232833',lc:.4,wc:.8,r:.7,m:.1,ry:2},
-    {b:'#8c6248',lg:'#aa8368',lh:8,rh:34,cw:36,ww:16,wh:20,dw:'#1a1e26',lc:.55,wc:.92,r:.86,m:.04,ry:1},
-    {b:'#6f7378',lg:'#8d9299',lh:7,rh:28,cw:26,ww:14,wh:14,dw:'#1c222a',lc:.42,wc:.75,r:.8,m:.08,ry:2}
-  ];
-  var tMats=fSpecs.map(function(s){var p=mkFacade(s),m=new THREE.MeshStandardMaterial({map:p.map,emissive:0xffffff,emissiveMap:p.em,emissiveIntensity:.55,roughness:s.r,metalness:s.m});bMats.push(m);return m;});
-  var wMat=new THREE.MeshStandardMaterial({map:waterTex,color:0x2c6d99,roughness:.16,metalness:.58});
-  var ocean=new THREE.Mesh(new THREE.PlaneGeometry(6600,6600),wMat);ocean.rotation.x=-Math.PI/2;ocean.position.y=-2.2;scene.add(ocean);
-  roadTex.offset.set(.5,.5);
-  var road=new THREE.Mesh(new THREE.PlaneGeometry(HX*2,HZ*2),new THREE.MeshStandardMaterial({map:roadTex,roughness:.88}));road.rotation.x=-Math.PI/2;scene.add(road);
-  var wall=new THREE.Mesh(new THREE.BoxGeometry(HX*2+8,3.6,HZ*2+8),new THREE.MeshStandardMaterial({color:0x5c6470,roughness:.9}));wall.position.y=-1.84;scene.add(wall);
-
-  var tD=[[],[],[],[],[],[]],trD=[],spD=[],tkD=[],lfD=[];
-  function pi(a,x,y,z,sx,sy,sz,c){a.push({x:x,y:y,z:z,sx:sx,sy:sy,sz:sz,c:c===undefined?0xffffff:c});}
-  var bGeo=new THREE.SphereGeometry(.95,6,6),bMat=new THREE.MeshBasicMaterial({color:0xff2b38});
-  function addBeacon(x,y,z){var m=new THREE.Mesh(bGeo,bMat);m.position.set(x,y,z);scene.add(m);beacons.push({m:m,p:rnd()*6.28});}
-  function addB(x,z,w,h,d,st,c,det){
-    pi(tD[st],x,h*.5,z,w,h,d,c);addCol(x-w*.5,0,z-d*.5,x+w*.5,h,z+d*.5);pi(trD,x,h+.45,z,w+.8,.9,d+.8,0x3b4048);
-    if(h>92&&rnd()<.6){var w2=w*rR(.56,.75),d2=d*rR(.56,.75),h2=rR(18,Math.min(50,h*.34));pi(tD[st],x,h+h2*.5,z,w2,h2,d2,c);addCol(x-w2*.5,h,z-d2*.5,x+w2*.5,h+h2,z+d2*.5);if(det&&rnd()<.55){var sh=rR(18,40);pi(spD,x,h+h2+sh*.5,z,.65,sh,.65,0xcad3df);addBeacon(x,h+h2+sh+.8,z);}}
-  }
-  var bPal=[0xb07655,0x8f4e3d,0xc9b091,0x7c5a44,0x9c6e58];
-  function addBS(bx,bz){[-14,14].forEach(function(rz){[-19.5,-6.5,6.5,19.5].forEach(function(ox){var hx=bx+ox,hz=bz+rz,h=rR(12.5,18.5);pi(tD[4],hx,h*.5,hz,12.2,h,20.5,pk(bPal));pi(trD,hx,h+.5,hz,12.6,1,21,0x3a322c);addCol(hx-6.1,0,hz-10.25,hx+6.1,h,hz+10.25);});});}
-
-  var pkG=new THREE.Mesh(new THREE.BoxGeometry(260,.36,452),new THREE.MeshStandardMaterial({color:0x3c7132,roughness:.96}));pkG.position.set(0,.18,-192);scene.add(pkG);
-  var pd=new THREE.Mesh(new THREE.CircleGeometry(48,24),new THREE.MeshStandardMaterial({color:0x226891,roughness:.14,metalness:.65}));pd.rotation.x=-Math.PI/2;pd.scale.set(1.15,1.8,1);pd.position.set(0,.39,-205);scene.add(pd);
-  for(var ti=0;ti<120;ti++){var tx=rR(-118,118),tz=rR(-404,20);if(Math.pow(tx/58,2)+Math.pow((tz+205)/92,2)<1)continue;var th=rR(6.5,14);pi(tkD,tx,th*.35,tz,1,th*.7,1,0x5c3d28);pi(lfD,tx,th*.85,tz,rR(4.8,7.4),rR(4.5,6.6),rR(4.8,7.4),pk([0x36752a,0x4b8a32,0x8f7d32]));}
-
-  for(var gx=-5;gx<=5;gx++)for(var gz=-8;gz<=8;gz++){
-    if((gx>=-1&&gx<=1&&gz>=-4&&gz<=0)||(gx===0&&(gz===1||gz===2||gz===3))||(gx===-2&&gz===2)||(gx===2&&gz===3)||(gx===-1&&gz===6)||(gx===2&&gz===1))continue;
-    var bx=gx*BS,bz=gz*BS,fin=gz>=5,mid=gz>=1&&gz<=4&&Math.abs(gx)<=3,vil=gz<=-5||(Math.abs(gx)>=4&&gz>=-3&&gz<=3);
-    if(vil&&rnd()<.42)addBS(bx,bz);
-    else if(rnd()<.55&&!fin){var sX=rnd()<.5;for(var b=0;b<2;b++){var sd=b?1:-1,st=pk(mid?[0,1,2,3,5]:[2,3,5]);addB(sX?bx+sd*14.5:bx,sX?bz:bz+sd*14.5,sX?25:rR(44,54),mid?rR(42,118):rR(24,68),sX?rR(44,54):25,st,st<=1?0xe4effc:0xf4e3d4,true);}}
-    else{var st2=fin?pk([0,1,3]):(mid?pk([0,1,3,5]):pk([2,3,5]));addB(bx,bz,rR(42,54),fin?rR(85,185):(mid?rR(75,165):rR(36,95)),rR(42,54),st2,st2<=1?0xd9e8f5:0xeed9c7,true);}
-  }
-  addB(SX,SZ,48,SY,48,0,0xebf2fc,false);
-  var heli=new THREE.Mesh(new THREE.RingGeometry(10,12,28),new THREE.MeshBasicMaterial({color:0xff444a,side:THREE.DoubleSide}));heli.rotation.x=-Math.PI/2;heli.position.set(SX,SY+.15,SZ);scene.add(heli);
-
-  // Avengers Kulesi
-  (function(){
-    var gM=new THREE.MeshStandardMaterial({color:0x6baee6,map:tMats[0].map,emissiveMap:tMats[0].emissiveMap,emissive:0x60cbff,emissiveIntensity:.62,metalness:.85,roughness:.14}),stM=new THREE.MeshStandardMaterial({color:0xd0d8e4,metalness:.88,roughness:.22}),gl=new THREE.MeshBasicMaterial({color:0x45f3ff});bMats.push(gM);
-    var sh=new THREE.Mesh(new THREE.BoxGeometry(54,185,52),gM);sh.position.set(AX,92.5,AZ);scene.add(sh);addCol(AX-27,0,AZ-26,AX+27,185,AZ+26);
-    var pd=new THREE.Mesh(new THREE.BoxGeometry(42,6,38),stM);pd.position.set(AX+18,188,AZ);scene.add(pd);addCol(AX-3,185,AZ-19,AX+39,191,AZ+19);
-    var pr=new THREE.Mesh(new THREE.RingGeometry(11,13.5,28),gl);pr.rotation.x=-Math.PI/2;pr.position.set(AX+24,191.2,AZ);scene.add(pr);
-    var up=new THREE.Mesh(new THREE.BoxGeometry(22,92,46),gM);up.position.set(AX-13,232,AZ);scene.add(up);addCol(AX-24,185,AZ-23,AX-2,278,AZ+23);
-    var cp=new THREE.Mesh(new THREE.CylinderGeometry(8,22,28,4),gM);cp.rotation.y=Math.PI/4;cp.position.set(AX-12,288,AZ);scene.add(cp);addBeacon(AX-12,304,AZ);
-    var lM=new THREE.MeshBasicMaterial({map:aLogoTex,transparent:true,side:THREE.DoubleSide});
-    var lf=new THREE.Mesh(new THREE.PlaneGeometry(34,34),lM);lf.position.set(AX+1.5,228,AZ+24.5);scene.add(lf);
-    var lb=new THREE.Mesh(new THREE.PlaneGeometry(34,34),lM);lb.position.set(AX+1.5,228,AZ-24.5);lb.rotation.y=Math.PI;scene.add(lb);
-  })();
-  // Empire State + One WTC + Chrysler
-  (function(){var ex=2*BS,ez=3*BS;[[54,115,54,57.5],[40,62,40,146],[28,48,28,201],[18,26,18,238]].forEach(function(a){var m=new THREE.Mesh(new THREE.BoxGeometry(a[0],a[1],a[2]),tMats[3]);m.position.set(ex,a[3],ez);scene.add(m);addCol(ex-a[0]/2,a[3]-a[1]/2,ez-a[2]/2,ex+a[0]/2,a[3]+a[1]/2,ez+a[2]/2);});var cr=new THREE.Mesh(new THREE.CylinderGeometry(3.5,9,26,12),new THREE.MeshStandardMaterial({color:0xffe4aa,emissive:0xffa64d,emissiveIntensity:.7}));cr.position.set(ex,264,ez);scene.add(cr);var sp=new THREE.Mesh(new THREE.CylinderGeometry(.4,2,58,8),new THREE.MeshStandardMaterial({color:0xe6edf5}));sp.position.set(ex,304,ez);scene.add(sp);addBeacon(ex,334,ez);})();
-  (function(){var wx=-BS,wz=6*BS;var b=new THREE.Mesh(new THREE.BoxGeometry(52,62,52),tMats[0]);b.position.set(wx,31,wz);scene.add(b);addCol(wx-26,0,wz-26,wx+26,62,wz+26);var t=new THREE.Mesh(new THREE.CylinderGeometry(16,36,205,8),tMats[0]);t.position.set(wx,164.5,wz);scene.add(t);addCol(wx-24,62,wz-24,wx+24,267,wz+24);var sp=new THREE.Mesh(new THREE.CylinderGeometry(.4,2,70,8),new THREE.MeshStandardMaterial({color:0xe8f2ff,emissive:0x6ec5ff,emissiveIntensity:.45}));sp.position.set(wx,302,wz);scene.add(sp);addBeacon(wx,338,wz);})();
-  (function(){var cx=2*BS,cz=BS;var b=new THREE.Mesh(new THREE.BoxGeometry(46,175,46),tMats[3]);b.position.set(cx,87.5,cz);scene.add(b);addCol(cx-23,0,cz-23,cx+23,175,cz+23);var mM=new THREE.MeshStandardMaterial({color:0xe4eaf2,emissive:0xfff0cc,emissiveIntensity:.35,metalness:.9});for(var i=0;i<4;i++){var d=new THREE.Mesh(new THREE.SphereGeometry(22-i*4,12,8,0,Math.PI*2,0,Math.PI/2),mM);d.position.set(cx,174+i*10,cz);scene.add(d);}addBeacon(cx,220,cz);})();
-
-  // Özgürlük Heykeli
-  var flame=(function(){
-    var sM=new THREE.MeshStandardMaterial({color:0xb7b2a6,roughness:.88}),cM=new THREE.MeshStandardMaterial({color:0x59ad93,roughness:.48,metalness:.25}),gM=new THREE.MeshStandardMaterial({color:0xf7c948,emissive:0xd98a00,emissiveIntensity:.55});
-    var isl=new THREE.Mesh(new THREE.CylinderGeometry(58,63,4.2,14),sM);isl.position.set(LX,-.4,LZ);scene.add(isl);
-    var lw=new THREE.Mesh(new THREE.CylinderGeometry(52,53,.5,14),new THREE.MeshStandardMaterial({color:0x3f7b38}));lw.position.set(LX,1.75,LZ);scene.add(lw);addCol(LX-48,0,LZ-48,LX+48,2,LZ+48);
-    var pb=new THREE.Mesh(new THREE.BoxGeometry(34,8,34),sM);pb.position.set(LX,6,LZ);scene.add(pb);var ps=new THREE.Mesh(new THREE.BoxGeometry(16,38,16),sM);ps.position.set(LX,29,LZ);scene.add(ps);addCol(LX-10,2,LZ-10,LX+10,49,LZ+10);
-    var st=new THREE.Group();st.position.set(LX,49,LZ);st.rotation.y=Math.PI;scene.add(st);
-    var sk=new THREE.Mesh(new THREE.CylinderGeometry(4.2,7.6,32,10),cM);sk.position.y=16;st.add(sk);
-    var hd=new THREE.Mesh(new THREE.SphereGeometry(2.7,12,12),cM);hd.position.set(0,35.5,0);st.add(hd);
-    for(var s=0;s<7;s++){var a=-1.25+s/6*2.5,sp=new THREE.Mesh(new THREE.ConeGeometry(.45,4.8,6),cM);sp.position.set(Math.sin(a)*4.2,39+Math.cos(a),Math.cos(a)*1.4);sp.rotation.z=-a;st.add(sp);}
-    var ar=new THREE.Mesh(new THREE.CylinderGeometry(1.4,1.1,16,8),cM);ar.position.set(5.4,40,1.5);ar.rotation.z=-.2;st.add(ar);
-    var tb=new THREE.Mesh(new THREE.CylinderGeometry(2.1,1.2,1.8,10),gM);tb.position.set(7.2,49,2.2);st.add(tb);
-    var fl=new THREE.Mesh(new THREE.ConeGeometry(1.6,5.4,8),new THREE.MeshBasicMaterial({color:0xffd046}));fl.position.set(7.2,52.5,2.2);st.add(fl);return fl;
-  })();
-
-  function bInst(geo,mat,arr){if(!arr.length)return null;var m=new THREE.InstancedMesh(geo,mat,arr.length),d=new THREE.Object3D(),c=new THREE.Color();arr.forEach(function(it,i){d.position.set(it.x,it.y,it.z);d.scale.set(it.sx,it.sy,it.sz);d.updateMatrix();m.setMatrixAt(i,d.matrix);c.setHex(it.c);m.setColorAt(i,c);});m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;m.frustumCulled=false;scene.add(m);return m;}
-  var uB=new THREE.BoxGeometry(1,1,1),uC=new THREE.CylinderGeometry(.5,.5,1,8);
-  tD.forEach(function(l,i){bInst(uB,tMats[i],l);});
-  var trM=bInst(uB,new THREE.MeshStandardMaterial({color:0xffffff,roughness:.78}),trD);
-  bInst(uC,new THREE.MeshStandardMaterial({color:0xd0d8e4,metalness:.8}),spD);
-  bInst(uC,new THREE.MeshStandardMaterial({color:0x70513b}),tkD);
-  bInst(new THREE.DodecahedronGeometry(1,0),new THREE.MeshLambertMaterial({color:0xffffff}),lfD);
-
-  var vX=[-528,-432,-336,-240,-144,144,240,336,432,528],hZ=[-816,-720,-624,-528,-432,48,144,240,336,432,528,624,720,816];
-  var cG=new THREE.BoxGeometry(2.2,1.4,4.6),cC=[0xf5be18,0xf5be18,0xd8dee9,0x2e3440,0xb83535];
-  for(var ki=0;ki<40;ki++){var cm2=new THREE.Mesh(cG,new THREE.MeshStandardMaterial({color:pk(cC),roughness:.35})),vt=ki%2===0,dr=rnd()<.5?1:-1;if(vt){cm2.position.set(pk(vX)+(dr===1?-6:6),.75,rR(-820,820));}else{cm2.position.set(rR(-540,540),.75,pk(hZ)+(dr===1?6:-6));cm2.rotation.y=Math.PI/2;}scene.add(cm2);cars.push({m:cm2,v:vt,d:dr,s:rR(13,24)});}
-  for(var bi=0;bi<4;bi++){var bt=new THREE.Mesh(new THREE.BoxGeometry(8,3.4,24),new THREE.MeshStandardMaterial({color:bi%2?0x263854:0xe05b2b}));scene.add(bt);boats.push({m:bt,cx:bi<2?-60:LX,cz:bi<2?1020:LZ,r:bi<2?200:115,a:bi*1.57,s:rR(.06,.11)*(bi%2?1:-1)});}
-  var tkGeo=new THREE.TorusGeometry(4.2,.65,8,20),tkMat=new THREE.MeshStandardMaterial({color:0xffd23f,emissive:0xff9e00,emissiveIntensity:.75,metalness:.85});
-  [[0,74,230],[0,62,170],[0,52,110],[0,48,50],[0,38,-40],[0,42,-140],[0,52,-260],[0,45,-360],[-168,206,192],[-120,170,210],[-192,260,210],[192,268,288],[192,190,210],[192,200,96],[-96,170,500],[-96,265,576],[96,120,540],[0,95,620],[160,110,640],[-220,120,480],[-110,36,-150],[110,36,-150],[60,55,400],[120,55,400],[-180,65,1020],[-180,104,1140],[-130,82,1140],[-280,90,-520],[280,90,-520],[0,105,288]].forEach(function(p,i){var m=new THREE.Mesh(tkGeo,tkMat);m.position.set(p[0],p[1],p[2]);scene.add(m);tokens.push({m:m,y:p[1],p:i*.45,c:false});});
-
-  var glMat=new THREE.MeshStandardMaterial({map:suitTex,roughness:.42}),blMat=new THREE.MeshStandardMaterial({color:0x163f8c,roughness:.52}),emMat=new THREE.MeshStandardMaterial({map:embTex});
-  var pcArms=new THREE.Group();pcArms.visible=false;cam.add(pcArms);
-  var armMeshes=[-1,1].map(function(s){var g=new THREE.Group(),f=new THREE.Mesh(new THREE.CylinderGeometry(.042,.056,.34,8),glMat);f.rotation.x=Math.PI/2;f.position.z=.14;g.add(f);var l=new THREE.Mesh(new THREE.SphereGeometry(.01,6,6),new THREE.MeshBasicMaterial({color:0x45f3ff}));l.position.set(0,.045,.01);g.add(l);g.position.set(s*.32,-.24,-.34);pcArms.add(g);return{g:g,l:l,rc:0};});
-  var hero=new THREE.Group();hero.visible=false;rig.add(hero);
-  var ts=new THREE.Mesh(new THREE.BoxGeometry(.52,.68,.28),emMat);ts.position.y=1.24;hero.add(ts);
-  var ws=new THREE.Mesh(new THREE.BoxGeometry(.46,.22,.25),blMat);ws.position.y=.82;hero.add(ws);
-  var hd=new THREE.Mesh(new THREE.SphereGeometry(.19,10,10),glMat);hd.position.set(0,1.78,0);hero.add(hd);
-  var mkL=function(x,y,m){var p=new THREE.Group();p.position.set(x,y,0);var b=new THREE.Mesh(new THREE.CylinderGeometry(.08,.06,.75,8),m);b.position.y=-.36;p.add(b);hero.add(p);return p;};
-  var aL=mkL(-.36,1.5,glMat),aR=mkL(.36,1.5,glMat),lL=mkL(-.15,.72,blMat),lR=mkL(.15,.72,blMat);
-  var tpMode=false;function setCam(v){tpMode=v;ui.bCam.textContent=v?'Kamera: 3. Şahıs':'Kamera: 1. Şahıs';toast(v?'3. Şahıs Spider-Man (V)':'1. Şahıs (V)');}
-
-  var TP=[
-    {l:'Gün Batımı',t:0x1e386d,m:0xc96958,h:0xffba78,s:0xffe4ad,p:[-480,240,-560],si:1.9,hs:0xffd5b0,hi:.94,f:0xd98a64,fd:.00072,em:.5,w:0x2c6d99,c:0xffe0c8},
-    {l:'Neon Gece',t:0x050814,m:0x0d1730,h:0x1f2b4d,s:0x8fb8ff,p:[300,380,-400],si:.65,hs:0x4b74bd,hi:.58,f:0x0e1628,fd:.00088,em:1.4,w:0x0d2136,c:0x222c42},
-    {l:'Açık Gündüz',t:0x2b74c9,m:0x6ea9e6,h:0xd7ecff,s:0xfff5de,p:[420,620,-280],si:2.1,hs:0xd9eeff,hi:1.05,f:0xc4ddf5,fd:.00052,em:.08,w:0x1d75ad,c:0xffffff}
-  ],tIdx=0;
-  function setTime(i){tIdx=(i+TP.length)%TP.length;var p=TP[tIdx];skyMat.uniforms.uT.value.setHex(p.t);skyMat.uniforms.uM.value.setHex(p.m);skyMat.uniforms.uH.value.setHex(p.h);skyMat.uniforms.uSC.value.setHex(p.s);skyMat.uniforms.uS.value.set(p.p[0],p.p[1],p.p[2]).normalize();sun.position.set(p.p[0],p.p[1],p.p[2]);sun.color.setHex(p.s);sun.intensity=p.si;hemi.color.setHex(p.hs);hemi.intensity=p.hi;scene.fog.color.setHex(p.f);scene.fog.density=p.fd;wMat.color.setHex(p.w);clMat.color.setHex(p.c);bMats.forEach(function(m){m.emissiveIntensity=p.em;});ui.tLbl.textContent='Mod: '+p.l+' (T)';ui.bTime.textContent='Vakit: '+p.l;}
-  setTime(0);
-  var GF=[{l:'Düşük',pr:.75,c:16,cl:false},{l:'Orta',pr:1,c:30,cl:true},{l:'Yüksek',pr:Math.min(devicePixelRatio||1,1.5),c:40,cl:true}],gIdx=1;
-  function setGfx(i){gIdx=(i+GF.length)%GF.length;var g=GF[gIdx];if(!renderer.xr||!renderer.xr.isPresenting){renderer.setPixelRatio(g.pr);renderer.setSize(innerWidth,innerHeight);}clouds.visible=g.cl;if(trM)trM.visible=g.cl;cars.forEach(function(c,k){c.m.visible=k<g.c;});ui.bGfx.textContent='Grafik: '+g.l;}
-  setGfx(1);
-
-  function iBox(ox,oy,oz,dx,dy,dz,b,mn,mx){
-    if(Math.abs(b.cx-ox)>mx+b.hx||Math.abs(b.cz-oz)>mx+b.hz)return null;
-    var tn=-Infinity,tx=Infinity,nx=0,ny=0,nz=0,iv,t1,t2,tmp,s;
-    if(Math.abs(dx)>1e-6){iv=1/dx;t1=(b.x1-ox)*iv;t2=(b.x2-ox)*iv;s=-1;if(t1>t2){tmp=t1;t1=t2;t2=tmp;s=1;}if(t1>tn){tn=t1;nx=s;ny=0;nz=0;}if(t2<tx)tx=t2;if(tn>tx)return null;}else if(ox<b.x1||ox>b.x2)return null;
-    if(Math.abs(dy)>1e-6){iv=1/dy;t1=(b.y1-oy)*iv;t2=(b.y2-oy)*iv;s=-1;if(t1>t2){tmp=t1;t1=t2;t2=tmp;s=1;}if(t1>tn){tn=t1;nx=0;ny=s;nz=0;}if(t2<tx)tx=t2;if(tn>tx)return null;}else if(oy<b.y1||oy>b.y2)return null;
-    if(Math.abs(dz)>1e-6){iv=1/dz;t1=(b.z1-oz)*iv;t2=(b.z2-oz)*iv;s=-1;if(t1>t2){tmp=t1;t1=t2;t2=tmp;s=1;}if(t1>tn){tn=t1;nx=0;ny=0;nz=s;}if(t2<tx)tx=t2;if(tn>tx)return null;}else if(oz<b.z1||oz>b.z2)return null;
-    if(tn<mn||tn>mx)return null;return{d:tn,p:new THREE.Vector3(ox+dx*tn,oy+dy*tn,oz+dz*tn),n:new THREE.Vector3(nx,ny,nz),b:b};
-  }
-  var rD=new THREE.Vector3(),rR=new THREE.Vector3(),rU=new THREE.Vector3(),rA=new THREE.Vector3(),OF=[[0,.08],[0,-.06],[.08,0],[-.08,0]];
-  function castRay(o,dir,mx,as,mn){
-    if(dir.lengthSq()<1e-6)return null;rD.copy(dir).normalize();var best=null,h,i;
-    for(i=0;i<cols.length;i++){h=iBox(o.x,o.y,o.z,rD.x,rD.y,rD.z,cols[i],mn,mx);if(h&&(!best||h.d<best.d))best=h;}
-    if(best||!as)return best;rR.crossVectors(rD,Math.abs(rD.y)<.9?UP:new THREE.Vector3(1,0,0)).normalize();rU.crossVectors(rR,rD).normalize();
-    for(var k=0;k<OF.length;k++){rA.copy(rD).addScaledVector(rR,OF[k][0]).addScaledVector(rU,OF[k][1]).normalize();for(i=0;i<cols.length;i++){h=iBox(o.x,o.y,o.z,rA.x,rA.y,rA.z,cols[i],mn,mx);if(h&&(!best||h.d<best.d))best=h;}if(best)return best;}return null;
-  }
-
-  var pl={v:new THREE.Vector3(),g:false,sc:0,cb:0,cbt:0,vig:true,cd:0};
-  var wG=new THREE.CylinderGeometry(.036,.022,1,6),wM=new THREE.MeshBasicMaterial({color:0xf6fbff}),sG=new THREE.PlaneGeometry(2.4,2.4),sM=new THREE.MeshBasicMaterial({map:splatTex,transparent:true,depthWrite:false,side:THREE.DoubleSide}),rtG=new THREE.RingGeometry(.95,1.35,20),rtM=new THREE.MeshBasicMaterial({color:0xff474d,side:THREE.DoubleSide,depthTest:false});
-  var hands=[0,1].map(function(idx){
-    var xH=(renderer.xr&&renderer.xr.getHand)?renderer.xr.getHand(idx):new THREE.Group(),xC=(renderer.xr&&renderer.xr.getController)?renderer.xr.getController(idx):new THREE.Group();rig.add(xH,xC);
-    var wm=new THREE.Mesh(wG,wM),sm=new THREE.Mesh(sG,sM),rm=new THREE.Mesh(rtG,rtM);wm.visible=sm.visible=rm.visible=false;scene.add(wm,sm,rm);
-    var h={i:idx,xH:xH,xC:xC,wm:wm,sm:sm,rm:rm,on:false,an:new THREE.Vector3(),len:0,ow:new THREE.Vector3(),ad:new THREE.Vector3(0,0,-1),ro:new THREE.Vector3(),mn:1.2,plw:new THREE.Vector3(),hpl:false,gst:'N',gf:0,sg:'N',pull:false};
-    if(xC.addEventListener){xC.addEventListener('selectstart',function(){shoot(h);});xC.addEventListener('selectend',function(){rel(h,true);});}return h;
-  });
-  function anyOn(){return hands[0].on||hands[1].on;}
-  function shoot(h){
-    var hit=castRay(h.ro,h.ad,165,true,h.mn);if(!hit)return false;
-    if(hit.b&&Math.abs(hit.n.y)<.5&&(hit.b.y2-hit.b.y1)>12)hit.p.y=clamp(Math.max(hit.p.y,rig.position.y+14,28),hit.b.y1+2,hit.b.y2-2);
-    h.on=true;h.an.copy(hit.p);h.len=Math.max(6,h.ow.distanceTo(hit.p)*.92);armMeshes[h.i].rc=1;
-    if(pl.v.y<-4)pl.v.y*=.35;else if(pl.g&&hit.p.y>rig.position.y+2){pl.g=false;pl.v.y=Math.max(pl.v.y,9);}
-    h.wm.visible=h.sm.visible=true;h.sm.position.copy(hit.p).addScaledVector(hit.n,.1);h.sm.quaternion.setFromUnitVectors(ZA,hit.n);
-    sfx.thwip();toast(hands[0].on&&hands[1].on?'Çift Ağ! E/Q ile Slingshot Boost!':'THWIP! Sallanıyorsun!');return true;
-  }
-  function rel(h,b){if(!h.on)return;var fs=Math.hypot(pl.v.x,pl.v.z)>10;h.on=h.pull=false;h.wm.visible=h.sm.visible=false;if(b&&fs&&!anyOn()&&pl.v.y>-6)pl.v.y=Math.max(pl.v.y+6.5,9.5);sfx.rel();}
-  function relAll(b){hands.forEach(function(h){rel(h,b);});}
-
-  var yaw=.22,pitch=-.04,keys={},pcOn=false,drag=false,lx=0,ly=0;
-  function tp(x,y,z,yw,pt,m){rig.position.set(x,y,z);pl.v.set(0,0,0);pl.g=true;relAll(false);if(yw!==undefined)yaw=yw;if(pt!==undefined)pitch=pt;if(m)toast(m);}
-  function rst(m){tp(SX,SY+.1,SZ,.22,-.04,m?'Midtown Çatı — İleri solda Avengers Kulesi!':'');}
-  function startPc(){sfx.init();pcOn=true;ui.ov.style.display='none';pcArms.visible=!tpMode;hero.visible=tpMode;toast('Sol/Sağ Tık: Ağ • Sürükle/Ok: Bak • WASD: Yürü • V: Kamera');}
-
-  function resolve(pY,sp,dt){
-    var p=rig.position,r=.72,ht=1.75,g=false;
-    for(var i=0;i<cols.length;i++){var b=cols[i];if(p.x+r<=b.x1||p.x-r>=b.x2||p.z+r<=b.z1||p.z-r>=b.z2||p.y+ht<=b.y1||p.y>=b.y2)continue;
-      if(pY>=b.y2-1.8&&pl.v.y<=3){if(Math.abs(pl.v.y)>12)sfx.land(Math.abs(pl.v.y)/42);p.y=b.y2;pl.v.y=0;g=true;continue;}
-      var a1=(p.x+r)-b.x1,a2=b.x2-(p.x-r),a3=(p.z+r)-b.z1,a4=b.z2-(p.z-r),mn=Math.min(a1,a2,a3,a4);
-      if(mn===a1){p.x-=a1;if(pl.v.x>0)pl.v.x*=-.1;}else if(mn===a2){p.x+=a2;if(pl.v.x<0)pl.v.x*=-.1;}else if(mn===a3){p.z-=a3;if(pl.v.z>0)pl.v.z*=-.1;}else{p.z+=a4;if(pl.v.z<0)pl.v.z*=-.1;}
-      var hs=Math.hypot(pl.v.x,pl.v.z);if(!g&&(sp||hs>10||anyOn()))pl.v.y=Math.max(pl.v.y,clamp(hs*.55,7,16));
+    // Kaldırım sınır çizgisi (y = 0 yol kenarı)
+    x.fillStyle = '#333a47';
+    x.fillRect(102, 102, 820, 820);
+    // Çift sarı orta şerit (sadece düz yollarda, kavşakta kesişme YOK)
+    x.fillStyle = '#e5b530';
+    x.fillRect(5, 146, 5, 732);
+    x.fillRect(1014, 146, 5, 732);
+    x.fillRect(146, 5, 732, 5);
+    x.fillRect(146, 1014, 732, 5);
+    // Kesikli beyaz şeritler
+    x.fillStyle = '#d3dae6';
+    for (let d = 152; d < 860; d += 56) {
+      x.fillRect(50, d, 5, 28);
+      x.fillRect(969, d, 5, 28);
+      x.fillRect(d, 50, 28, 5);
+      x.fillRect(d, 969, 28, 5);
     }
-    var onI=Math.abs(p.x)<=HX+6&&Math.abs(p.z)<=HZ+6,onL=Math.hypot(p.x-LX,p.z-LZ)<=58;
-    if(onI&&p.y<=0){if(Math.abs(pl.v.y)>12)sfx.land(Math.abs(pl.v.y)/40);p.y=0;pl.v.y=0;g=true;}
-    else if(onL&&p.y<=2){p.y=2;pl.v.y=0;g=true;}
-    else if(p.y<=-.5){p.y=.3;pl.v.y=26;sfx.boost(false);toast('Denizden Sektin!');}
-    if(p.x<-950)pl.v.x+=22*dt;if(p.x>950)pl.v.x-=22*dt;if(p.z<-1150)pl.v.z+=22*dt;if(p.z>1350)pl.v.z-=22*dt;pl.g=g;
+    // Yaya geçitleri (kavşak kenarlarında temiz zebra şeritler)
+    x.fillStyle = '#dde3ed';
+    for (let s = 14; s < 94; s += 16) {
+      x.fillRect(s, 108, 9, 28);
+      x.fillRect(s, 888, 9, 28);
+      x.fillRect(108, s, 28, 9);
+      x.fillRect(888, s, 28, 9);
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = maxAniso;
+    return t;
   }
-  var cDir=new THREE.Vector3();function placeCyl(m,a,b,th){cDir.subVectors(b,a);var d=cDir.length();if(d<.001){m.visible=false;return;}m.visible=true;m.position.addVectors(a,b).multiplyScalar(.5);m.scale.set(th,d,th);m.quaternion.setFromUnitVectors(UP,cDir.divideScalar(d));}
-  var vA=new THREE.Vector3(),vB=new THREE.Vector3(),vC=new THREE.Vector3(),vD=new THREE.Vector3(),s1=new THREE.Vector3(),s2=new THREE.Vector3();
-  function fSt(j,p,pk2){var w=j['wrist'],p1=j[p+'-phalanx-proximal'],p2=j[p+'-phalanx-intermediate'],tp2=j[p+'-tip'];if(!w||!p1||!p2||!tp2||!w.visible||!tp2.visible)return'm';w.getWorldPosition(vA);p1.getWorldPosition(vB);p2.getWorldPosition(vC);tp2.getWorldPosition(vD);var db=vB.distanceTo(vA);if(db<.005)return'm';var dt=vD.distanceTo(vA);s1.subVectors(vC,vB);s2.subVectors(vD,vC);var sr=s1.lengthSq()>1e-7&&s2.lengthSq()>1e-7?s1.normalize().dot(s2.normalize()):0;if(dt>db*(pk2?1.42:1.5)&&sr>.42)return'e';if(dt<db*(pk2?1.24:1.3)||sr<.25)return'c';return'm';}
-  function cls(j){var i=fSt(j,'index-finger',false),m=fSt(j,'middle-finger',false),r=fSt(j,'ring-finger',false),p=fSt(j,'pinky-finger',true);if(i==='e'&&p==='e'&&m!=='e'&&r!=='e')return'T';if(i==='c'&&m==='c'&&r==='c'&&p==='c')return'F';if(i==='e'&&m==='e'&&r==='e'&&p==='e')return'O';return'N';}
 
-  addEventListener('keydown',function(e){keys[e.code]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].indexOf(e.code)>=0)e.preventDefault();if(e.code==='KeyT')setTime(tIdx+1);if(e.code==='KeyG')setGfx(gIdx+1);if(e.code==='KeyM'){sfx.init();sfx.mute(!sfx.muted);ui.bMute.textContent='Ses: '+(sfx.muted?'Kapalı':'Açık');}if(e.code==='KeyC'){pl.vig=!pl.vig;ui.bVig.textContent='Vinyet: '+(pl.vig?'Açık':'Kapalı');}if(e.code==='KeyV')setCam(!tpMode);if(e.code==='KeyR')rst(true);if(e.code==='Space'&&pcOn){if(pl.g){pl.v.y=(keys['ShiftLeft']||keys['ShiftRight'])?24:16;pl.g=false;sfx.boost(false);}else if(anyOn()){pl.v.y=Math.max(pl.v.y+12,20);relAll(false);sfx.boost(false);}}});
-  addEventListener('keyup',function(e){keys[e.code]=false;});
-  addEventListener('contextmenu',function(e){e.preventDefault();});
-  renderer.domElement.addEventListener('mousedown',function(e){if(!pcOn||(renderer.xr&&renderer.xr.isPresenting))return;sfx.init();lx=e.clientX;ly=e.clientY;drag=true;if(e.button!==1)shoot(e.button===2?hands[1]:hands[0]);});
-  addEventListener('mouseup',function(e){drag=false;if(renderer.xr&&renderer.xr.isPresenting)return;if(e.button===0)rel(hands[0],true);if(e.button===2)rel(hands[1],true);});
-  addEventListener('mousemove',function(e){if(!pcOn||!drag||(renderer.xr&&renderer.xr.isPresenting))return;yaw-=(e.clientX-lx)*.004;pitch=clamp(pitch-(e.clientY-ly)*.004,-1.42,1.42);lx=e.clientX;ly=e.clientY;});
+  function makeSidewalkTexture() {
+    const c = document.createElement('canvas');
+    c.width = c.height = 256;
+    const x = c.getContext('2d');
+    x.fillStyle = '#6c727e';
+    x.fillRect(0, 0, 256, 256);
+    x.strokeStyle = '#535964';
+    x.lineWidth = 3;
+    for (let i = 0; i <= 256; i += 64) {
+      x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 256); x.stroke();
+      x.beginPath(); x.moveTo(0, i); x.lineTo(256, i); x.stroke();
+    }
+    for (let i = 0; i < 600; i++) {
+      const v = 96 + Math.floor(Math.random() * 28);
+      x.fillStyle = `rgba(${v},${v + 2},${v + 6},0.4)`;
+      x.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(6, 6);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = maxAniso;
+    return t;
+  }
 
-  ui.bAv.onclick=function(e){e.stopPropagation();tp(AX+26,191.2,AZ,-Math.PI*.55,.14,'Avengers Kulesi Pisti!');};
-  ui.bLb.onclick=function(e){e.stopPropagation();tp(LX,2.2,LZ-64,Math.PI,.42,'Özgürlük Adası!');};
-  ui.bCam.onclick=function(e){e.stopPropagation();setCam(!tpMode);};
-  ui.bTime.onclick=function(e){e.stopPropagation();setTime(tIdx+1);};
-  ui.bGfx.onclick=function(e){e.stopPropagation();setGfx(gIdx+1);};
-  ui.bMute.onclick=function(e){e.stopPropagation();sfx.init();sfx.mute(!sfx.muted);ui.bMute.textContent='Ses: '+(sfx.muted?'Kapalı':'Açık');};
-  ui.bVig.onclick=function(e){e.stopPropagation();pl.vig=!pl.vig;ui.bVig.textContent='Vinyet: '+(pl.vig?'Açık':'Kapalı');};
-  ui.bRst.onclick=function(e){e.stopPropagation();rst(true);};
-  ui.pc.onclick=startPc;
-
-  if(navigator.xr&&navigator.xr.isSessionSupported){navigator.xr.isSessionSupported('immersive-vr').then(function(ok){setMsg(ok?'Hazır! Quest 3S VR algılandı. VR veya PC başlatabilirsin.':'Hazır! Mavi "PC\'de Başlat" butonuna tıkla.','#7cf29c');}).catch(function(){setMsg('Hazır! Mavi "PC\'de Başlat" butonuna tıkla.','#7cf29c');});}
-  else setMsg('Hazır! Mavi "PC\'de Başlat" butonuna tıkla. (VR için Quest 3S + HTTPS gerekir)','#7cf29c');
-  ui.vr.onclick=function(){sfx.init();if(!navigator.xr||!navigator.xr.requestSession){var m='Bu tarayıcıda WebXR yok. Mavi "PC\'de Başlat" butonuna bas!';setMsg(m,'#ffd27a');toast(m,3.5);return;}
-    navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','hand-tracking']}).then(function(sn){return renderer.xr.setSession(sn).then(function(){cam.position.set(0,0,0);cam.rotation.set(0,0,0);pcArms.visible=hero.visible=pcOn=false;ui.ov.style.display='none';toast('VR Başladı! Bileğini binaya tut ve Thwip! yap!');sn.addEventListener('end',function(){cam.position.set(0,1.65,0);ui.ov.style.display='flex';relAll(false);});});}).catch(function(er){var m='VR açılamadı ('+(er&&er.message?er.message:'HTTPS/Quest gerekli')+'). PC modunu kullanabilirsin.';setMsg(m,'#ff8a8f');toast(m,4);});};
-
-  var clk=new THREE.Clock(),ht=0,loopErr=false,cDist=0;
-  var fw=new THREE.Vector3(),ff=new THREE.Vector3(),rg=new THREE.Vector3(),cw=new THREE.Vector3(),cq=new THREE.Quaternion(),td=new THREE.Vector3(),toA=new THREE.Vector3(),bd=new THREE.Vector3(),pv=new THREE.Vector3(),tpo=new THREE.Vector3(),tpd=new THREE.Vector3(),lp=new THREE.Vector3(),dl=new THREE.Vector3(),wp=new THREE.Vector3(),wq=new THREE.Quaternion(),pA=new THREE.Vector3();
-  rst(false);toast('Hazır! "PC\'de Başlat"a tıkla.',3);
-
-  renderer.setAnimationLoop(function(){try{
-    var dt=Math.min(clk.getDelta(),.05),t=clk.elapsedTime,inVR=!!(renderer.xr&&renderer.xr.isPresenting),sp=keys['ShiftLeft']||keys['ShiftRight'];
-    if(tTimer>0){tTimer-=dt;if(tTimer<=0)ui.toast.style.opacity='.32';}
-    if(pl.cd>0)pl.cd-=dt;if(pl.cbt>0){pl.cbt-=dt;if(pl.cbt<=0)pl.cb=0;}
-    if(!pl.g&&(pcOn||inVR))pl.v.y+=((!inVR&&sp)?-29:-19.5)*dt;
-
-    if(!inVR){
-      if(pcOn){var ts2=1.9*dt;if(keys['ArrowLeft'])yaw+=ts2;if(keys['ArrowRight'])yaw-=ts2;if(keys['ArrowUp'])pitch=clamp(pitch+ts2*.8,-1.42,1.42);if(keys['ArrowDown'])pitch=clamp(pitch-ts2*.8,-1.42,1.42);}
-      cam.rotation.order='YXZ';cam.rotation.set(pitch,yaw,0);cam.getWorldQuaternion(cq);
-      if(pcOn){
-        fw.set(0,0,-1).applyQuaternion(cq);ff.set(fw.x,0,fw.z);if(ff.lengthSq()>1e-6)ff.normalize();rg.crossVectors(ff,UP).normalize();
-        var ac=pl.g?(sp?68:44):22;
-        if(keys['KeyW'])pl.v.addScaledVector(ff,ac*dt);if(keys['KeyS'])pl.v.addScaledVector(ff,-ac*dt);
-        if(keys['KeyA'])pl.v.addScaledVector(rg,-ac*dt);if(keys['KeyD'])pl.v.addScaledVector(rg,ac*dt);
-        if(pl.g&&!keys['KeyW']&&!keys['KeyS']&&!keys['KeyA']&&!keys['KeyD']){var dc=Math.pow(.02,dt);pl.v.x*=dc;pl.v.z*=dc;}
-        if((keys['KeyE']||keys['KeyQ'])&&anyOn()){var bo=hands[0].on&&hands[1].on,cn=0;bd.set(0,0,0);hands.forEach(function(h){if(!h.on)return;toA.subVectors(h.an,h.ow).normalize();bd.add(toA);h.len=Math.max(5,h.len-(bo?42:28)*dt);h.pull=true;cn++;});if(cn){bd.divideScalar(cn).normalize();pl.v.addScaledVector(bd,(bo?64:42)*dt);pl.v.y+=(bo?26:14)*dt;if(pl.cd<=0){sfx.boost(bo);pl.cd=.45;}}}else hands[0].pull=hands[1].pull=false;
+  function makeBuildingTex(base, winLit, winDark, band, density = 8) {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 512;
+    const x = c.getContext('2d');
+    x.fillStyle = base;
+    x.fillRect(0, 0, 256, 512);
+    const cols = density, rows = 26;
+    const cw = 256 / cols, rh = 512 / rows;
+    for (let r = 0; r < rows; r++) {
+      if (r % 9 === 0) {
+        x.fillStyle = band;
+        x.fillRect(0, r * rh, 256, rh * 0.55);
       }
-    }else{cam.getWorldQuaternion(cq);}
+      for (let col = 0; col < cols; col++) {
+        const lit = Math.random();
+        x.fillStyle = lit > 0.62 ? winLit : lit > 0.48 ? '#ffd89e' : winDark;
+        x.fillRect(col * cw + 3, r * rh + 3, cw - 6, rh - 6);
+      }
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = maxAniso;
+    return t;
+  }
 
-    var sw=false;hands.forEach(function(h){if(!h.on)return;sw=true;td.subVectors(h.an,h.ow);var d=td.length();if(d>.1){td.divideScalar(d);if(d>h.len){var ov=d-h.len,cr=Math.min(ov*.55,1.8);rig.position.addScaledVector(td,cr);hands[0].ow.addScaledVector(td,cr);hands[1].ow.addScaledVector(td,cr);var rv=pl.v.dot(td);if(rv<0)pl.v.addScaledVector(td,-rv*1.02);pl.v.addScaledVector(td,Math.min(ov*36,48)*dt);}if(h.an.y>rig.position.y-2){fw.set(0,0,-1).applyQuaternion(cq);ff.set(fw.x,0,fw.z);if(ff.lengthSq()>1e-6)pl.v.addScaledVector(ff.normalize(),12*dt);}}});
-    if(sw&&rig.position.y<14&&pl.v.y<3)pl.v.y+=28*dt;
-    pl.v.multiplyScalar(Math.pow(anyOn()?.996:(pl.g?.92:.991),dt*60));if(pl.v.length()>68)pl.v.setLength(68);
-    var pY=rig.position.y;if(pcOn||inVR){rig.position.addScaledVector(pl.v,dt);resolve(pY,sp,dt);}
+  function makeAvengersGlassTex() {
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 1024;
+    const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 0, 1024);
+    g.addColorStop(0, '#1e426c');
+    g.addColorStop(0.5, '#2b5d8c');
+    g.addColorStop(1, '#183254');
+    x.fillStyle = g;
+    x.fillRect(0, 0, 512, 1024);
+    for (let y = 0; y < 1024; y += 32) {
+      x.fillStyle = (y % 160 === 0) ? '#152236' : '#6f8ea8';
+      x.fillRect(0, y, 512, y % 160 === 0 ? 12 : 4);
+      if (y % 160 !== 0) {
+        for (let px = 0; px < 512; px += 32) {
+          const r = Math.random();
+          if (r > 0.68) {
+            x.fillStyle = r > 0.88 ? 'rgba(180,235,255,0.42)' : 'rgba(255,220,165,0.32)';
+            x.fillRect(px + 2, y + 5, 28, 25);
+          }
+          x.fillStyle = 'rgba(200,220,240,0.22)';
+          x.fillRect(px, y, 2, 32);
+        }
+      }
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = maxAniso;
+    return t;
+  }
 
-    if(!inVR){
-      var hs=Math.hypot(pl.v.x,pl.v.z);hero.visible=pcOn&&tpMode;pcArms.visible=pcOn&&!tpMode;hero.rotation.y=yaw;
-      if(tpMode){var rw=pl.g&&hs>1?Math.sin(t*10)*.55:0;aL.rotation.x=hands[0].on?-2.2:rw;aR.rotation.x=hands[1].on?-2.2:-rw;lL.rotation.x=-rw;lR.rotation.x=rw;pv.set(rig.position.x,rig.position.y+2,rig.position.z);tpo.set(0,0,7.2).applyEuler(new THREE.Euler(pitch,yaw,0,'YXZ'));tpd.copy(tpo).normalize();var ch2=castRay(pv,tpd,7.2,false,.2);cDist=ch2?Math.max(1.8,ch2.d-.6):7.2;cam.position.set(0,2,0).addScaledVector(tpd,cDist);}
-      else{cDist=0;cam.position.set(0,1.65,0);}
-      rig.updateMatrixWorld(true);cam.getWorldPosition(cw);cam.getWorldQuaternion(cq);fw.set(0,0,-1).applyQuaternion(cq);ff.set(fw.x,0,fw.z);if(ff.lengthSq()>1e-6)ff.normalize();rg.crossVectors(ff,UP).normalize();
-      armMeshes.forEach(function(a,i){if(a.rc>0)a.rc=Math.max(0,a.rc-dt*5);a.g.position.set(i?.32:-.32,-.24+(pl.g&&hs>1?Math.sin(t*9+i*3.14)*.015:0),-.34+a.rc*.08);a.l.material.color.setHex(hands[i].on?0xff9f1a:0x45f3ff);});
-      if(tpMode){hands[0].ow.copy(rig.position).addScaledVector(rg,-.45).addScaledVector(UP,1.65);hands[1].ow.copy(rig.position).addScaledVector(rg,.45).addScaledVector(UP,1.65);}
-      else{hands[0].ow.copy(cw).addScaledVector(rg,-.34).addScaledVector(UP,-.22).addScaledVector(fw,.32);hands[1].ow.copy(cw).addScaledVector(rg,.34).addScaledVector(UP,-.22).addScaledVector(fw,.32);}
-      hands.forEach(function(h){h.ad.copy(fw);h.ro.copy(cw);h.mn=cDist+1;});
-      if(pcOn){var ah=castRay(cw,fw,165,true,cDist+1);if(ah){ui.ch.classList.add('lk');ui.adist.textContent=Math.round(ah.d-cDist)+'m';hands[0].rm.visible=!anyOn();hands[0].rm.position.copy(ah.p).addScaledVector(ah.n,.14);hands[0].rm.quaternion.setFromUnitVectors(ZA,ah.n);}else{ui.ch.classList.remove('lk');ui.adist.textContent='';hands[0].rm.visible=false;}}
-    }else{
-      rig.updateMatrixWorld(true);hands.forEach(function(h){var j=h.xH&&h.xH.joints;if(j&&j['wrist']&&j['wrist'].visible){j['wrist'].getWorldPosition(wp);j['wrist'].getWorldQuaternion(wq);h.ow.copy(wp);h.ro.copy(wp);h.ad.set(0,0,-1).applyQuaternion(wq);var raw=cls(j);if(raw===h.gst)h.gf++;else{h.gst=raw;h.gf=1;}if(h.gf>=2)h.sg=h.gst;if(h.sg==='T'&&!h.on)shoot(h);else if(h.sg==='O'&&h.on)rel(h,true);lp.copy(wp);rig.worldToLocal(lp);if(h.on&&h.sg==='F'&&h.hpl){dl.subVectors(lp,h.plw);var am=dl.length();if(am>.008&&am<.35){toA.subVectors(h.an,wp).normalize();pl.v.addScaledVector(toA,am*160);pl.v.y+=am*42;h.len=Math.max(4.5,h.len-am*5);if(pl.cd<=0){sfx.boost(false);pl.cd=.45;}}}h.plw.copy(lp);h.hpl=true;}else{h.xC.getWorldPosition(h.ow);h.xC.getWorldQuaternion(wq);h.ro.copy(h.ow);h.ad.set(0,0,-1).applyQuaternion(wq);}});
+  function makeSpiderGloveTex() {
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 512;
+    const x = c.getContext('2d');
+    const g = x.createRadialGradient(256, 240, 25, 256, 256, 360);
+    g.addColorStop(0, '#e31c24');
+    g.addColorStop(0.7, '#bd1118');
+    g.addColorStop(1, '#850a10');
+    x.fillStyle = g;
+    x.fillRect(0, 0, 512, 512);
+    // Kumaş petek dokusu
+    x.fillStyle = 'rgba(0,0,0,0.12)';
+    for (let y = 0; y < 512; y += 16) {
+      for (let px = (y % 32 ? 8 : 0); px < 512; px += 16) {
+        x.fillRect(px, y, 6, 3);
+      }
+    }
+    // Keskin siyah örümcek ağı çizgileri
+    x.strokeStyle = '#121216';
+    x.lineWidth = 6;
+    for (let a = 0; a < 10; a++) {
+      const ang = (a / 10) * Math.PI * 2;
+      x.beginPath(); x.moveTo(256, 270);
+      x.lineTo(256 + Math.cos(ang) * 420, 270 + Math.sin(ang) * 420);
+      x.stroke();
+    }
+    for (let rad = 52; rad <= 380; rad += 54) {
+      x.beginPath();
+      for (let a = 0; a < 10; a++) {
+        const a0 = (a / 10) * Math.PI * 2;
+        const a1 = ((a + 1) / 10) * Math.PI * 2;
+        const am = (a0 + a1) * 0.5;
+        const sx = 256 + Math.cos(a0) * rad, sy = 270 + Math.sin(a0) * rad;
+        const ex = 256 + Math.cos(a1) * rad, ey = 270 + Math.sin(a1) * rad;
+        const cx = 256 + Math.cos(am) * (rad * 0.84), cy = 270 + Math.sin(am) * (rad * 0.84);
+        if (a === 0) x.moveTo(sx, sy);
+        x.quadraticCurveTo(cx, cy, ex, ey);
+      }
+      x.closePath(); x.stroke();
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = maxAniso;
+    return t;
+  }
+
+  function makePadTex() {
+    const c = document.createElement('canvas');
+    c.width = c.height = 512;
+    const x = c.getContext('2d');
+    x.fillStyle = '#313945';
+    x.fillRect(0, 0, 512, 512);
+    x.strokeStyle = '#9aa8ba';
+    x.lineWidth = 10;
+    x.beginPath(); x.arc(256, 256, 214, 0, Math.PI * 2); x.stroke();
+    x.strokeStyle = '#4ad2ff';
+    x.lineWidth = 14;
+    x.setLineDash([42, 24]);
+    x.beginPath(); x.arc(256, 256, 178, 0, Math.PI * 2); x.stroke();
+    x.setLineDash([]);
+    // Stilize A işareti pist üzerinde
+    x.strokeStyle = '#d4e9ff';
+    x.lineWidth = 22;
+    x.beginPath();
+    x.moveTo(192, 345); x.lineTo(262, 160); x.lineTo(306, 345);
+    x.moveTo(212, 275); x.lineTo(318, 255);
+    x.stroke();
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = maxAniso;
+    return t;
+  }
+
+  // === ŞEHİR GRİDİ & ÇİFTLENMEYEN YOL MİMARİSİ ===
+  const TILE = 80;
+  const N = 11; // tek sayı -> (5,5) tam (0,0) merkezinde Avengers Kulesi
+  const CITY = TILE * N; // 880m x 880m
+  const HALF = CITY / 2; // 440m
+  const BLOCK_W = 64;    // Kaldırım genişliği (16m asfalt yol kalır)
+  const CURB_H = 0.35;   // Gerçek 3B kaldırım yüksekliği -> Z-fighting imkansız!
+
+  const roadTex = makeRoadTileTexture();
+  roadTex.repeat.set(N, N);
+  const roadMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(CITY, CITY),
+    new THREE.MeshStandardMaterial({ map: roadTex, roughness: 0.88, metalness: 0.05 })
+  );
+  roadMesh.rotation.x = -Math.PI / 2;
+  roadMesh.position.y = 0; // Tek yol düzlemi! Altında başka hiçbir düzlem yok.
+  scene.add(roadMesh);
+
+  // Şehrin DIŞINDA 4 ayrı deniz düzlemi (y = -2.2m, asla şehrin altına girmez)
+  const waterMat = new THREE.MeshStandardMaterial({ color: 0x0e2a47, roughness: 0.25, metalness: 0.65 });
+  const seaExt = 1100;
+  [
+    { w: CITY + seaExt * 2, d: seaExt, x: 0, z: -(HALF + seaExt / 2) },
+    { w: CITY + seaExt * 2, d: seaExt, x: 0, z: HALF + seaExt / 2 },
+    { w: seaExt, d: CITY, x: -(HALF + seaExt / 2), z: 0 },
+    { w: seaExt, d: CITY, x: HALF + seaExt / 2, z: 0 }
+  ].forEach((p) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(p.w, p.d), waterMat);
+    m.rotation.x = -Math.PI / 2;
+    m.position.set(p.x, -2.2, p.z);
+    scene.add(m);
+  });
+  // Ada kenar duvarı (y = 0.35 -> -3.5)
+  const wallMat = new THREE.MeshStandardMaterial({ color: 0x454c57, roughness: 0.9 });
+  [
+    { w: CITY, d: 2, x: 0, z: -HALF - 1 }, { w: CITY, d: 2, x: 0, z: HALF + 1 },
+    { w: 2, d: CITY + 4, x: -HALF - 1, z: 0 }, { w: 2, d: CITY + 4, x: HALF + 1, z: 0 }
+  ].forEach((p) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(p.w, 3.85, p.d), wallMat);
+    m.position.set(p.x, -1.575, p.z);
+    scene.add(m);
+  });
+
+  const sidewalkMat = new THREE.MeshStandardMaterial({ map: makeSidewalkTexture(), roughness: 0.85 });
+  const grassMat = new THREE.MeshStandardMaterial({ color: 0x264b30, roughness: 0.96 });
+  const curbSideMat = new THREE.MeshStandardMaterial({ color: 0x4f5662, roughness: 0.9 });
+
+  const bldgMats = [
+    new THREE.MeshStandardMaterial({ map: makeBuildingTex('#1e2c44', '#8fd3ff', '#101a2c', '#364b6e', 8), roughness: 0.32, metalness: 0.55 }),
+    new THREE.MeshStandardMaterial({ map: makeBuildingTex('#233848', '#b7e6ff', '#13202b', '#415e70', 7), roughness: 0.28, metalness: 0.6 }),
+    new THREE.MeshStandardMaterial({ map: makeBuildingTex('#4e4c4a', '#ffe3a8', '#222120', '#6d6965', 6), roughness: 0.72, metalness: 0.12 }),
+    new THREE.MeshStandardMaterial({ map: makeBuildingTex('#3a2c2b', '#ffcf8f', '#1c1515', '#584340', 6), roughness: 0.78, metalness: 0.08 }),
+    new THREE.MeshStandardMaterial({ map: makeBuildingTex('#262d3d', '#9dc6ff', '#121622', '#4c5773', 9), roughness: 0.3, metalness: 0.5 })
+  ];
+  const roofMat = new THREE.MeshStandardMaterial({ color: 0x353b46, roughness: 0.85 });
+  const steelDarkMat = new THREE.MeshStandardMaterial({ color: 0x252c36, roughness: 0.38, metalness: 0.78 });
+  const steelSilverMat = new THREE.MeshStandardMaterial({ color: 0x9aa6b5, roughness: 0.26, metalness: 0.86 });
+  const beaconMat = new THREE.MeshBasicMaterial({ color: 0xff3b3b });
+  const beacons = [];
+
+  // Fizik çarpışma kutuları (tüm binalar, kaldırımlar ve Avengers iniş pisti)
+  const colliders = [];
+  function addBoxCollider(cx, cz, w, d, topY, isRoof = true) {
+    colliders.push({
+      minX: cx - w / 2, maxX: cx + w / 2,
+      minZ: cz - d / 2, maxZ: cz + d / 2,
+      topY, isRoof
+    });
+  }
+
+  function makeTree(x, y, z, scale = 1) {
+    const g = new THREE.Group();
+    const tr = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.28 * scale, 0.42 * scale, 3.8 * scale, 6),
+      new THREE.MeshStandardMaterial({ color: 0x4b382a, roughness: 0.95 })
+    );
+    tr.position.y = 1.9 * scale;
+    const cr = new THREE.Mesh(
+      new THREE.DodecahedronGeometry(2.6 * scale, 0),
+      new THREE.MeshStandardMaterial({ color: 0x2c6336, roughness: 0.9 })
+    );
+    cr.position.y = 4.9 * scale;
+    g.add(tr, cr);
+    g.position.set(x, y, z);
+    scene.add(g);
+  }
+
+  // === AVENGERS KULESİ (Film Tarzı Özel Tasarım - Merkez Blok 5,5) ===
+  function buildAvengersTower() {
+    const grp = new THREE.Group();
+    const avTex = makeAvengersGlassTex();
+    const avGlassMat = new THREE.MeshStandardMaterial({
+      map: avTex, roughness: 0.18, metalness: 0.72, emissive: 0x0b1f36, emissiveIntensity: 0.45
+    });
+    const avGlassExtrude = avTex.clone();
+    avGlassExtrude.needsUpdate = true;
+    avGlassExtrude.repeat.set(0.025, 0.013);
+    const avCrestMat = new THREE.MeshStandardMaterial({
+      map: avGlassExtrude, roughness: 0.18, metalness: 0.74, emissive: 0x0e2845, emissiveIntensity: 0.48
+    });
+    const cyanGlowMat = new THREE.MeshBasicMaterial({ color: 0x5be0ff });
+    const logoFaceMat = new THREE.MeshBasicMaterial({ color: 0xe6fbff });
+
+    // 1. Podyum & Büyük Lobi Girişi (y = 0.35 -> 52m)
+    const podium = new THREE.Mesh(new THREE.BoxGeometry(54, 52, 42), avGlassMat);
+    podium.position.set(0, 26.2, -1);
+    grp.add(podium);
+    addBoxCollider(0, -1, 54, 42, 52.2, true);
+
+    // Podyum çerçeve çelik kolonları & giriş saçağı
+    for (let sx = -24; sx <= 24; sx += 12) {
+      const col = new THREE.Mesh(new THREE.BoxGeometry(2.2, 52, 1.8), steelDarkMat);
+      col.position.set(sx, 26.2, 20.6);
+      grp.add(col);
+    }
+    const canopy = new THREE.Mesh(new THREE.BoxGeometry(36, 1.8, 9), steelSilverMat);
+    canopy.position.set(0, 14, 24);
+    grp.add(canopy);
+    const lobbyLight = new THREE.Mesh(new THREE.BoxGeometry(30, 10, 0.8), new THREE.MeshBasicMaterial({ color: 0xffdeb0 }));
+    lobbyLight.position.set(0, 6.2, 20.5);
+    grp.add(lobbyLight);
+
+    // 2. Ana Eğimli Gövde (y = 52 -> 212m) — X ekseninde genişlik, Z ekseninde profil
+    const shaftShape = new THREE.Shape();
+    shaftShape.moveTo(-22, 52);
+    shaftShape.lineTo(20, 52);
+    shaftShape.lineTo(16, 212);
+    shaftShape.lineTo(-18, 212);
+    shaftShape.closePath();
+    const shaftGeo = new THREE.ExtrudeGeometry(shaftShape, {
+      depth: 46, bevelEnabled: true, bevelThickness: 1.2, bevelSize: 1.0, bevelSegments: 2
+    });
+    shaftGeo.translate(0, 0, -23);
+    shaftGeo.rotateY(-Math.PI / 2); // lokal +X -> dünya +Z
+    const shaft = new THREE.Mesh(shaftGeo, [avCrestMat, steelDarkMat]);
+    grp.add(shaft);
+    addBoxCollider(0, -1, 48, 36, 212, true);
+
+    // Yan koyu titanyum zırh/kanat kaburgaları
+    [-24.2, 24.2].forEach((wx) => {
+      const fin = new THREE.Mesh(new THREE.BoxGeometry(2.4, 218, 26), steelDarkMat);
+      fin.position.set(wx, 152, -3);
+      grp.add(fin);
+      const strip = new THREE.Mesh(new THREE.BoxGeometry(0.6, 214, 0.8), cyanGlowMat);
+      strip.position.set(wx > 0 ? wx + 1.1 : wx - 1.1, 152, 9.8);
+      grp.add(strip);
+    });
+
+    // 3. Çıkıntılı İniş Pisti / Helipad Güvertesi (y = 207 -> 213m, +Z'ye 32m çıkıntı!)
+    const padShape = new THREE.Shape();
+    padShape.moveTo(-21, 9);
+    padShape.lineTo(21, 9);
+    padShape.lineTo(21, 24);
+    padShape.absarc(0, 24, 21, 0, Math.PI, false); // ön yarım daire z = +45'e kadar!
+    padShape.closePath();
+    const padGeo = new THREE.ExtrudeGeometry(padShape, {
+      depth: 6, bevelEnabled: true, bevelThickness: 0.7, bevelSize: 0.6, bevelSegments: 2
+    });
+    padGeo.rotateX(Math.PI / 2); // X=X, Y->+Z!
+    padGeo.translate(0, 213, 0); // üst yüz y = 213, alt yüz y = 207
+    const padMesh = new THREE.Mesh(padGeo, steelSilverMat);
+    grp.add(padMesh);
+    // Üzerine çıkılabilen gerçek pist collider'ı!
+    addBoxCollider(0, 26, 40, 34, 213.4, true);
+
+    // İniş pisti boyalı disk (ayrıca +0.25m yukarıda -> sıfır Z-fighting)
+    const padDisc = new THREE.Mesh(
+      new THREE.CylinderGeometry(16.5, 16.5, 0.3, 36),
+      new THREE.MeshStandardMaterial({ map: makePadTex(), roughness: 0.6, metalness: 0.35 })
+    );
+    padDisc.position.set(0, 213.45, 25);
+    grp.add(padDisc);
+
+    // Pist çevresi mavi kenar ışıkları
+    for (let i = 0; i <= 14; i++) {
+      const a = (i / 14) * Math.PI;
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.65, 8, 8), cyanGlowMat);
+      bulb.position.set(Math.cos(a) * 20.6, 213.6, 24 + Math.sin(a) * 20.6);
+      grp.add(bulb);
     }
 
-    hands.forEach(function(h){if(h.on)placeCyl(h.wm,h.ow,h.an,h.pull?1.45:1);});
-    waterTex.offset.set((t*.015)%1,(t*.011)%1);flame.scale.set(1+Math.sin(t*11)*.14,1+Math.sin(t*14)*.22,1+Math.cos(t*9)*.14);if(clouds.visible)clouds.position.x=Math.sin(t*.008)*80;
-    beacons.forEach(function(b){b.m.visible=Math.sin(t*2.8+b.p)>.25;});
-    cars.forEach(function(c){if(!c.m.visible)return;if(c.v){c.m.position.z+=c.d*c.s*dt;if(c.m.position.z>830)c.m.position.z=-830;if(c.m.position.z<-830)c.m.position.z=830;}else{c.m.position.x+=c.d*c.s*dt;if(c.m.position.x>550)c.m.position.x=-550;if(c.m.position.x<-550)c.m.position.x=550;}});
-    boats.forEach(function(b){b.a+=b.s*dt;b.m.position.set(b.cx+Math.cos(b.a)*b.r,0,b.cz+Math.sin(b.a)*b.r);b.m.lookAt(b.cx+Math.cos(b.a+Math.sign(b.s)*.1)*b.r,0,b.cz+Math.sin(b.a+Math.sign(b.s)*.1)*b.r);});
-    var pp=rig.position;pA.set(pp.x,pp.y+1.2,pp.z);
-    tokens.forEach(function(tk){if(tk.c)return;tk.m.rotation.y+=dt*1.9;tk.m.position.y=tk.y+Math.sin(t*2.4+tk.p)*1.6;if(tk.m.position.distanceToSquared(pA)<125){tk.c=true;tk.m.visible=false;pl.sc++;pl.cb++;pl.cbt=8;sfx.tok(pl.cb);toast('Jeton ('+pl.sc+'/30)');}});
-    var sm=pl.v.length();sfx.wind(sm);ui.vig.style.opacity=(pl.vig?clamp((sm-22)/36,0,.72):0).toFixed(2);ui.flash.style.opacity=clamp((sm-34)/26,0,.65).toFixed(2);
-    ht+=dt;if(ht>.08){ht=0;ui.spd.textContent=Math.round(sm*3.6)+' km/h';ui.alt.textContent=Math.max(0,Math.round(pp.y))+'m';ui.tok.textContent=pl.sc+'/30';ui.dist.textContent=Math.hypot(pp.x-LX,pp.z-LZ)<115?'ÖZGÜRLÜK ADASI':(Math.hypot(pp.x-AX,pp.z-AZ)<62?'AVENGERS KULESİ':(pp.z>HZ?'NEW YORK LİMANI':(Math.abs(pp.x)<135&&pp.z>-425&&pp.z<40?'CENTRAL PARK':'MANHATTAN')));}
-    sky.position.copy(pp);renderer.render(scene,cam);
-  }catch(er){if(!loopErr){loopErr=true;showErr(er&&er.message?er.message:String(er));}}});
-  addEventListener('resize',function(){cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
-  ready=true;if(autoPc){autoPc=false;startPc();}
+    // Pist altındaki 3 dev çelik destek strake/göğüs kaburgası
+    [-11, 0, 11].forEach((rx) => {
+      const ribS = new THREE.Shape();
+      ribS.moveTo(15, 160);
+      ribS.lineTo(15, 207);
+      ribS.lineTo(38, 207);
+      ribS.closePath();
+      const rg = new THREE.ExtrudeGeometry(ribS, { depth: 2.2, bevelEnabled: false });
+      rg.translate(0, 0, -1.1);
+      rg.rotateY(-Math.PI / 2);
+      const rm = new THREE.Mesh(rg, steelDarkMat);
+      rm.position.x = rx;
+      grp.add(rm);
+    });
+
+    // Pist üzerinde park halinde stilize Quinjet
+    const jet = new THREE.Group();
+    const jetMat = new THREE.MeshStandardMaterial({ color: 0x202733, roughness: 0.35, metalness: 0.72 });
+    const fuse = new THREE.Mesh(new THREE.ConeGeometry(2.6, 15, 5), jetMat);
+    fuse.rotation.x = Math.PI / 2;
+    fuse.scale.set(1.2, 1, 0.55);
+    jet.add(fuse);
+    const wing = new THREE.Mesh(new THREE.BoxGeometry(17, 0.6, 4.8), jetMat);
+    wing.position.set(0, 0, -2.5);
+    jet.add(wing);
+    [-6.2, 6.2].forEach((ex) => {
+      const eng = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.95, 3.6, 10), steelSilverMat);
+      eng.rotation.x = Math.PI / 2;
+      eng.position.set(ex, 0.25, -4.4);
+      jet.add(eng);
+      const gl = new THREE.Mesh(new THREE.CircleGeometry(0.75, 10), cyanGlowMat);
+      gl.position.set(ex, 0.25, -6.22);
+      gl.rotation.y = Math.PI;
+      jet.add(gl);
+    });
+    jet.position.set(3, 214.8, 25);
+    jet.rotation.y = -0.35;
+    grp.add(jet);
+
+    // Hangar kapısı (pist hemen arkasında parlak girinti)
+    const hangarFrame = new THREE.Mesh(new THREE.BoxGeometry(30, 15, 2.2), steelDarkMat);
+    hangarFrame.position.set(0, 220.5, 10.6);
+    grp.add(hangarFrame);
+    const hangarGlow = new THREE.Mesh(
+      new THREE.PlaneGeometry(25, 11.5),
+      new THREE.MeshBasicMaterial({ color: 0x4ccbff })
+    );
+    hangarGlow.position.set(0, 220.5, 11.8);
+    grp.add(hangarGlow);
+
+    // 4. Üst Kıvrımlı / Açılı Kule Tepesi (y = 212 -> 326m)
+    const crestShape = new THREE.Shape();
+    crestShape.moveTo(-18, 212);
+    crestShape.lineTo(10, 212);
+    crestShape.lineTo(10, 240);
+    crestShape.lineTo(6, 294);
+    crestShape.lineTo(-4, 326);
+    crestShape.lineTo(-14, 326);
+    crestShape.lineTo(-18, 290);
+    crestShape.closePath();
+    const crestGeo = new THREE.ExtrudeGeometry(crestShape, {
+      depth: 38, bevelEnabled: true, bevelThickness: 1.0, bevelSize: 0.8, bevelSegments: 2
+    });
+    crestGeo.translate(0, 0, -19);
+    crestGeo.rotateY(-Math.PI / 2);
+    const crest = new THREE.Mesh(crestGeo, [avCrestMat, steelDarkMat]);
+    grp.add(crest);
+    addBoxCollider(0, -4, 40, 28, 326, true);
+
+    // Tepedeki ikiz cyan ışık çizgisi & anten kulesi (y = 362m'ye kadar)
+    [-19.5, 19.5].forEach((tx) => {
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(0.9, 108, 1.4), cyanGlowMat);
+      bar.position.set(tx, 268, 7.6);
+      bar.rotation.x = -0.07;
+      grp.add(bar);
+    });
+    const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 1.15, 36, 8), steelSilverMat);
+    spire.position.set(-9, 344, -9);
+    grp.add(spire);
+    const topBeacon = new THREE.Mesh(new THREE.SphereGeometry(1.15, 10, 10), beaconMat.clone());
+    topBeacon.position.set(-9, 362.5, -9);
+    grp.add(topBeacon);
+    beacons.push({ mat: topBeacon.material, phase: 0 });
+
+    // 5. Dev 3B Işıklı Avengers "A" Logosu (ön yüz z = +12.8m'de çelik bağlantılı)
+    function makeAvengersLogo(scale = 1) {
+      const lg = new THREE.Group();
+      const ringS = new THREE.Shape();
+      ringS.absarc(0, 0, 13.5, 0, Math.PI * 2, false);
+      const hole = new THREE.Path();
+      hole.absarc(0, 0, 10.6, 0, Math.PI * 2, true);
+      ringS.holes.push(hole);
+      const ringG = new THREE.ExtrudeGeometry(ringS, { depth: 1.6, bevelEnabled: true, bevelThickness: 0.25, bevelSize: 0.25 });
+      lg.add(new THREE.Mesh(ringG, [logoFaceMat, steelDarkMat]));
+
+      // Sol eğik bacak
+      const leftS = new THREE.Shape();
+      leftS.moveTo(-10.2, -14.5);
+      leftS.lineTo(-5.5, -14.5);
+      leftS.lineTo(2.8, 14.5);
+      leftS.lineTo(-1.8, 14.5);
+      leftS.closePath();
+      lg.add(new THREE.Mesh(new THREE.ExtrudeGeometry(leftS, { depth: 2.2, bevelEnabled: true, bevelThickness: 0.2, bevelSize: 0.2 }), [logoFaceMat, steelDarkMat]));
+
+      // Sağ dikey üst ve alt gövde (ok ucu boşluğuyla ikonik MCU şekli)
+      const ruS = new THREE.Shape();
+      ruS.moveTo(2.0, 3.3); ruS.lineTo(6.3, 3.3); ruS.lineTo(6.3, 14.5); ruS.lineTo(2.0, 14.5); ruS.closePath();
+      lg.add(new THREE.Mesh(new THREE.ExtrudeGeometry(ruS, { depth: 2.2, bevelEnabled: true, bevelThickness: 0.2, bevelSize: 0.2 }), [logoFaceMat, steelDarkMat]));
+
+      const rlS = new THREE.Shape();
+      rlS.moveTo(2.0, -10.8); rlS.lineTo(6.3, -10.8); rlS.lineTo(6.3, -3.7); rlS.lineTo(2.0, -3.7); rlS.closePath();
+      lg.add(new THREE.Mesh(new THREE.ExtrudeGeometry(rlS, { depth: 2.2, bevelEnabled: true, bevelThickness: 0.2, bevelSize: 0.2 }), [logoFaceMat, steelDarkMat]));
+
+      // Ok uçlu yatay çubuk
+      const barS = new THREE.Shape();
+      barS.moveTo(-4.6, -2.5);
+      barS.lineTo(2.2, -2.5);
+      barS.lineTo(2.2, -4.7);
+      barS.lineTo(8.9, -0.3);
+      barS.lineTo(2.2, 4.1);
+      barS.lineTo(2.2, 1.9);
+      barS.lineTo(-3.1, 1.9);
+      barS.closePath();
+      lg.add(new THREE.Mesh(new THREE.ExtrudeGeometry(barS, { depth: 2.4, bevelEnabled: true, bevelThickness: 0.2, bevelSize: 0.2 }), [logoFaceMat, steelDarkMat]));
+
+      // Yumuşak cyan halo ışığı
+      const hc = document.createElement('canvas');
+      hc.width = hc.height = 256;
+      const hx = hc.getContext('2d');
+      const hg = hx.createRadialGradient(128, 128, 12, 128, 128, 120);
+      hg.addColorStop(0, 'rgba(130,235,255,0.65)');
+      hg.addColorStop(0.5, 'rgba(65,185,255,0.22)');
+      hg.addColorStop(1, 'rgba(0,120,255,0)');
+      hx.fillStyle = hg; hx.fillRect(0, 0, 256, 256);
+      const glow = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: new THREE.CanvasTexture(hc), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true
+      }));
+      glow.scale.set(44, 44, 1);
+      glow.position.z = 0.2;
+      lg.add(glow);
+
+      lg.scale.setScalar(scale);
+      return lg;
+    }
+
+    const frontLogo = makeAvengersLogo(1.15);
+    frontLogo.position.set(0, 266, 11.4);
+    frontLogo.rotation.x = -0.07;
+    grp.add(frontLogo);
+    [[-9, -6], [9, -6], [-7, 9], [7, 9]].forEach(([sx, sy]) => {
+      const strut = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.1, 5.4), steelDarkMat);
+      strut.position.set(sx, 266 + sy, 8.6);
+      grp.add(strut);
+    });
+
+    // Arka yüzde ikinci küçük logo
+    const backLogo = makeAvengersLogo(0.75);
+    backLogo.position.set(0, 272, -20.2);
+    backLogo.rotation.y = Math.PI;
+    grp.add(backLogo);
+
+    scene.add(grp);
+  }
+
+  // === YÜKSELTİLMİŞ MANHATTAN BLOKLARI ===
+  const rand = (a, b) => a + Math.random() * (b - a);
+  for (let ix = 0; ix < N; ix++) {
+    for (let iz = 0; iz < N; iz++) {
+      const cx = (ix - 5) * TILE;
+      const cz = (iz - 5) * TILE;
+      const isAvengers = (ix === 5 && iz === 5);
+      const isPlaza = (ix === 5 && iz === 6);     // Avengers önündeki açık park meydanı!
+      const isSpawnBlock = (ix === 5 && iz === 7); // Başlangıç terası bloğu
+
+      // Kaldırım / Park Tabanı (y = 0 -> 0.35m)
+      const baseTop = new THREE.Mesh(
+        new THREE.BoxGeometry(BLOCK_W, CURB_H, BLOCK_W),
+        [curbSideMat, curbSideMat, isPlaza ? grassMat : sidewalkMat, curbSideMat, curbSideMat, curbSideMat]
+      );
+      baseTop.position.set(cx, CURB_H / 2, cz);
+      scene.add(baseTop);
+      addBoxCollider(cx, cz, BLOCK_W, BLOCK_W, CURB_H, false);
+
+      if (isAvengers) {
+        buildAvengersTower();
+        continue;
+      }
+
+      if (isPlaza) {
+        // Süs havuzu + ağaçlar -> Avengers Kulesine açık görüş koridoru!
+        const basin = new THREE.Mesh(
+          new THREE.CylinderGeometry(12, 12.6, 0.9, 28),
+          new THREE.MeshStandardMaterial({ color: 0x7c8491, roughness: 0.7 })
+        );
+        basin.position.set(cx, CURB_H + 0.45, cz);
+        scene.add(basin);
+        const pool = new THREE.Mesh(
+          new THREE.CylinderGeometry(10.8, 10.8, 0.25, 28),
+          new THREE.MeshStandardMaterial({ color: 0x1e6fa0, roughness: 0.15, metalness: 0.65 })
+        );
+        pool.position.set(cx, CURB_H + 0.92, cz);
+        scene.add(pool);
+        [[-22, -20], [22, -20], [-22, 18], [22, 18], [-22, 0], [22, 0]].forEach(([tx, tz]) => {
+          makeTree(cx + tx, CURB_H, cz + tz, 1.3);
+        });
+        continue;
+      }
+
+      if (isSpawnBlock) {
+        // Oyuncunun üzerinde doğduğu 48m yüksekliğinde manzara terası
+        const h = 48;
+        const m = new THREE.Mesh(new THREE.BoxGeometry(46, h, 46), bldgMats[0]);
+        m.position.set(cx, CURB_H + h / 2, cz);
+        scene.add(m);
+        addBoxCollider(cx, cz, 46, 46, CURB_H + h, true);
+        // Korkuluk kenarı
+        const rail = new THREE.Mesh(new THREE.BoxGeometry(20, 1.1, 0.8), steelSilverMat);
+        rail.position.set(cx, CURB_H + h + 0.55, cz - 22.4);
+        scene.add(rail);
+        continue;
+      }
+
+      // Diğer bloklar: YÜKSELTİLMİŞ gökdelenler (110m – 275m)
+      const distFromCenter = Math.hypot(ix - 5, iz - 5);
+      const count = distFromCenter > 3.5 ? 2 : 1;
+      for (let b = 0; b < count; b++) {
+        const bw = count === 1 ? rand(38, 52) : rand(24, 27);
+        const bd = count === 1 ? rand(38, 52) : rand(38, 50);
+        const bx = count === 1 ? cx : cx + (b === 0 ? -15 : 15);
+        const bz = cz + (count === 1 ? 0 : rand(-4, 4));
+        const baseH = distFromCenter < 2.3 ? rand(155, 245) : distFromCenter < 4.2 ? rand(120, 210) : rand(95, 165);
+        const mat = bldgMats[Math.floor(Math.random() * bldgMats.length)];
+
+        const tower = new THREE.Mesh(new THREE.BoxGeometry(bw, baseH, bd), mat);
+        tower.position.set(bx, CURB_H + baseH / 2, bz);
+        scene.add(tower);
+        let topH = CURB_H + baseH;
+
+        // Kademeli üst gökdelen katı
+        if (Math.random() > 0.25) {
+          const h2 = rand(22, 48);
+          const w2 = bw * rand(0.62, 0.78);
+          const d2 = bd * rand(0.62, 0.78);
+          const t2 = new THREE.Mesh(new THREE.BoxGeometry(w2, h2, d2), mat);
+          t2.position.set(bx, topH + h2 / 2, bz);
+          scene.add(t2);
+          topH += h2;
+          // Çatı tacı veya anten iğnesi
+          if (Math.random() > 0.48) {
+            const spH = rand(22, 46);
+            const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.9, spH, 6), steelSilverMat);
+            sp.position.set(bx, topH + spH / 2, bz);
+            scene.add(sp);
+            const bkn = new THREE.Mesh(new THREE.SphereGeometry(0.85, 6, 6), beaconMat.clone());
+            bkn.position.set(bx, topH + spH, bz);
+            scene.add(bkn);
+            beacons.push({ mat: bkn.material, phase: Math.random() * Math.PI * 2 });
+          } else {
+            const cap = new THREE.Mesh(new THREE.BoxGeometry(w2 + 0.6, 1.4, d2 + 0.6), roofMat);
+            cap.position.set(bx, topH + 0.7, bz);
+            scene.add(cap);
+          }
+        }
+        addBoxCollider(bx, bz, bw, bd, CURB_H + baseH, true);
+      }
+      // Kaldırım köşelerine birkaç şehir ağacı
+      if ((ix + iz) % 2 === 0) makeTree(cx - 28, CURB_H, cz - 28, 0.95);
+    }
+  }
+
+  // Trafik arabaları (tam y = 0 üzerinde sağ şeritte kayar)
+  const cars = [];
+  const carColors = [0xd63638, 0xe8b923, 0xe2e8f0, 0x2563eb, 0x334155];
+  const roadLines = [-280, -200, -120, -40, 40, 120, 200, 280];
+  for (let i = 0; i < 24; i++) {
+    const cg = new THREE.Group();
+    const col = carColors[i % carColors.length];
+    const body = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.95, 4.4), new THREE.MeshStandardMaterial({ color: col, roughness: 0.4, metalness: 0.5 }));
+    body.position.y = 0.72;
+    const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.65, 2.2), new THREE.MeshStandardMaterial({ color: 0x162235, roughness: 0.2 }));
+    cabin.position.set(0, 1.45, -0.2);
+    const hl = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.22, 0.12), new THREE.MeshBasicMaterial({ color: 0xfff0c0 }));
+    hl.position.set(0, 0.7, 2.22);
+    const tl = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.22, 0.12), new THREE.MeshBasicMaterial({ color: 0xff2b38 }));
+    tl.position.set(0, 0.7, -2.22);
+    cg.add(body, cabin, hl, tl);
+    const axis = i % 2 === 0 ? 'z' : 'x';
+    const dir = (i % 4 < 2) ? 1 : -1;
+    const line = roadLines[i % roadLines.length];
+    const laneOffset = dir * 4.0;
+    const speed = 13 + (i % 5) * 2.5;
+    const pos = rand(-340, 340);
+    if (axis === 'z') {
+      cg.position.set(line + laneOffset, 0, pos);
+      cg.rotation.y = dir === 1 ? 0 : Math.PI;
+    } else {
+      cg.position.set(pos, 0, line - laneOffset);
+      cg.rotation.y = dir === 1 ? Math.PI / 2 : -Math.PI / 2;
+    }
+    scene.add(cg);
+    cars.push({ mesh: cg, axis, dir, speed });
+  }
+
+  // === 3B SPIDER-MAN ELLERİ (KONTROLCÜ + EL TAKİBİ + PC) ===
+  const gloveWebMat = new THREE.MeshStandardMaterial({ map: makeSpiderGloveTex(), roughness: 0.42, metalness: 0.1 });
+  const gloveBlueMat = new THREE.MeshStandardMaterial({ color: 0x143e8a, roughness: 0.5, metalness: 0.1 });
+  const cuffMat = new THREE.MeshStandardMaterial({ color: 0x262c36, roughness: 0.3, metalness: 0.85 });
+  const nozzleMat = new THREE.MeshBasicMaterial({ color: 0xff4c54 });
+
+  // Anatomik düz Spider-Man eli (Kontrolcü ve PC önizleme için)
+  function createSpiderControllerHand(side) {
+    // Lokal: -Z parmak ucu, +Y el sırtı (kırmızı ağ), -Y avuç (mavi + ağ atıcı), +Z bilek
+    const root = new THREE.Group();
+    const hand = new THREE.Group();
+    root.add(hand);
+
+    // Avuç içi (mavi alt tabaka + kırmızı ağ sırtı)
+    const palmBlue = new THREE.Mesh(new THREE.BoxGeometry(0.088, 0.017, 0.095), gloveBlueMat);
+    palmBlue.position.set(0, -0.008, -0.025);
+    const palmRed = new THREE.Mesh(new THREE.BoxGeometry(0.091, 0.016, 0.098), gloveWebMat);
+    palmRed.position.set(0, 0.009, -0.025);
+    hand.add(palmBlue, palmRed);
+
+    // Bileklik + Ağ-Atıcı mekanizması (avuç tarafında)
+    const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.041, 0.038, 0.068, 12), cuffMat);
+    cuff.rotation.x = Math.PI / 2;
+    cuff.position.set(0, 0, 0.056);
+    hand.add(cuff);
+    const shooter = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.018, 0.045), steelSilverMat);
+    shooter.position.set(0, -0.036, 0.042);
+    hand.add(shooter);
+    const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.018, 8), nozzleMat);
+    nozzle.rotation.x = Math.PI / 2;
+    nozzle.position.set(0, -0.036, 0.012);
+    hand.add(nozzle);
+
+    // Parmaklar (2 eklemli, Thwip ve yumruk animasyonlu)
+    const fingers = {};
+    const specs = [
+      { name: 'index',  x: -side * 0.030, z: -0.072, l1: 0.042, l2: 0.036, r: 0.010, mat: gloveWebMat },
+      { name: 'middle', x: -side * 0.009, z: -0.075, l1: 0.047, l2: 0.039, r: 0.0105, mat: gloveWebMat },
+      { name: 'ring',   x:  side * 0.013, z: -0.073, l1: 0.043, l2: 0.036, r: 0.010, mat: gloveWebMat },
+      { name: 'pinky',  x:  side * 0.034, z: -0.068, l1: 0.035, l2: 0.029, r: 0.0088, mat: gloveWebMat }
+    ];
+    specs.forEach((sp) => {
+      const p1 = new THREE.Group();
+      p1.position.set(sp.x, 0.002, sp.z);
+      const b1 = new THREE.Mesh(new THREE.CylinderGeometry(sp.r * 0.92, sp.r, sp.l1, 8), sp.mat);
+      b1.rotation.x = Math.PI / 2;
+      b1.position.z = -sp.l1 / 2;
+      const k1 = new THREE.Mesh(new THREE.SphereGeometry(sp.r * 1.04, 8, 8), sp.mat);
+      const p2 = new THREE.Group();
+      p2.position.z = -sp.l1;
+      const b2 = new THREE.Mesh(new THREE.CylinderGeometry(sp.r * 0.72, sp.r * 0.9, sp.l2, 8), sp.mat);
+      b2.rotation.x = Math.PI / 2;
+      b2.position.z = -sp.l2 / 2;
+      const tip = new THREE.Mesh(new THREE.SphereGeometry(sp.r * 0.75, 8, 8), sp.mat);
+      tip.position.z = -sp.l2;
+      p2.add(b2, tip);
+      p1.add(k1, b1, p2);
+      hand.add(p1);
+      fingers[sp.name] = { p1, p2, a1: -0.22, a2: -0.28 };
+    });
+    // Başparmak
+    const tp1 = new THREE.Group();
+    tp1.position.set(-side * 0.044, -0.004, -0.015);
+    tp1.rotation.y = side * 0.58;
+    const tb1 = new THREE.Mesh(new THREE.CylinderGeometry(0.010, 0.012, 0.040, 8), gloveWebMat);
+    tb1.rotation.x = Math.PI / 2;
+    tb1.position.z = -0.020;
+    const tp2 = new THREE.Group();
+    tp2.position.z = -0.040;
+    const tb2 = new THREE.Mesh(new THREE.CylinderGeometry(0.0085, 0.010, 0.032, 8), gloveWebMat);
+    tb2.rotation.x = Math.PI / 2;
+    tb2.position.z = -0.016;
+    tp2.add(tb2); tp1.add(tb1, tp2);
+    hand.add(tp1);
+    fingers.thumb = { p1: tp1, p2: tp2, a1: -0.2, a2: -0.25 };
+
+    // Kontrolcü tutuş eksenine hizalama (başparmak yukarı, avuç içe, el sırtı dışa)
+    hand.rotation.z = -side * (Math.PI / 2);
+    hand.rotation.x = 0.22;
+
+    return { root, nozzle, fingers, pose: 'idle' };
+  }
+
+  function animateSpiderHand(hObj, pose, dt) {
+    const k = Math.min(1, dt * 15);
+    const targets = pose === 'thwip'
+      ? { index: [0.06, 0.04], middle: [-1.42, -1.52], ring: [-1.42, -1.52], pinky: [0.08, 0.05], thumb: [-0.85, -0.9] }
+      : pose === 'fist'
+      ? { index: [-1.38, -1.45], middle: [-1.45, -1.52], ring: [-1.45, -1.52], pinky: [-1.38, -1.42], thumb: [-1.05, -0.95] }
+      : { index: [-0.22, -0.26], middle: [-0.28, -0.32], ring: [-0.32, -0.36], pinky: [-0.30, -0.34], thumb: [-0.18, -0.20] };
+    Object.keys(targets).forEach((name) => {
+      const f = hObj.fingers[name];
+      f.a1 = THREE.MathUtils.lerp(f.a1, targets[name][0], k);
+      f.a2 = THREE.MathUtils.lerp(f.a2, targets[name][1], k);
+      f.p1.rotation.x = f.a1;
+      f.p2.rotation.x = f.a2;
+    });
+  }
+
+  // 25 Eklemli Gerçek El Takibi Spider-Man Eli
+  const HAND_BONES = [
+    ['wrist', 'thumb-metacarpal'], ['thumb-metacarpal', 'thumb-phalanx-proximal'], ['thumb-phalanx-proximal', 'thumb-phalanx-distal'], ['thumb-phalanx-distal', 'thumb-tip'],
+    ['wrist', 'index-finger-metacarpal'], ['index-finger-metacarpal', 'index-finger-phalanx-proximal'], ['index-finger-phalanx-proximal', 'index-finger-phalanx-intermediate'], ['index-finger-phalanx-intermediate', 'index-finger-phalanx-distal'], ['index-finger-phalanx-distal', 'index-finger-tip'],
+    ['wrist', 'middle-finger-metacarpal'], ['middle-finger-metacarpal', 'middle-finger-phalanx-proximal'], ['middle-finger-phalanx-proximal', 'middle-finger-phalanx-intermediate'], ['middle-finger-phalanx-intermediate', 'middle-finger-phalanx-distal'], ['middle-finger-phalanx-distal', 'middle-finger-tip'],
+    ['wrist', 'ring-finger-metacarpal'], ['ring-finger-metacarpal', 'ring-finger-phalanx-proximal'], ['ring-finger-phalanx-proximal', 'ring-finger-phalanx-intermediate'], ['ring-finger-phalanx-intermediate', 'ring-finger-phalanx-distal'], ['ring-finger-phalanx-distal', 'ring-finger-tip'],
+    ['wrist', 'pinky-finger-metacarpal'], ['pinky-finger-metacarpal', 'pinky-finger-phalanx-proximal'], ['pinky-finger-phalanx-proximal', 'pinky-finger-phalanx-intermediate'], ['pinky-finger-phalanx-intermediate', 'pinky-finger-phalanx-distal'], ['pinky-finger-phalanx-distal', 'pinky-finger-tip']
+  ];
+  const JOINT_NAMES = Array.from(new Set(HAND_BONES.flat()));
+  const _vA = new THREE.Vector3(), _vB = new THREE.Vector3(), _vDir = new THREE.Vector3(), _vMid = new THREE.Vector3();
+  const _vUp = new THREE.Vector3(0, 1, 0), _vW = new THREE.Vector3(), _vIdx = new THREE.Vector3(), _vPnk = new THREE.Vector3();
+  const _vX = new THREE.Vector3(), _vY = new THREE.Vector3(), _vZ = new THREE.Vector3(), _mat4 = new THREE.Matrix4();
+
+  function createTrackedSpiderHandVisual(handObj) {
+    const grp = new THREE.Group();
+    grp.visible = false;
+    const boneGeo = new THREE.CylinderGeometry(0.85, 1.0, 1.0, 8);
+    const bones = HAND_BONES.map(([a, b]) => {
+      const m = new THREE.Mesh(boneGeo, (a === 'wrist' || b.includes('metacarpal')) ? gloveBlueMat : gloveWebMat);
+      grp.add(m);
+      return { a, b, mesh: m };
+    });
+    const jointGeo = new THREE.SphereGeometry(1.0, 8, 8);
+    const joints = {};
+    JOINT_NAMES.forEach((n) => {
+      const m = new THREE.Mesh(jointGeo, n.includes('tip') ? gloveWebMat : gloveWebMat);
+      grp.add(m);
+      joints[n] = m;
+    });
+    // Örümcek ağı dokulu katı el sırtı/avuç + bilek ağ atıcısı
+    const palm = new THREE.Mesh(new THREE.BoxGeometry(0.082, 0.025, 0.088), [gloveBlueMat, gloveBlueMat, gloveWebMat, gloveBlueMat, gloveBlueMat, gloveBlueMat]);
+    const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.034, 0.055, 12), cuffMat);
+    cuff.rotation.x = Math.PI / 2;
+    const nozzle = new THREE.Mesh(new THREE.SphereGeometry(0.011, 8, 8), nozzleMat);
+    grp.add(palm, cuff, nozzle);
+    handObj.add(grp);
+    return { grp, bones, joints, palm, cuff, nozzle };
+  }
+
+  function updateTrackedSpiderHand(vrHand, vis, side) {
+    const wj = vrHand.joints['wrist'];
+    const ij = vrHand.joints['index-finger-phalanx-proximal'];
+    const pj = vrHand.joints['pinky-finger-phalanx-proximal'];
+    const mj = vrHand.joints['middle-finger-phalanx-proximal'];
+    if (!wj || !wj.visible || !ij || !ij.visible || !pj || !pj.visible || !mj || !mj.visible) {
+      vis.grp.visible = false;
+      return { tracked: false, pose: 'idle' };
+    }
+    vis.grp.visible = true;
+    vis.bones.forEach(({ a, b, mesh }) => {
+      const ja = vrHand.joints[a], jb = vrHand.joints[b];
+      if (!ja || !jb || !ja.visible || !jb.visible) { mesh.visible = false; return; }
+      mesh.visible = true;
+      _vDir.subVectors(jb.position, ja.position);
+      const len = Math.max(0.004, _vDir.length());
+      _vMid.addVectors(ja.position, jb.position).multiplyScalar(0.5);
+      mesh.position.copy(_vMid);
+      mesh.quaternion.setFromUnitVectors(_vUp, _vDir.normalize());
+      const rad = Math.max(0.0068, ((ja.jointRadius || 0.0085) + (jb.jointRadius || 0.0085)) * 0.56);
+      mesh.scale.set(rad, len, rad);
+    });
+    JOINT_NAMES.forEach((n) => {
+      const j = vrHand.joints[n];
+      const m = vis.joints[n];
+      if (!j || !j.visible) { m.visible = false; return; }
+      m.visible = true;
+      m.position.copy(j.position);
+      const r = Math.max(0.0072, (j.jointRadius || 0.0085) * 1.12);
+      m.scale.setScalar(r);
+    });
+    // El ayası & bileklik oryantasyonu
+    _vW.copy(wj.position);
+    _vIdx.copy(ij.position);
+    _vPnk.copy(pj.position);
+    _vZ.subVectors(_vW, mj.position).normalize(); // +Z bilek
+    _vX.subVectors(_vPnk, _vIdx).multiplyScalar(side).normalize();
+    _vY.crossVectors(_vZ, _vX).normalize(); // +Y el sırtı
+    _vX.crossVectors(_vY, _vZ).normalize();
+    _mat4.makeBasis(_vX, _vY, _vZ);
+    vis.palm.position.addVectors(_vW, mj.position).multiplyScalar(0.5);
+    vis.palm.quaternion.setFromRotationMatrix(_mat4);
+    vis.cuff.position.copy(_vW).addScaledVector(_vZ, 0.032);
+    vis.cuff.quaternion.setFromRotationMatrix(_mat4);
+    vis.cuff.rotateX(Math.PI / 2);
+    vis.nozzle.position.copy(_vW).addScaledVector(_vY, -0.026).addScaledVector(_vZ, -0.008);
+
+    // Ölçekten bağımsız Jest Algılama (Thwip / Yumruk)
+    const palmLen = Math.max(0.04, _vW.distanceTo(mj.position));
+    const ext = (tip) => {
+      const jt = vrHand.joints[tip];
+      return jt && jt.visible ? _vW.distanceTo(jt.position) / palmLen : 1.0;
+    };
+    const eI = ext('index-finger-tip'), eM = ext('middle-finger-tip'), eR = ext('ring-finger-tip'), eP = ext('pinky-finger-tip');
+    let pose = 'idle';
+    if (eI > 1.44 && eP > 1.36 && eM < 1.32 && eR < 1.32) pose = 'thwip';
+    else if (eI < 1.28 && eM < 1.28 && eR < 1.28 && eP < 1.28) pose = 'fist';
+    return { tracked: true, pose };
+  }
+
+  // VR Kontrolcü ve El Takibi Slotlarını Bağla
+  const slots = [0, 1].map((idx) => {
+    const grip = renderer.xr.getControllerGrip(idx);
+    const ctrl = renderer.xr.getController(idx);
+    const vrHand = renderer.xr.getHand(idx);
+    const slot = {
+      idx, grip, ctrl, vrHand,
+      handedness: idx === 0 ? 'left' : 'right',
+      side: idx === 0 ? -1 : 1,
+      ctrlVisual: createSpiderControllerHand(idx === 0 ? -1 : 1),
+      handVisual: createTrackedSpiderHandVisual(vrHand),
+      isHandTracked: false,
+      trigger: false,
+      squeeze: false,
+      gamepad: null,
+      pose: 'idle'
+    };
+    grip.add(slot.ctrlVisual.root);
+    ctrl.addEventListener('connected', (ev) => {
+      slot.handedness = ev.data.handedness || slot.handedness;
+      slot.side = slot.handedness === 'left' ? -1 : 1;
+      slot.gamepad = ev.data.gamepad || null;
+      grip.remove(slot.ctrlVisual.root);
+      slot.ctrlVisual = createSpiderControllerHand(slot.side);
+      grip.add(slot.ctrlVisual.root);
+    });
+    ctrl.addEventListener('selectstart', () => { slot.trigger = true; });
+    ctrl.addEventListener('selectend', () => { slot.trigger = false; });
+    ctrl.addEventListener('squeezestart', () => { slot.squeeze = true; });
+    ctrl.addEventListener('squeezeend', () => { slot.squeeze = false; });
+    vrHand.addEventListener('connected', (ev) => {
+      slot.handedness = ev.data.handedness || slot.handedness;
+      slot.side = slot.handedness === 'left' ? -1 : 1;
+    });
+    rig.add(grip, ctrl, vrHand);
+    return slot;
+  });
+
+  // PC Önizleme Spider-Man Eldivenleri (VR açılınca otomatik gizlenir)
+  const pcLeft = createSpiderControllerHand(-1);
+  const pcRight = createSpiderControllerHand(1);
+  pcLeft.root.position.set(-0.32, -0.25, -0.52);
+  pcRight.root.position.set(0.32, -0.25, -0.52);
+  pcLeft.root.rotation.set(0.18, -0.18, 0.1);
+  pcRight.root.rotation.set(0.18, 0.18, -0.1);
+  camera.add(pcLeft.root, pcRight.root);
+
+  // === AĞ ÇİZGİSİ VE HEDEF NOKTASI ===
+  const webMat = new THREE.MeshBasicMaterial({ color: 0xf4f8ff });
+  const webStrand = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 1, 6), webMat);
+  webStrand.visible = false;
+  scene.add(webStrand);
+  const webDot = new THREE.Mesh(new THREE.SphereGeometry(0.55, 8, 8), new THREE.MeshBasicMaterial({ color: 0x6ce5ff }));
+  webDot.visible = false;
+  scene.add(webDot);
+
+  // === FİZİK & AĞ SALLANMA SİSTEMİ ===
+  const SPAWN = new THREE.Vector3(0, 48.35, 146);
+  const vel = new THREE.Vector3();
+  let onGround = false;
+  let webActive = false;
+  let webAnchor = new THREE.Vector3();
+  let webLen = 40;
+  let webSlot = null;
+  let snapCooldown = 0;
+
+  let pcActive = false;
+  let yaw = 0, pitch = 0.24; // Doğrudan Avengers Kulesine bakarak başla!
+  let pcDown = false;
+  let dragLook = false;
+  let lastMX = 0, lastMY = 0;
+  const keys = {};
+
+  function resetPlayer() {
+    rig.position.copy(SPAWN);
+    vel.set(0, 0, 0);
+    yaw = 0; pitch = 0.24;
+    webActive = false; webStrand.visible = false; webDot.visible = false;
+    camera.rotation.set(pitch, yaw, 0, 'YXZ');
+  }
+  resetPlayer();
+
+  // Hızlı AABB bina ankraj seçimi
+  const _rayDir = new THREE.Vector3(), _rayOrg = new THREE.Vector3(), _hitP = new THREE.Vector3();
+  function findAnchor(origin, dir) {
+    let best = null, bestScore = Infinity;
+    for (let i = 0; i < colliders.length; i++) {
+      const c = colliders[i];
+      if (!c.isRoof || c.topY < 16) continue;
+      // En yakın nokta
+      const nx = Math.max(c.minX, Math.min(origin.x, c.maxX));
+      const nz = Math.max(c.minZ, Math.min(origin.z, c.maxZ));
+      const ny = Math.max(12, Math.min(origin.y + 34, c.topY - 2));
+      _hitP.set(nx, ny, nz);
+      const dx = nx - origin.x, dy = ny - origin.y, dz = nz - origin.z;
+      const dist = Math.hypot(dx, dy, dz);
+      if (dist < 14 || dist > 220) continue;
+      const dot = (dx * dir.x + dy * dir.y + dz * dir.z) / dist;
+      if (dot < 0.25) continue;
+      const score = dist * (1.28 - dot * 0.95);
+      if (score < bestScore) { bestScore = score; best = _hitP.clone(); }
+    }
+    return best;
+  }
+
+  function shootWeb(origin, dir, ownerSlot) {
+    const a = findAnchor(origin, dir);
+    if (!a) return false;
+    webActive = true;
+    webSlot = ownerSlot;
+    webAnchor.copy(a);
+    webLen = Math.max(12, Math.min(180, origin.distanceTo(webAnchor)));
+    webStrand.visible = true;
+    webDot.visible = true;
+    webDot.position.copy(webAnchor);
+    return true;
+  }
+
+  function releaseWeb() {
+    if (!webActive) return;
+    webActive = false;
+    webSlot = null;
+    webStrand.visible = false;
+    webDot.visible = false;
+    // Sallanma sonu fırlatma ivmesi
+    if (vel.length() > 8) {
+      vel.y += 4.2;
+      vel.multiplyScalar(1.06);
+    }
+  }
+
+  // === GİRİŞ OLAYLARI (PC) ===
+  window.addEventListener('keydown', (e) => {
+    keys[e.code] = true;
+    if (e.code === 'KeyR') resetPlayer();
+    if (e.code === 'Space' && onGround && !renderer.xr.isPresenting) { vel.y = 19; onGround = false; }
+  });
+  window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+  renderer.domElement.addEventListener('mousedown', (e) => {
+    if (!pcActive || renderer.xr.isPresenting) return;
+    if (e.button === 0) { pcDown = true; lastMX = e.clientX; lastMY = e.clientY; }
+    if (e.button === 2) { dragLook = true; lastMX = e.clientX; lastMY = e.clientY; }
+  });
+  window.addEventListener('mouseup', (e) => {
+    if (e.button === 0) pcDown = false;
+    if (e.button === 2) dragLook = false;
+  });
+  window.addEventListener('mousemove', (e) => {
+    if (!pcActive || renderer.xr.isPresenting) return;
+    if (document.pointerLockElement === renderer.domElement) {
+      yaw -= e.movementX * 0.0024;
+      pitch = Math.max(-1.35, Math.min(1.4, pitch - e.movementY * 0.0024));
+    } else if (dragLook || pcDown) {
+      yaw -= (e.clientX - lastMX) * 0.004;
+      pitch = Math.max(-1.35, Math.min(1.4, pitch - (e.clientY - lastMY) * 0.004));
+      lastMX = e.clientX; lastMY = e.clientY;
+    }
+  });
+  renderer.domElement.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  // === WEBXR OTURUM BAŞLATMA ===
+  let xrSupported = false;
+  if ('xr' in navigator) {
+    navigator.xr.isSessionSupported('immersive-vr').then((ok) => {
+      xrSupported = ok;
+      vrBtn.disabled = !ok;
+      statusEl.textContent = ok ? 'Hazır! (Meta Quest VR algılandı)' : 'Hazır! (PC Modu - VR başlığı algılanmadı)';
+    }).catch(() => { statusEl.textContent = 'Hazır! (PC Modu)'; });
+  } else {
+    statusEl.textContent = 'Hazır! (PC Modu - WebXR desteklenmiyor)';
+  }
+
+  vrBtn.addEventListener('click', async () => {
+    if (!xrSupported) return;
+    try {
+      const session = await navigator.xr.requestSession('immersive-vr', {
+        optionalFeatures: ['local-floor', 'bounded-floor', 'hand-tracking']
+      });
+      renderer.xr.setReferenceSpaceType('local-floor');
+      await renderer.xr.setSession(session);
+      ovEl.style.display = 'none';
+      hudEl.style.display = 'none';
+      crossEl.style.display = 'none';
+      pcActive = false;
+      pcLeft.root.visible = false;
+      pcRight.root.visible = false;
+      camera.position.set(0, 0, 0);
+      session.addEventListener('end', () => {
+        ovEl.style.display = 'flex';
+        pcLeft.root.visible = true;
+        pcRight.root.visible = true;
+        camera.position.set(0, 1.65, 0);
+      });
+    } catch (e) { showErr(e); }
+  });
+
+  pcBtn.addEventListener('click', () => {
+    pcActive = true;
+    ovEl.style.display = 'none';
+    hudEl.style.display = 'block';
+    crossEl.style.display = 'block';
+    camera.position.set(0, 1.65, 0);
+    camera.rotation.order = 'YXZ';
+    pcLeft.root.visible = true;
+    pcRight.root.visible = true;
+  });
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  // === ANA DÖNGÜ ===
+  const clock = new THREE.Clock();
+  const _fwd = new THREE.Vector3(), _right = new THREE.Vector3(), _move = new THREE.Vector3();
+  const _nozzleWorld = new THREE.Vector3(), _tmpDir = new THREE.Vector3();
+  let tAccum = 0;
+
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(0.05, clock.getDelta());
+    tAccum += dt;
+    const inVR = renderer.xr.isPresenting;
+
+    // Yavaş nefes alan çatı uyarı ışıkları (keskin çakma yok)
+    for (let i = 0; i < beacons.length; i++) {
+      const b = beacons[i];
+      const v = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(tAccum * 1.4 + b.phase));
+      b.mat.color.setRGB(v, v * 0.14, v * 0.14);
+    }
+
+    // Trafik akışı
+    for (let i = 0; i < cars.length; i++) {
+      const c = cars[i];
+      if (c.axis === 'z') {
+        c.mesh.position.z += c.dir * c.speed * dt;
+        if (c.mesh.position.z > 390) c.mesh.position.z = -390;
+        if (c.mesh.position.z < -390) c.mesh.position.z = 390;
+      } else {
+        c.mesh.position.x += c.dir * c.speed * dt;
+        if (c.mesh.position.x > 390) c.mesh.position.x = -390;
+        if (c.mesh.position.x < -390) c.mesh.position.x = 390;
+      }
+    }
+
+    let shootReq = false, reelReq = false;
+    let activeNozzleObj = null, shootOrigin = _rayOrg, shootDir = _rayDir;
+    let moveX = 0, moveZ = 0;
+
+    if (inVR) {
+      snapCooldown = Math.max(0, snapCooldown - dt);
+      let anyShoot = false;
+      slots.forEach((slot) => {
+        const res = updateTrackedSpiderHand(slot.vrHand, slot.handVisual, slot.side);
+        slot.isHandTracked = res.tracked;
+        // El takibi açıksa kontrolcü eldivenini gizle (çift el çıkmasın)
+        slot.ctrlVisual.root.visible = !res.tracked;
+
+        if (res.tracked) {
+          slot.pose = res.pose;
+          if (res.pose === 'thwip') {
+            anyShoot = true;
+            if (!webActive) {
+              slot.handVisual.nozzle.getWorldPosition(_nozzleWorld);
+              camera.getWorldDirection(_tmpDir);
+              shootWeb(_nozzleWorld, _tmpDir, slot);
+            }
+          }
+          if (res.pose === 'fist') reelReq = true;
+        } else {
+          // Kontrolcü butonları & parmak animasyonu
+          const trig = slot.trigger || (slot.gamepad && slot.gamepad.buttons[0] && slot.gamepad.buttons[0].pressed);
+          const grip = slot.squeeze || (slot.gamepad && slot.gamepad.buttons[1] && slot.gamepad.buttons[1].pressed);
+          slot.pose = trig ? 'thwip' : grip ? 'fist' : 'idle';
+          animateSpiderHand(slot.ctrlVisual, slot.pose, dt);
+          if (trig) {
+            anyShoot = true;
+            if (!webActive) {
+              slot.ctrlVisual.nozzle.getWorldPosition(_nozzleWorld);
+              slot.ctrl.getWorldDirection(_tmpDir).negate();
+              shootWeb(_nozzleWorld, _tmpDir, slot);
+            }
+          }
+          if (grip) reelReq = true;
+          // Analog çubuklar (sol: hareket, sağ: dönüş)
+          if (slot.gamepad && slot.gamepad.axes && slot.gamepad.axes.length >= 4) {
+            const ax = slot.gamepad.axes[2], ay = slot.gamepad.axes[3];
+            if (slot.handedness === 'left') { moveX = ax; moveZ = ay; }
+            if (slot.handedness === 'right' && Math.abs(ax) > 0.65 && snapCooldown <= 0) {
+              rig.rotation.y -= Math.sign(ax) * THREE.MathUtils.degToRad(35);
+              snapCooldown = 0.28;
+            }
+          }
+        }
+      });
+      if (!anyShoot && webActive) releaseWeb();
+      if (webActive && webSlot) {
+        activeNozzleObj = webSlot.isHandTracked ? webSlot.handVisual.nozzle : webSlot.ctrlVisual.nozzle;
+      }
+    } else if (pcActive) {
+      camera.rotation.set(pitch, yaw, 0, 'YXZ');
+      if (keys['KeyW'] || keys['ArrowUp']) moveZ -= 1;
+      if (keys['KeyS'] || keys['ArrowDown']) moveZ += 1;
+      if (keys['KeyA'] || keys['ArrowLeft']) moveX -= 1;
+      if (keys['KeyD'] || keys['ArrowRight']) moveX += 1;
+      reelReq = !!(keys['ShiftLeft'] || keys['ShiftRight'] || keys['KeyE']);
+      shootReq = pcDown;
+      pcRight.pose = pcDown ? 'thwip' : reelReq ? 'fist' : 'idle';
+      pcLeft.pose = reelReq ? 'fist' : 'idle';
+      animateSpiderHand(pcRight, pcRight.pose, dt);
+      animateSpiderHand(pcLeft, pcLeft.pose, dt);
+      if (shootReq && !webActive) {
+        pcRight.nozzle.getWorldPosition(shootOrigin);
+        camera.getWorldDirection(shootDir);
+        shootWeb(shootOrigin, shootDir, null);
+      } else if (!shootReq && webActive) {
+        releaseWeb();
+      }
+      activeNozzleObj = pcRight.nozzle;
+    }
+
+    // Yönlü hareket & hava kontrolü
+    camera.getWorldDirection(_fwd);
+    _fwd.y = 0;
+    if (_fwd.lengthSq() > 0.0001) _fwd.normalize();
+    _right.crossVectors(_fwd, _vUp).normalize();
+    _move.set(0, 0, 0).addScaledVector(_fwd, -moveZ).addScaledVector(_right, moveX);
+    if (_move.lengthSq() > 0.001) {
+      _move.normalize();
+      const accel = onGround ? 28 : 16;
+      vel.x += _move.x * accel * dt;
+      vel.z += _move.z * accel * dt;
+    }
+
+    // Yerçekimi & Sallanma Fiziği
+    vel.y -= 17.5 * dt;
+    if (webActive) {
+      const playerRef = rig.position.clone().add(new THREE.Vector3(0, 1.4, 0));
+      const toPlayer = playerRef.sub(webAnchor);
+      const dist = toPlayer.length();
+      if (reelReq) {
+        webLen = Math.max(8, webLen - 42 * dt);
+        const pullDir = toPlayer.clone().negate().normalize();
+        vel.addScaledVector(pullDir, 38 * dt);
+      }
+      if (dist > webLen) {
+        const n = toPlayer.divideScalar(Math.max(0.001, dist));
+        const radial = vel.dot(n);
+        if (radial > 0) vel.addScaledVector(n, -radial);
+        rig.position.addScaledVector(n, -(dist - webLen) * 0.72);
+      }
+      // Hafif ileri sallanma desteği
+      camera.getWorldDirection(_tmpDir);
+      vel.addScaledVector(_tmpDir, 7.5 * dt);
+    }
+
+    // Hava direnci & Konum güncellemesi
+    const damp = onGround ? 0.84 : webActive ? 0.996 : 0.992;
+    vel.x *= Math.pow(damp, dt * 60);
+    vel.z *= Math.pow(damp, dt * 60);
+    const maxSpeed = 68;
+    if (vel.length() > maxSpeed) vel.setLength(maxSpeed);
+    rig.position.addScaledVector(vel, dt);
+
+    // Bina ve Kaldırım Çarpışma Çözümü
+    let floorY = 0;
+    const radP = 0.85;
+    for (let i = 0; i < colliders.length; i++) {
+      const c = colliders[i];
+      const inX = rig.position.x > c.minX - radP && rig.position.x < c.maxX + radP;
+      const inZ = rig.position.z > c.minZ - radP && rig.position.z < c.maxZ + radP;
+      if (!inX || !inZ) continue;
+      if (rig.position.y >= c.topY - 2.3) {
+        if (c.topY > floorY) floorY = c.topY;
+      } else if (c.isRoof) {
+        const dx1 = Math.abs(rig.position.x - (c.minX - radP));
+        const dx2 = Math.abs((c.maxX + radP) - rig.position.x);
+        const dz1 = Math.abs(rig.position.z - (c.minZ - radP));
+        const dz2 = Math.abs((c.maxZ + radP) - rig.position.z);
+        const m = Math.min(dx1, dx2, dz1, dz2);
+        if (m === dx1) { rig.position.x = c.minX - radP; vel.x = Math.min(0, vel.x); }
+        else if (m === dx2) { rig.position.x = c.maxX + radP; vel.x = Math.max(0, vel.x); }
+        else if (m === dz1) { rig.position.z = c.minZ - radP; vel.z = Math.min(0, vel.z); }
+        else { rig.position.z = c.maxZ + radP; vel.z = Math.max(0, vel.z); }
+      }
+    }
+    if (rig.position.y <= floorY) {
+      rig.position.y = floorY;
+      vel.y = Math.max(0, vel.y);
+      onGround = true;
+    } else {
+      onGround = false;
+    }
+    // Şehir sınır koruması
+    rig.position.x = Math.max(-HALF + 8, Math.min(HALF - 8, rig.position.x));
+    rig.position.z = Math.max(-HALF + 8, Math.min(HALF - 8, rig.position.z));
+
+    // Ağ çizgisini aktif ağ-atıcı ucundan ankraja ger
+    if (webActive && activeNozzleObj) {
+      activeNozzleObj.getWorldPosition(_nozzleWorld);
+      _vDir.subVectors(webAnchor, _nozzleWorld);
+      const len = Math.max(0.1, _vDir.length());
+      _vMid.addVectors(_nozzleWorld, webAnchor).multiplyScalar(0.5);
+      webStrand.position.copy(_vMid);
+      webStrand.scale.set(1, len, 1);
+      webStrand.quaternion.setFromUnitVectors(_vUp, _vDir.normalize());
+    }
+
+    if (pcActive && !inVR) {
+      spEl.textContent = Math.round(vel.length() * 3.6);
+      alEl.textContent = Math.round(rig.position.y);
+      avEl.textContent = Math.round(Math.hypot(rig.position.x, rig.position.z - 25));
+    }
+
+    renderer.render(scene, camera);
+  });
+} catch (err) {
+  showErr(err);
 }
-loadThree(0);
-})();
 </script>
 </body>
 </html>
