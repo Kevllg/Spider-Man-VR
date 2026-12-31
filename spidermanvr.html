@@ -29,12 +29,12 @@ button:hover{transform:translateY(-1px)}
 <body>
 <div id="err"></div>
 <div id="cross"></div>
-<div id="hud">Hız: <b id="sp">0</b> km/s | Yükseklik: <b id="al">0</b> m<br>Sol Ağ (<b id="wbl">Hazır</b>) • Sağ Ağ (<b id="wbr">Hazır</b>)<br>Sol Tık: Sağ Ağ • Q: Sol Ağ (bilekte tutar, uçmaz)<br>Shift Basılı Tut + Fareyi Aşağı Sert Çek: Uç • Shift Bırak: Ağ Gider • Sağ Tık Sürükle: Bak • R: Sıfırla</div>
+<div id="hud">Hız: <b id="sp">0</b> km/s | Yükseklik: <b id="al">0</b> m<br>Sol Ağ (<b id="wbl">Hazır</b>) • Sağ Ağ (<b id="wbr">Hazır</b>)<br>Sol Tık: Sağ Ağ • Q: Sol Ağ (sallan &amp; uç, düşmezsin)<br>Shift Basılı Tut + Fareyi Aşağı Çek: Yukarı Sert Çık • Shift Bırak: Ağ Gider • Sağ Tık Sürükle: Bak • R: Sıfırla</div>
 <div id="ov">
   <div class="card">
-    <div class="badge">MANHATTAN WEBXR • SADECE AĞ HAREKETİ</div>
+    <div class="badge">MANHATTAN WEBXR • SALLAN, UÇ &amp; FIRLA</div>
     <h1>Spider-Man <span>VR &amp; PC</span></h1>
-    <p class="sub">Yürüme, koşma ve zıplama kapalı. Ağ bileğe tam kilitli kalır; tutunca uçmazsın, yumruk yapıp aşağı sert çekince uçarsın ve yumruğu açınca ağ otomatik gider.</p>
+    <p class="sub">Yürüme, koşma ve zıplama kapalı. Ağ attığında düşmeden sallanıp uçarsın; yumruk yapıp aşağı sert çekince yukarı sert fırlarsın; yumruğu açınca ağ otomatik gider.</p>
     <div id="status">WebXR kontrol ediliyor...</div>
     <div class="row">
       <button id="vrBtn" disabled>META QUEST VR BAŞLAT</button>
@@ -42,11 +42,11 @@ button:hover{transform:translateY(-1px)}
     </div>
     <div class="keys">
       <b>VR Ağ &amp; Uçuş (İki El Bağımsız):</b><br>
-      1. <b>Thwip / Tetik</b> → Ağ bileğine yapışır (<b>uçmazsın, bilekten gitmez!</b>)<br>
-      2. <b>Yumruk / Grip</b> yap ve elini <b>aşağı sert çek</b> → Fırlayıp uçarsın!<br>
-      3. <b>Yumruğu / Grip'i aç</b> → Ağ otomatik gider!<br>
+      1. <b>Thwip / Tetik</b> → Ağ bileğe kilitlenir; <b>düşmezsin, sallanıp uçarsın!</b><br>
+      2. <b>Yumruk / Grip</b> yapıp elini <b>aşağı sert çek</b> → <b>Yukarı sert fırlarsın!</b><br>
+      3. <b>Yumruğu / Grip'i aç</b> → Ağ otomatik gider, hızla süzülürsün!<br>
       <b>Diğer:</b> Yürüme/koşma/zıplama kapalı • Sağ çubuk = dön • Y = başlangıç çatısı<br>
-      <b>PC Modu:</b> Sol Tık (Sağ Ağ) / Q (Sol Ağ) → Shift basılı tut + fareyi aşağı sert çek → Shift bırak: ağ gider
+      <b>PC Modu:</b> Sol Tık (Sağ Ağ) / Q (Sol Ağ) = sallan &amp; uç • Shift + fare aşağı çek = yukarı sert çık • Shift bırak = ağ gider
     </div>
   </div>
 </div>
@@ -73,7 +73,7 @@ function showErr(e) {
 window.addEventListener('error', (ev) => showErr(ev.message || ev.error));
 window.addEventListener('unhandledrejection', (ev) => showErr(ev.reason));
 
-// Web Audio: thwip + zip + bırakma sesi
+// Web Audio: thwip + güçlü yukarı fırlama (zip) + bırakma sesi
 let audioCtx = null;
 function initAudio() {
   try {
@@ -105,7 +105,7 @@ function playNoiseBurst(len, q, f0, f1, vol, pow) {
   } catch {}
 }
 const playThwip = () => playNoiseBurst(0.14, 2.8, 2900, 520, 0.24, 1.7);
-const playZip = () => playNoiseBurst(0.17, 1.9, 580, 2200, 0.22, 1.4);
+const playZip = () => playNoiseBurst(0.19, 1.8, 520, 2450, 0.25, 1.3);
 const playRelease = () => playNoiseBurst(0.08, 1.4, 1150, 320, 0.11, 2.6);
 
 function pulseHaptic(slot, intensity = 0.45, duration = 55) {
@@ -763,7 +763,6 @@ try {
                     ij && ij.visible && pj && pj.visible && mj && mj.visible;
 
     if (!frameOk) {
-      // Kısa takip kaybında eldiveni ve ağın bilek kilidini ANINDA kapatma (0.35 sn tolerans)
       slot.lostTrackT += dt;
       if (slot.hasLastHand && slot.lostTrackT < 0.35) {
         return { tracked: true, stale: true, rawThwip: slot.thwipLatched, rawFist: slot.fistLatched };
@@ -827,7 +826,6 @@ try {
     const eI = ext('index-finger-tip'), eM = ext('middle-finger-tip'), eR = ext('ring-finger-tip'), eP = ext('pinky-finger-tip');
     const avg = (eI + eM + eR + eP) * 0.25;
 
-    // Birbirinden kesin ayrılmış thwip ve sıkı yumruk algılama
     const enterThwip = (eI > 1.48 && eP > 1.34 && eM < 1.30 && eR < 1.30);
     const keepThwip = (eI > 1.36 && eP > 1.22 && eM < 1.40 && eR < 1.40);
     const rawThwip = slot.thwipLatched ? keepThwip : enterThwip;
@@ -912,7 +910,7 @@ try {
   function updateRealisticWebVisuals(wRig, start, tAccum) {
     if (!validVec3(start) || !validVec3(wRig.anchor)) return;
     const prog = Math.max(0.06, Math.min(1, wRig.shootProg));
-    const isPulling = (wRig.state === 'pulling');
+    const isZip = (wRig.state === 'zip_up');
 
     const endX = THREE.MathUtils.lerp(start.x, wRig.anchor.x, prog);
     const endY = THREE.MathUtils.lerp(start.y, wRig.anchor.y, prog);
@@ -920,27 +918,25 @@ try {
     const dx = endX - start.x, dy = endY - start.y, dz = endZ - start.z;
     const dist = Math.max(0.05, Math.hypot(dx, dy, dz));
 
-    // Bilekten düz çıkış (t=0'da sarkma=0 ve türev=0!) — asla bilekten aşağı kopmuş gibi sarkmaz
-    const sagMax = isPulling ? 0.0 : (prog >= 0.99 ? Math.min(1.15, Math.max(0.05, dist * 0.015 + Math.max(0, wRig.len - dist) * 0.06)) : 0.0);
+    // Bilekten çıkışta sıfır sarkma; zip çekişinde tamamen dimdik gergin
+    const sagMax = isZip ? 0.0 : (prog >= 0.99 ? Math.min(0.65, Math.max(0.03, Math.max(0, wRig.len - dist) * 0.05)) : 0.0);
 
     for (let i = 0; i <= WEB_SEG; i++) {
       const t = i / WEB_SEG;
       const sShape = Math.pow(Math.sin(t * Math.PI), 1.45);
       const wave = wRig.whipTime > 0 ? Math.sin(t * Math.PI * 2.5 + wRig.whipTime * 52) * wRig.whipTime * 0.14 * sShape : 0;
-      const vib = isPulling ? Math.sin(tAccum * 64 + t * 8) * 0.008 * sShape : 0;
+      const vib = isZip ? Math.sin(tAccum * 74 + t * 9) * 0.010 * sShape : 0;
       _pts[i].set(
         start.x + dx * t + wave * 0.45,
         start.y + dy * t - sagMax * sShape + wave + vib,
         start.z + dz * t
       );
     }
-    // i=0 her koşulda milimetrik olarak nozzle merkezidir!
     _pts[0].copy(start);
 
     _cStartTan.subVectors(_pts[1], _pts[0]);
     if (_cStartTan.lengthSq() < 1e-8) _cStartTan.set(0, 0, -1); else _cStartTan.normalize();
 
-    // Nozzle'daki bilek kilidi düğümü ve çıkış sprey konisi
     wRig.wristKnot.visible = true;
     wRig.wristKnot.position.copy(_pts[0]);
     wRig.flare.visible = true;
@@ -953,8 +949,8 @@ try {
     const hNrmA = wRig.helix.geometry.getAttribute('normal');
     const pos = posA.array, nrm = nrmA.array, hPos = hPosA.array, hNrm = hNrmA.array;
 
-    const rBase = isPulling ? 0.0058 : 0.0052;
-    const helixAmpBase = isPulling ? 0.0040 : 0.0088;
+    const rBase = isZip ? 0.0062 : 0.0052;
+    const helixAmpBase = isZip ? 0.0038 : 0.0085;
 
     for (let i = 0; i <= WEB_SEG; i++) {
       const t = i / WEB_SEG;
@@ -979,8 +975,7 @@ try {
         nrm[idx] = nx; nrm[idx + 1] = ny; nrm[idx + 2] = nz;
       }
 
-      // Sarmal iplik t=0 noktasında bilek merkezine yapışıktır (sin(0)=0)
-      const spin = t * Math.PI * 7.0 + (tAccum * (isPulling ? 1.6 : 0.45));
+      const spin = t * Math.PI * 7.0 + (tAccum * (isZip ? 2.2 : 0.45));
       const amp = (helixAmpBase + camDistScale * 0.65) * Math.sin(t * Math.PI);
       const hx = p.x + (_cB.x * Math.cos(spin) + _cN.x * Math.sin(spin)) * amp;
       const hy = p.y + (_cB.y * Math.cos(spin) + _cN.y * Math.sin(spin)) * amp;
@@ -1034,12 +1029,13 @@ try {
     anchorBlob.visible = false; anchorBlob.renderOrder = 4; scene.add(anchorBlob);
     const retObj = createSurfaceReticle(dotColor);
     return {
-      state: 'idle', // 'idle' | 'held' | 'pulling'
+      state: 'idle', // 'idle' | 'swing' | 'zip_up'
       hasGrabbed: false,
       grabRelY: 0,
       attachTime: 0,
       fistReleaseT: 0,
-      launchImpulseDone: false,
+      catchImpulseDone: false,
+      zipImpulseDone: false,
       anchor: new THREE.Vector3(),
       anchorNormal: new THREE.Vector3(0, 0, 1),
       aimPoint: new THREE.Vector3(),
@@ -1075,7 +1071,8 @@ try {
     wRig.hasGrabbed = false;
     wRig.attachTime = 0;
     wRig.fistReleaseT = 0;
-    wRig.launchImpulseDone = false;
+    wRig.catchImpulseDone = false;
+    wRig.zipImpulseDone = false;
     wRig.shootProg = 0;
     wRig.whipTime = 0;
     hideWebMeshes(wRig);
@@ -1140,7 +1137,8 @@ try {
   const pcLeftWeb = makeHandWebRig(0xff4b54);
   const pcRightWeb = makeHandWebRig(0x5be0ff);
 
-  const SPAWN = new THREE.Vector3(0, 48.35, 146);
+  // Çatının ön kenarı: 1 adım bile atsan binadan atlayıp sallanabilirsin
+  const SPAWN = new THREE.Vector3(0, 48.35, 140);
   const vel = new THREE.Vector3();
   let onGround = false;
   let pcActive = false, yaw = 0, pitch = 0.22, dragLook = false, lastMX = 0, lastMY = 0, snapCooldown = 0;
@@ -1164,7 +1162,8 @@ try {
   const _nrmMat = new THREE.Matrix3();
   const _camPos = new THREE.Vector3(), _camDir = new THREE.Vector3();
   const _playerRef = new THREE.Vector3(), _nozzleWorld = new THREE.Vector3(), _aimDirWorld = new THREE.Vector3();
-  const _toPlayer = new THREE.Vector3(), _pullDir = new THREE.Vector3(), _fwd = new THREE.Vector3();
+  const _toPlayer = new THREE.Vector3(), _pullDir = new THREE.Vector3(), _ropeN = new THREE.Vector3();
+  const _fwd = new THREE.Vector3(), _swingFwd = new THREE.Vector3(), _swingTan = new THREE.Vector3();
   const _launchDir = new THREE.Vector3(), _handPosTmp = new THREE.Vector3(), _tmpHitN = new THREE.Vector3();
   const _localTmp = new THREE.Vector3();
 
@@ -1208,25 +1207,27 @@ try {
     if (ledMat) ledMat.color.setHex(wRig.hasAim ? 0x5be0ff : 0x204d78);
   }
 
-  // 1. Ağı bileğe al (HEMEN UÇMAZ, SIFIR KUVVET!)
+  // 1. Ağ at -> Hemen SWING (sallanıp uçma & düşmeme) modunda bileğe kilitlenir!
   function attachWeb(wRig, rayOrigin, rayDir, slotForHaptic, relHandY, alreadyFist) {
     if (wRig.cooldown > 0) return;
     const hit = wRig.hasAim ? { point: wRig.aimPoint.clone(), normal: wRig.aimNormal.clone() } : raycastExact(rayOrigin, rayDir);
     if (!hit) return;
 
-    wRig.cooldown = 0.25;
-    wRig.state = 'held';
+    wRig.cooldown = 0.22;
+    wRig.state = 'swing';
     wRig.hasGrabbed = !!alreadyFist;
     wRig.grabRelY = relHandY;
     wRig.attachTime = 0;
     wRig.fistReleaseT = 0;
-    wRig.launchImpulseDone = false;
+    wRig.catchImpulseDone = false;
+    wRig.zipImpulseDone = false;
     wRig.anchor.copy(hit.point);
     wRig.anchorNormal.copy(hit.normal);
     _playerRef.copy(rig.position); _playerRef.y += 1.3;
-    wRig.len = Math.max(4.5, Math.min(240, _playerRef.distanceTo(hit.point)));
-    wRig.shootProg = 0.08;
-    wRig.whipTime = 0.24;
+    const d0 = _playerRef.distanceTo(hit.point);
+    wRig.len = Math.max(6.0, Math.min(220, d0));
+    wRig.shootProg = 0.10;
+    wRig.whipTime = 0.22;
     wRig.reticle.visible = false;
     wRig.splat.position.copy(hit.point).addScaledVector(hit.normal, 0.12);
     wRig.splat.quaternion.setFromUnitVectors(_vZAxis, hit.normal);
@@ -1235,27 +1236,35 @@ try {
     pulseHaptic(slotForHaptic, 0.50, 55);
   }
 
-  // Ağ bırakma (yumruk açılınca otomatik gider; sadece sert çekildiyse süzülme hızı verir)
+  // Ağ bırakma (yumruk açılınca otomatik gider; süzülme veya yukarı fırlama hızını korur)
   function releaseWeb(wRig, slotForHaptic) {
-    const wasPulling = (wRig.state === 'pulling');
+    const prevState = wRig.state;
     clearHandWeb(wRig);
-    wRig.cooldown = 0.20;
+    wRig.cooldown = 0.18;
     playRelease();
-    pulseHaptic(slotForHaptic, 0.25, 35);
-    if (wasPulling) {
-      const speed = vel.length();
-      if (speed > 4) {
-        camera.getWorldDirection(_launchDir); _launchDir.y = 0;
-        if (_launchDir.lengthSq() > 1e-4) _launchDir.normalize(); else _launchDir.set(0, 0, -1);
-        const horiz = new THREE.Vector3(vel.x, 0, vel.z);
-        const hLen = Math.max(speed * 0.72, horiz.length());
-        if (horiz.lengthSq() > 0.1) horiz.normalize(); else horiz.copy(_launchDir);
-        horiz.lerp(_launchDir, 0.28).normalize();
-        const boost = Math.min(60, hLen * 1.12);
-        vel.x = horiz.x * boost;
-        vel.z = horiz.z * boost;
-        vel.y = Math.max(vel.y + 2.0, Math.min(18, speed * 0.30));
-      }
+    pulseHaptic(slotForHaptic, 0.28, 35);
+
+    const speed = vel.length();
+    if (prevState === 'zip_up') {
+      camera.getWorldDirection(_launchDir); _launchDir.y = 0;
+      if (_launchDir.lengthSq() > 1e-4) _launchDir.normalize(); else _launchDir.set(0, 0, -1);
+      const horiz = new THREE.Vector3(vel.x, 0, vel.z);
+      const hLen = Math.max(12, horiz.length() * 1.08);
+      if (horiz.lengthSq() > 0.1) horiz.normalize(); else horiz.copy(_launchDir);
+      horiz.lerp(_launchDir, 0.25).normalize();
+      vel.x = horiz.x * Math.min(58, hLen);
+      vel.z = horiz.z * Math.min(58, hLen);
+      vel.y = Math.max(vel.y + 4.5, Math.min(36, Math.max(18, vel.y * 1.06)));
+    } else if (prevState === 'swing' && speed > 4) {
+      camera.getWorldDirection(_launchDir); _launchDir.y = 0;
+      if (_launchDir.lengthSq() > 1e-4) _launchDir.normalize(); else _launchDir.set(0, 0, -1);
+      const horiz = new THREE.Vector3(vel.x, 0, vel.z);
+      const hLen = Math.max(speed * 0.78, horiz.length()) * 1.08;
+      if (horiz.lengthSq() > 0.1) horiz.normalize(); else horiz.copy(_launchDir);
+      horiz.lerp(_launchDir, 0.30).normalize();
+      vel.x = horiz.x * Math.min(56, hLen);
+      vel.z = horiz.z * Math.min(56, hLen);
+      vel.y = Math.max(vel.y + 3.8, Math.min(20, speed * 0.34));
     }
   }
 
@@ -1439,7 +1448,7 @@ try {
           usingController = true;
           thwipNow = !!(slot.trigger || (slot.gamepad && slot.gamepad.buttons[0] && slot.gamepad.buttons[0].pressed));
           slot.fistNow = !!(slot.squeeze || (slot.gamepad && slot.gamepad.buttons[1] && slot.gamepad.buttons[1].pressed));
-          const pose = (wRig.state === 'pulling' || slot.fistNow) ? 'fist' : (thwipNow || wRig.state === 'held') ? 'thwip' : 'idle';
+          const pose = (wRig.state === 'zip_up' || slot.fistNow) ? 'fist' : (thwipNow || wRig.state === 'swing') ? 'thwip' : 'idle';
           animateSpiderHand(slot.ctrlVisual, pose, dt);
 
           slot.ctrlVisual.root.updateMatrixWorld(true);
@@ -1451,7 +1460,6 @@ try {
           slot.activeLed = slot.ctrlVisual.ledMat;
 
           if (slot.gamepad) {
-            // Sadece sağ çubuk ile kamera döndürme (yürüme/koşma/zıplama YOK)
             if (slot.gamepad.axes && slot.gamepad.axes.length >= 4 && slot.handedness === 'right') {
               const ax = Math.abs(slot.gamepad.axes[2]) > 0.12 ? slot.gamepad.axes[2] : 0;
               if (Math.abs(ax) > 0.65 && snapCooldown <= 0) {
@@ -1464,13 +1472,11 @@ try {
             slot.prevResetBtn = resetBtn;
           }
         } else {
-          // Takip tamamen kaybolsa da ağı bileğin son konumunda tut (asla silme/uçurma!)
           wRig.reticle.visible = false;
           if (wRig.state !== 'idle') activeWebEntries.push({ web: wRig, slot });
           return;
         }
 
-        // Baş yüksekliğine göre yerel el hızı (eğilince yanlışlıkla uçuş başlamasın!)
         const relY = _handPosTmp.y - camera.position.y;
         if (slot.lastRelY === null || hRes.stale) {
           slot.velYSmooth = 0;
@@ -1480,7 +1486,7 @@ try {
         }
         slot.lastRelY = relY;
 
-        // Durum Makinesi: HELD (uçmaz!) -> Yumruk + Aşağı Sert Çek = PULLING -> Yumruk Aç = OTOMATİK GİDER
+        // Durum Makinesi: Thwip -> SWING (sallan & uç) -> Yumruk + Aşağı Çek -> ZIP_UP (yukarı sert çık) -> Yumruk Aç -> OTOMATİK GİDER
         if (wRig.state === 'idle') {
           updateReticleTarget(wRig, _camPos, _aimDirWorld, true, slot.activeLed, tAccum);
           if (thwipNow && !slot.prevThwip) {
@@ -1489,30 +1495,27 @@ try {
         } else {
           wRig.reticle.visible = false;
           wRig.attachTime += dt;
-          wRig.shootProg = Math.min(1, wRig.shootProg + dt * 11.0);
+          wRig.shootProg = Math.min(1, wRig.shootProg + dt * 11.5);
           wRig.whipTime = Math.max(0, wRig.whipTime - dt);
-          if (slot.activeLed) slot.activeLed.color.setHex(wRig.state === 'pulling' ? 0xffe066 : 0xffffff);
+          if (slot.activeLed) slot.activeLed.color.setHex(wRig.state === 'zip_up' ? 0xffe066 : 0xffffff);
 
           if (slot.fistNow) {
             wRig.fistReleaseT = 0;
             if (!wRig.hasGrabbed) {
               wRig.hasGrabbed = true;
               wRig.grabRelY = relY;
-            } else if (wRig.state === 'held' && !hRes.stale) {
-              // El yukarı kalkarsa zirve noktasını güncelle
+            } else if (wRig.state === 'swing' && !hRes.stale) {
               if (relY > wRig.grabRelY) wRig.grabRelY = relY;
               const downDist = wRig.grabRelY - relY;
-              // SADECE AŞAĞI SERT ÇEKİNCE uçuş başlar!
-              const hardYank = (downDist >= 0.14 && slot.velYSmooth < -1.15) || (downDist >= 0.28 && slot.velYSmooth < -0.25);
-              if (hardYank && wRig.attachTime > 0.10) {
-                wRig.state = 'pulling';
-                wRig.launchImpulseDone = false;
+              const hardYank = (downDist >= 0.11 && slot.velYSmooth < -0.75) || (downDist >= 0.22 && slot.velYSmooth < -0.20);
+              if (hardYank && wRig.attachTime > 0.08) {
+                wRig.state = 'zip_up';
+                wRig.zipImpulseDone = false;
                 playZip();
-                pulseHaptic(slot, 0.80, 95);
+                pulseHaptic(slot, 0.90, 110);
               }
             }
           } else if (wRig.hasGrabbed) {
-            // Yumruğu açtığımızda ağ otomatik gider!
             if (usingController) {
               releaseWeb(wRig, slot);
             } else if (!hRes.stale) {
@@ -1533,8 +1536,8 @@ try {
       camera.rotation.set(pitch, yaw, 0, 'YXZ');
       camera.updateMatrixWorld(true);
 
-      const pulledHardPC = pcShiftHeld && pcPullAccumY >= 40;
-      const pullOffY = !pcShiftHeld ? -0.26 : (pulledHardPC ? -0.39 : -0.29);
+      const pulledHardPC = pcShiftHeld && pcPullAccumY >= 32;
+      const pullOffY = !pcShiftHeld ? -0.26 : (pulledHardPC ? -0.40 : -0.29);
       pcLeft.root.position.y = THREE.MathUtils.lerp(pcLeft.root.position.y, pullOffY, Math.min(1, dt * 15));
       pcRight.root.position.y = THREE.MathUtils.lerp(pcRight.root.position.y, pullOffY, Math.min(1, dt * 15));
 
@@ -1554,15 +1557,15 @@ try {
         } else {
           wRig.reticle.visible = false;
           wRig.attachTime += dt;
-          wRig.shootProg = Math.min(1, wRig.shootProg + dt * 11.0);
+          wRig.shootProg = Math.min(1, wRig.shootProg + dt * 11.5);
           wRig.whipTime = Math.max(0, wRig.whipTime - dt);
-          handObj.ledMat.color.setHex(wRig.state === 'pulling' ? 0xffe066 : 0xffffff);
+          handObj.ledMat.color.setHex(wRig.state === 'zip_up' ? 0xffe066 : 0xffffff);
 
           if (pcShiftHeld) {
             if (!wRig.hasGrabbed) wRig.hasGrabbed = true;
-            if (wRig.state === 'held' && pulledHardPC) {
-              wRig.state = 'pulling';
-              wRig.launchImpulseDone = false;
+            if (wRig.state === 'swing' && pulledHardPC) {
+              wRig.state = 'zip_up';
+              wRig.zipImpulseDone = false;
               playZip();
             }
           } else if (wRig.hasGrabbed) {
@@ -1573,61 +1576,134 @@ try {
       });
 
       if (pcShiftHeld && pcPullAccumY > 0 && !pulledHardPC) {
-        pcPullAccumY = Math.max(0, pcPullAccumY - dt * 55);
+        pcPullAccumY = Math.max(0, pcPullAccumY - dt * 50);
       }
     }
 
     if (resetTrigger) resetPlayer();
 
-    // === FİZİK (Yürüme/koşma/zıplama YOK, HELD durumunda sıfır çekme!) ===
+    // === FİZİK: SWING (sallan & uç, düşme) + ZIP_UP (yukarı sert çık) ===
     camera.getWorldDirection(_fwd); _fwd.y = 0;
-    if (_fwd.lengthSq() > 1e-4) _fwd.normalize();
+    if (_fwd.lengthSq() > 1e-4) _fwd.normalize(); else _fwd.set(0, 0, -1);
 
-    vel.y -= 17.5 * dt;
+    const swingEntries = activeWebEntries.filter((e) => e.web.state === 'swing');
+    const zipEntries = activeWebEntries.filter((e) => e.web.state === 'zip_up');
+    const swingCount = swingEntries.length;
+    const zipCount = zipEntries.length;
 
-    const pullingEntries = activeWebEntries.filter((e) => e.web.state === 'pulling');
-    const pullCount = pullingEntries.length;
+    vel.y -= (swingCount > 0 ? 15.8 : 17.0) * dt;
 
-    if (pullCount > 0) {
+    if (activeWebEntries.length > 0) {
       _playerRef.copy(rig.position); _playerRef.y += 1.3;
 
-      pullingEntries.forEach(({ web: wRig }) => {
-        _toPlayer.subVectors(_playerRef, wRig.anchor);
-        const dist = _toPlayer.length();
-        if (dist < 0.01) return;
-        _pullDir.copy(_toPlayer).negate().normalize();
+      // 1) SWING: Gerçek sarkaç + düşüşü ileri uçuş hızına çevirme + yere düşmeme koruması
+      if (swingCount > 0) {
+        let liftedThisFrame = false;
+        swingEntries.forEach(({ web: wRig }) => {
+          _toPlayer.subVectors(_playerRef, wRig.anchor);
+          const dist = _toPlayer.length();
+          if (dist < 0.01) return;
+          _ropeN.copy(_toPlayer).divideScalar(dist);
+          _pullDir.copy(_ropeN).negate();
 
-        if (!wRig.launchImpulseDone) {
-          wRig.launchImpulseDone = true;
-          const impulse = pullCount >= 2 ? 23 : 17;
-          vel.addScaledVector(_pullDir, impulse);
-          vel.y = Math.max(vel.y, 13.0);
-          onGround = false;
-        }
-        const pullPower = (pullCount >= 2 ? 66 : 46) / Math.max(1, pullCount);
-        wRig.len = Math.max(5.5, Math.min(wRig.len, dist) - (pullCount >= 2 ? 46 : 36) * dt);
-        vel.addScaledVector(_pullDir, pullPower * dt);
+          _swingFwd.set(_pullDir.x, 0, _pullDir.z);
+          if (_swingFwd.lengthSq() > 0.001) _swingFwd.normalize().lerp(_fwd, 0.62).normalize();
+          else _swingFwd.copy(_fwd);
 
-        if (dist > wRig.len) {
-          const n = _toPlayer.divideScalar(dist);
-          const radial = vel.dot(n);
-          if (radial > 0) vel.addScaledVector(n, -radial / pullCount);
-          const corr = Math.min(3.0, (dist - wRig.len) * 0.72) / pullCount;
-          rig.position.addScaledVector(n, -corr);
-        }
-      });
+          if (!wRig.catchImpulseDone) {
+            wRig.catchImpulseDone = true;
+            if (onGround) {
+              // Çatıdan/yerden ağ atınca yumuşak süzülerek havalan ve sallan
+              vel.addScaledVector(_swingFwd, 12.5);
+              vel.y = Math.max(vel.y, rig.position.y < 12 ? 12.5 : 8.5);
+              liftedThisFrame = true;
+            } else {
+              // Binadan atlayıp düşerken ağ yakalandığında düşüşü ileri uçuş hızına dönüştür!
+              const fallSpeed = Math.max(0, -vel.y);
+              if (fallSpeed > 0.5) {
+                vel.addScaledVector(_swingFwd, Math.min(22, fallSpeed * 0.85));
+                vel.y = Math.max(vel.y * 0.22, -2.5);
+              }
+              const hs = Math.hypot(vel.x, vel.z);
+              if (hs < 14) vel.addScaledVector(_swingFwd, (14 - hs) * 0.85);
+              // Yüksek bir noktaya bağlandıysan ekstra aşağı düşmeden hemen yakala
+              if (wRig.anchor.y > _playerRef.y + 1.5) {
+                wRig.len = Math.max(6.0, Math.min(wRig.len, dist * 0.96));
+              }
+            }
+          }
 
-      const flatSpeed = Math.hypot(vel.x, vel.z);
-      if (flatSpeed > 4.5) {
-        vel.x = THREE.MathUtils.lerp(vel.x, _fwd.x * flatSpeed, dt * 1.15);
-        vel.z = THREE.MathUtils.lerp(vel.z, _fwd.z * flatSpeed, dt * 1.15);
+          // Yere yaklaşırken otomatik toplanıp yukarı kaldır (düşme koruması)
+          if (rig.position.y < 15 && vel.y < 0) {
+            wRig.len = Math.max(6.0, wRig.len - 20 * dt);
+            vel.y += 15 * dt / swingCount;
+          } else if (!onGround && vel.y < -12 && wRig.anchor.y > _playerRef.y && dist < wRig.len) {
+            wRig.len = Math.max(6.0, THREE.MathUtils.lerp(wRig.len, dist, dt * 3.5));
+          }
+
+          // Sarkaç (pendulum) ip gerilimi + ileri süzülme itişi
+          if (dist >= wRig.len * 0.992) {
+            const radial = vel.dot(_ropeN);
+            if (radial > 0) vel.addScaledVector(_ropeN, -radial / swingCount);
+            if (dist > wRig.len) {
+              const corr = Math.min(4.0, (dist - wRig.len) * 0.85) / swingCount;
+              rig.position.addScaledVector(_ropeN, -corr);
+            }
+            _swingTan.copy(_fwd).addScaledVector(_ropeN, -_fwd.dot(_ropeN));
+            if (_swingTan.lengthSq() > 0.01) {
+              _swingTan.normalize();
+              const arcPush = (vel.y < 0 ? 24 : 15) / swingCount;
+              vel.addScaledVector(_swingTan, arcPush * dt);
+            }
+          } else if (!onGround) {
+            // Hafif gevşekken bile havada öne süzülme desteği (asılı kalıp düşme hissini önler)
+            vel.addScaledVector(_swingFwd, (7.5 / swingCount) * dt);
+          }
+        });
+        if (liftedThisFrame) onGround = false;
+      }
+
+      // 2) ZIP_UP: Aşağı sert çekince yukarı sert çıkış!
+      if (zipCount > 0) {
+        zipEntries.forEach(({ web: wRig }) => {
+          _toPlayer.subVectors(_playerRef, wRig.anchor);
+          const dist = _toPlayer.length();
+          if (dist < 0.01) return;
+          _ropeN.copy(_toPlayer).divideScalar(dist);
+          _pullDir.copy(_ropeN).negate();
+
+          if (!wRig.zipImpulseDone) {
+            wRig.zipImpulseDone = true;
+            onGround = false;
+            const targetUp = zipCount >= 2 ? 38 : 30;
+            vel.y = Math.max(vel.y + 18, targetUp);
+            _swingFwd.set(_pullDir.x, Math.max(0.45, _pullDir.y), _pullDir.z).normalize();
+            vel.addScaledVector(_swingFwd, zipCount >= 2 ? 20 : 14);
+          }
+
+          wRig.len = Math.max(5.5, Math.min(wRig.len, dist) - (zipCount >= 2 ? 62 : 48) * dt);
+          const upForce = (zipCount >= 2 ? 42 : 30) / zipCount;
+          const horizForce = (zipCount >= 2 ? 44 : 32) / zipCount;
+          vel.y += upForce * dt + Math.max(0, _pullDir.y) * ((zipCount >= 2 ? 30 : 20) / zipCount) * dt;
+          vel.x += _pullDir.x * horizForce * dt;
+          vel.z += _pullDir.z * horizForce * dt;
+
+          // Sadece hedefin altındayken gerginlik uygula; çatı hizasını geçince aşağı çekme!
+          if (dist > wRig.len && _ropeN.y < 0.05) {
+            const radial = vel.dot(_ropeN);
+            if (radial > 0) vel.addScaledVector(_ropeN, -radial / zipCount);
+            const corr = Math.min(3.5, (dist - wRig.len) * 0.72) / zipCount;
+            rig.position.addScaledVector(_ropeN, -corr);
+          }
+        });
       }
     }
 
-    const damp = onGround ? 0.80 : pullCount > 0 ? 0.996 : 0.995;
+    const damp = onGround ? 0.80 : (swingCount > 0 ? 0.997 : 0.996);
     vel.x *= Math.pow(damp, dt * 60);
     vel.z *= Math.pow(damp, dt * 60);
-    if (vel.length() > 62) vel.setLength(62);
+    vel.y = Math.max(-42, Math.min(46, vel.y));
+    if (vel.length() > 68) vel.setLength(68);
     rig.position.addScaledVector(vel, dt);
 
     // Çarpışma (Kutu + Silindir)
@@ -1704,9 +1780,9 @@ try {
         }
       });
 
-      const fmt = (w) => w.state === 'pulling'
-        ? 'Uçuyor (Shift bırak = kopar)'
-        : (w.state === 'held' ? 'Bilekte (Shift + Fare Aşağı Çek)' : (w.hasAim ? 'Nişanda' : 'Hedef Yok'));
+      const fmt = (w) => w.state === 'zip_up'
+        ? 'Yukarı Çıkıyor (Shift bırak = kopar)'
+        : (w.state === 'swing' ? 'Sallanıyor (Shift + Fare Aşağı Çek)' : (w.hasAim ? 'Nişanda' : 'Hedef Yok'));
       spEl.textContent = Math.round(vel.length() * 3.6);
       alEl.textContent = Math.round(rig.position.y);
       wblEl.textContent = fmt(pcLeftWeb);
