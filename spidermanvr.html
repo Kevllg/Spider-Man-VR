@@ -9,9 +9,9 @@
 body{margin:0;overflow:hidden;background:#070b14;font-family:'Segoe UI',system-ui,sans-serif;color:#f4f7ff;user-select:none}
 canvas{position:fixed;inset:0;display:block;z-index:1}
 #err{display:none;position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:100;width:min(680px,94vw);background:rgba(160,22,30,.95);border:1px solid #ff8c92;border-radius:10px;padding:12px 16px;font-size:13px;line-height:1.4;white-space:pre-wrap}
-#ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(18,26,48,.76),rgba(5,8,16,.93));z-index:20}
-.card{width:min(560px,94vw);max-height:94vh;overflow:auto;padding:22px 24px;border-radius:16px;background:rgba(12,17,30,.98);border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 70px rgba(0,0,0,.65);text-align:center}
-.badge{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(230,36,41,.22);border:1px solid rgba(230,36,41,.5);color:#ff868a;font-size:11px;font-weight:700;letter-spacing:1.2px;margin-bottom:10px}
+#ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(18,26,48,.76),rgba(5,8,16,.94));z-index:20}
+.card{width:min(580px,94vw);max-height:94vh;overflow:auto;padding:22px 24px;border-radius:16px;background:rgba(12,17,30,.98);border:1px solid rgba(255,255,255,.15);box-shadow:0 24px 70px rgba(0,0,0,.68);text-align:center}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(230,36,41,.22);border:1px solid rgba(230,36,41,.55);color:#ff868a;font-size:11px;font-weight:700;letter-spacing:1.2px;margin-bottom:10px}
 h1{margin:0 0 8px;font-size:24px;line-height:1.2}h1 span{color:#ff474d}
 .sub{margin:0 0 14px;color:#b7c4dd;font-size:13px;line-height:1.45}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:12px}
@@ -21,30 +21,30 @@ button:hover{transform:translateY(-1px)}
 #vrBtn:disabled{opacity:.48;cursor:not-allowed;transform:none}
 #pcBtn{background:linear-gradient(135deg,#1d4ed8,#1e3a8a);color:#fff}
 #status{font-size:13px;font-weight:700;color:#4ade80;margin-bottom:10px}
-.keys{text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 14px;font-size:12px;color:#c9d6ee;line-height:1.6}
-#hud{display:none;position:fixed;left:14px;bottom:14px;z-index:10;background:rgba(8,12,24,.72);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:8px 12px;font-size:12px;color:#dbeafe;line-height:1.5;pointer-events:none}
-#cross{display:none;position:fixed;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border:2px solid rgba(255,255,255,.85);border-radius:50%;z-index:10;pointer-events:none}
+.keys{text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:11px 14px;font-size:12px;color:#c9d6ee;line-height:1.65}
+#hud{display:none;position:fixed;left:14px;bottom:14px;z-index:10;background:rgba(8,12,24,.76);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:8px 12px;font-size:12px;color:#dbeafe;line-height:1.5;pointer-events:none}
+#cross{display:none;position:fixed;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border:2px solid rgba(255,255,255,.88);border-radius:50%;z-index:10;pointer-events:none;box-shadow:0 0 6px rgba(0,0,0,.6)}
 </style>
 </head>
 <body>
 <div id="err"></div>
 <div id="cross"></div>
-<div id="hud">Hız: <b id="sp">0</b> km/s | Yükseklik: <b id="al">0</b> m | Ağ: <b id="wb">Hazır (1. Basış: Tut)</b><br>Sol Tık: 1. Basış Tut / 2. Basış Fırlat • Shift: Çek • W/A/S/D: Yürü • Boşluk: Zıpla • R: Başlangıç</div>
+<div id="hud">Hız: <b id="sp">0</b> km/s | Yükseklik: <b id="al">0</b> m<br>Sol Ağ (<b id="wbl">Hazır</b>) • Sağ Ağ (<b id="wbr">Hazır</b>)<br>Sol Tık: Sağ Ağ • Q: Sol Ağ (1. Tut / 2. Bırak) • Sağ Tık Sürükle: Bak • Shift: Çek • W/A/S/D: Yürü • Boşluk: Zıpla • R: Sıfırla</div>
 <div id="ov">
   <div class="card">
-    <div class="badge">MANHATTAN WEBXR • ALL QUEST</div>
+    <div class="badge">MANHATTAN WEBXR • TÜM QUEST SERİSİ</div>
     <h1>Spider-Man <span>VR &amp; PC</span></h1>
-    <p class="sub">Quest 2 / 3 / 3S / Pro uyumlu. Gerçek nişan noktası, iki basışta bilek ağı, TASM eldivenleri ve yüksek Manhattan.</p>
-    <div id="status">Hazır!</div>
+    <p class="sub">Meta Quest 2 / Quest 3 / Quest 3S / Quest Pro ve PC uyumlu. Yüzeyde nişan önizlemesi, iki elle ince gerçekçi ağ, Miles tarzı iki basış ve TASM eldivenleri.</p>
+    <div id="status">WebXR kontrol ediliyor...</div>
     <div class="row">
       <button id="vrBtn" disabled>META QUEST VR BAŞLAT</button>
       <button id="pcBtn">PC MODUNDA OYNA</button>
     </div>
     <div class="keys">
-      <b>İki Basışlı Ağ:</b> 1. Thwip/Tetik/Sol Tık = işaretli noktaya tutun • 2. Thwip/Tetik/Sol Tık = fırlat/bırak<br>
-      <b>Ağ Çekme:</b> 1 veya 2 el yumruk (veya Grip / Shift) = kendine çek<br>
-      <b>Yürüme &amp; Zıplama:</b> Sol çubuk (veya W/A/S/D) = yürü • A/X tuşu (veya Boşluk) = zıpla • R = sıfırla<br>
-      <b>Duvar Tırmanışı:</b> Bina yanında yumruk yapıp elini aşağı çek
+      <b>VR İki Basışlı Ağ (İki El Bağımsız):</b> 1. Tetik / Thwip = işaretli noktaya tutun • 2. Tetik / Thwip = bırak &amp; fırlat<br>
+      <b>Ağ Çekme:</b> Grip / Yumruk (1 veya 2 el) = kendini ağa çek<br>
+      <b>Yürü / Zıpla / Dön:</b> Sol çubuk = yürü • A / X = zıpla • Sağ çubuk = dön • Y = başlangıç çatısı<br>
+      <b>PC Modu:</b> Sol Tık (Sağ Ağ) • Q (Sol Ağ) • Shift (Çek) • W/A/S/D (Yürü) • Boşluk (Zıpla) • Sağ Tık Sürükle (Bak) • R (Sıfırla)
     </div>
   </div>
 </div>
@@ -61,7 +61,8 @@ const hudEl = document.getElementById('hud');
 const crossEl = document.getElementById('cross');
 const spEl = document.getElementById('sp');
 const alEl = document.getElementById('al');
-const wbEl = document.getElementById('wb');
+const wblEl = document.getElementById('wbl');
+const wbrEl = document.getElementById('wbr');
 
 function showErr(e) {
   errEl.style.display = 'block';
@@ -70,22 +71,63 @@ function showErr(e) {
 window.addEventListener('error', (ev) => showErr(ev.message || ev.error));
 window.addEventListener('unhandledrejection', (ev) => showErr(ev.reason));
 
+// İnce Web Audio "thwip" ve bırakma sesi (harici dosya gerektirmez)
+let audioCtx = null;
+function initAudio() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  } catch {}
+}
+function playThwip(isAttach) {
+  try {
+    if (!audioCtx || audioCtx.state !== 'running') return;
+    const now = audioCtx.currentTime;
+    const len = isAttach ? 0.14 : 0.09;
+    const buf = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * len), audioCtx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) {
+      const env = Math.pow(1 - i / data.length, isAttach ? 1.8 : 2.6);
+      data[i] = (Math.random() * 2 - 1) * env;
+    }
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.Q.value = isAttach ? 2.6 : 1.4;
+    filter.frequency.setValueAtTime(isAttach ? 2600 : 1200, now);
+    filter.frequency.exponentialRampToValueAtTime(isAttach ? 520 : 380, now + len);
+    const gain = audioCtx.createGain();
+    gain.gain.setValueAtTime(isAttach ? 0.22 : 0.11, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + len);
+    src.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+    src.start(now);
+  } catch {}
+}
+function pulseHaptic(slot, intensity = 0.45, duration = 55) {
+  try {
+    const h = slot && slot.gamepad && slot.gamepad.hapticActuators && slot.gamepad.hapticActuators[0];
+    if (h && typeof h.pulse === 'function') h.pulse(intensity, duration);
+  } catch {}
+}
+
 try {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x0c1730);
-  scene.fog = new THREE.FogExp2(0x162440, 0.00112);
+  scene.fog = new THREE.FogExp2(0x162440, 0.00105);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMappingExposure = 1.14;
   renderer.xr.enabled = true;
   document.body.appendChild(renderer.domElement);
 
   const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  const camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.2, 1800);
+  // Yakın düzlem 0.05m: Eldiveni yüzüne yaklaştırınca kesilmez!
+  const camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.05, 1600);
   const rig = new THREE.Group();
   rig.add(camera);
   scene.add(rig);
@@ -105,18 +147,19 @@ try {
   const skyTex = new THREE.CanvasTexture(skyCanvas);
   skyTex.colorSpace = THREE.SRGBColorSpace;
   scene.add(new THREE.Mesh(
-    new THREE.SphereGeometry(1450, 24, 16),
+    new THREE.SphereGeometry(1400, 24, 16),
     new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false, depthWrite: false })
   ));
 
-  scene.add(new THREE.HemisphereLight(0x88b4ff, 0x26293a, 1.05));
-  const sun = new THREE.DirectionalLight(0xffcf9e, 1.7);
+  scene.add(new THREE.HemisphereLight(0x88b4ff, 0x26293a, 1.12));
+  const sun = new THREE.DirectionalLight(0xffcf9e, 1.75);
   sun.position.set(190, 290, 210);
   scene.add(sun);
-  const rim = new THREE.DirectionalLight(0x4ea3ff, 0.85);
+  const rim = new THREE.DirectionalLight(0x4ea3ff, 0.9);
   rim.position.set(-220, 140, -180);
   scene.add(rim);
 
+  // === DOKU ÜRETİCİLERİ ===
   function makeRoadTileTexture() {
     const c = document.createElement('canvas');
     c.width = c.height = 1024;
@@ -217,35 +260,142 @@ try {
     return t;
   }
 
-  function makeTASMGloveTex() {
+  function drawHexMicroWeave(ctx, w, h, color) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.1;
+    const step = 12;
+    for (let y = 0; y < h; y += step * 0.86) {
+      const off = (Math.floor(y / (step * 0.86)) % 2) * (step * 0.5);
+      for (let x = -step; x < w + step; x += step) {
+        ctx.beginPath();
+        ctx.arc(x + off, y, step * 0.36, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+  }
+
+  // The Amazing Spider-Man kostüm dokusu (renk + kabartma bump map)
+  function makeTASMGloveMaps() {
     const c = document.createElement('canvas');
     c.width = c.height = 512;
     const x = c.getContext('2d');
-    const g = x.createRadialGradient(256, 235, 20, 256, 256, 370);
-    g.addColorStop(0, '#ef232a'); g.addColorStop(0.68, '#c21218'); g.addColorStop(1, '#7c080d');
+    const g = x.createRadialGradient(256, 235, 18, 256, 256, 380);
+    g.addColorStop(0, '#ec1f27');
+    g.addColorStop(0.65, '#c21118');
+    g.addColorStop(1, '#7a060b');
     x.fillStyle = g; x.fillRect(0, 0, 512, 512);
-    x.strokeStyle = 'rgba(20, 14, 18, 0.88)';
-    x.lineWidth = 4.2;
-    for (let a = 0; a < 12; a++) {
-      const ang = (a / 12) * Math.PI * 2;
-      x.beginPath(); x.moveTo(256, 255);
-      x.lineTo(256 + Math.cos(ang) * 420, 255 + Math.sin(ang) * 420); x.stroke();
-    }
-    for (let rad = 36; rad <= 390; rad += 42) {
-      x.beginPath();
-      for (let a = 0; a < 12; a++) {
-        const a0 = (a / 12) * Math.PI * 2, a1 = ((a + 1) / 12) * Math.PI * 2, am = (a0 + a1) * 0.5;
-        const sx = 256 + Math.cos(a0) * rad, sy = 255 + Math.sin(a0) * rad;
-        const ex = 256 + Math.cos(a1) * rad, ey = 255 + Math.sin(a1) * rad;
-        const cx = 256 + Math.cos(am) * (rad * 0.88), cy = 255 + Math.sin(am) * (rad * 0.88);
-        if (a === 0) x.moveTo(sx, sy);
-        x.quadraticCurveTo(cx, cy, ex, ey);
+    drawHexMicroWeave(x, 512, 512, 'rgba(65, 4, 8, 0.25)');
+
+    const b = document.createElement('canvas');
+    b.width = b.height = 512;
+    const bx = b.getContext('2d');
+    bx.fillStyle = '#606060'; bx.fillRect(0, 0, 512, 512);
+    drawHexMicroWeave(bx, 512, 512, 'rgba(130, 130, 130, 0.32)');
+
+    // TASM tarzı keskin kabartmalı metalik-siyah ağ deseni
+    function strokeWebLines(ctx, style, lw) {
+      ctx.strokeStyle = style;
+      ctx.lineWidth = lw;
+      ctx.lineCap = 'round';
+      for (let a = 0; a < 14; a++) {
+        const ang = (a / 14) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(256, 260);
+        ctx.lineTo(256 + Math.cos(ang) * 430, 260 + Math.sin(ang) * 430);
+        ctx.stroke();
       }
-      x.closePath(); x.stroke();
+      for (let rad = 32; rad <= 400; rad += 38) {
+        ctx.beginPath();
+        for (let a = 0; a < 14; a++) {
+          const a0 = (a / 14) * Math.PI * 2;
+          const a1 = ((a + 1) / 14) * Math.PI * 2;
+          const am = (a0 + a1) * 0.5;
+          const sx = 256 + Math.cos(a0) * rad, sy = 260 + Math.sin(a0) * rad;
+          const ex = 256 + Math.cos(a1) * rad, ey = 260 + Math.sin(a1) * rad;
+          const cx = 256 + Math.cos(am) * (rad * 0.87), cy = 260 + Math.sin(am) * (rad * 0.87);
+          if (a === 0) ctx.moveTo(sx, sy);
+          ctx.quadraticCurveTo(cx, cy, ex, ey);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      }
     }
+    strokeWebLines(x, 'rgba(14, 14, 20, 0.96)', 5.6);
+    strokeWebLines(x, 'rgba(72, 74, 88, 0.72)', 2.1);
+    strokeWebLines(bx, '#ffffff', 6.5);
+
+    const map = new THREE.CanvasTexture(c);
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.anisotropy = maxAniso;
+    const bumpMap = new THREE.CanvasTexture(b);
+    return { map, bumpMap };
+  }
+
+  function makeTASMBlueTex() {
+    const c = document.createElement('canvas');
+    c.width = c.height = 256;
+    const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 256, 256);
+    g.addColorStop(0, '#163f8c');
+    g.addColorStop(0.5, '#0f2c66');
+    g.addColorStop(1, '#091b40');
+    x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+    drawHexMicroWeave(x, 256, 256, 'rgba(130, 175, 255, 0.14)');
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = maxAniso;
+    return t;
+  }
+
+  function makeSilkStrandTex() {
+    const c = document.createElement('canvas');
+    c.width = 64; c.height = 128;
+    const x = c.getContext('2d');
+    x.fillStyle = '#e8eff9'; x.fillRect(0, 0, 64, 128);
+    x.strokeStyle = '#ffffff'; x.lineWidth = 4;
+    for (let y = -64; y < 192; y += 16) {
+      x.beginPath(); x.moveTo(0, y); x.lineTo(64, y + 36); x.stroke();
+      x.beginPath(); x.moveTo(64, y); x.lineTo(0, y + 36); x.stroke();
+    }
+    x.fillStyle = 'rgba(180,196,218,0.45)';
+    x.fillRect(14, 0, 6, 128); x.fillRect(42, 0, 5, 128);
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }
+
+  function makeWebSplatTex() {
+    const c = document.createElement('canvas');
+    c.width = c.height = 256;
+    const x = c.getContext('2d');
+    x.clearRect(0, 0, 256, 256);
+    const rg = x.createRadialGradient(128, 128, 2, 128, 128, 42);
+    rg.addColorStop(0, 'rgba(255,255,255,0.95)');
+    rg.addColorStop(0.5, 'rgba(235,244,255,0.55)');
+    rg.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = rg; x.beginPath(); x.arc(128, 128, 42, 0, Math.PI * 2); x.fill();
+    x.strokeStyle = 'rgba(246,250,255,0.92)';
+    for (let i = 0; i < 10; i++) {
+      const ang = (i / 10) * Math.PI * 2 + (Math.random() - 0.5) * 0.14;
+      const r = 74 + Math.random() * 44;
+      x.lineWidth = 2.6;
+      x.beginPath(); x.moveTo(128, 128);
+      x.lineTo(128 + Math.cos(ang) * r, 128 + Math.sin(ang) * r); x.stroke();
+    }
+    [28, 52, 76].forEach((rad, idx) => {
+      x.lineWidth = 2.1 - idx * 0.4;
+      x.beginPath();
+      for (let i = 0; i <= 10; i++) {
+        const a = (i / 10) * Math.PI * 2;
+        const rr = rad + (i % 2 ? -5 : 4);
+        const px = 128 + Math.cos(a) * rr, py = 128 + Math.sin(a) * rr;
+        if (i === 0) x.moveTo(px, py); else x.lineTo(px, py);
+      }
+      x.stroke();
+    });
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
     return t;
   }
 
@@ -267,7 +417,7 @@ try {
     return t;
   }
 
-  // === ŞEHİR GRİDİ ===
+  // === ŞEHİR GRİDİ & GERÇEK RAYCAST HEDEF LİSTESİ ===
   const TILE = 80, N = 11, CITY = TILE * N, HALF = CITY / 2, BLOCK_W = 64, CURB_H = 0.35;
   const roadTex = makeRoadTileTexture();
   roadTex.repeat.set(N, N);
@@ -308,13 +458,14 @@ try {
   const beaconMat = new THREE.MeshBasicMaterial({ color: 0xff3b3b });
   const beacons = [];
   const colliders = [];
+  const webTargetMeshes = [];
 
+  function registerTarget(mesh) { webTargetMeshes.push(mesh); return mesh; }
   function addBoxCollider(cx, cz, w, d, bottomY, topY, isRoof = true) {
-    colliders.push({
-      minX: cx - w / 2, maxX: cx + w / 2,
-      minZ: cz - d / 2, maxZ: cz + d / 2,
-      bottomY, topY, isRoof
-    });
+    colliders.push({ type: 'box', minX: cx - w / 2, maxX: cx + w / 2, minZ: cz - d / 2, maxZ: cz + d / 2, bottomY, topY, isRoof });
+  }
+  function addCylCollider(cx, cz, r, bottomY, topY, isRoof = true) {
+    colliders.push({ type: 'cyl', cx, cz, r, bottomY, topY, isRoof });
   }
 
   function makeTree(x, y, z, scale = 1) {
@@ -335,35 +486,35 @@ try {
     const avCrestMat = new THREE.MeshStandardMaterial({ map: avGlassExtrude, roughness: 0.18, metalness: 0.74, emissive: 0x0e2845, emissiveIntensity: 0.48 });
     const logoFaceMat = new THREE.MeshBasicMaterial({ color: 0xe6fbff });
 
-    const podium = new THREE.Mesh(new THREE.BoxGeometry(54, 52, 42), avGlassMat);
-    podium.position.set(0, 26.2, -1); grp.add(podium);
-    addBoxCollider(0, -1, 54, 42, 0.35, 52.2, true);
+    const podium = registerTarget(new THREE.Mesh(new THREE.BoxGeometry(54, 52, 42), avGlassMat));
+    podium.position.set(0, 26.35, -1); grp.add(podium);
+    addBoxCollider(0, -1, 54, 42, 0.35, 52.35, true);
 
     const shaftShape = new THREE.Shape();
     shaftShape.moveTo(-22, 52); shaftShape.lineTo(20, 52); shaftShape.lineTo(16, 212); shaftShape.lineTo(-18, 212); shaftShape.closePath();
     const shaftGeo = new THREE.ExtrudeGeometry(shaftShape, { depth: 46, bevelEnabled: true, bevelThickness: 1.2, bevelSize: 1.0, bevelSegments: 2 });
     shaftGeo.translate(0, 0, -23); shaftGeo.rotateY(-Math.PI / 2);
-    grp.add(new THREE.Mesh(shaftGeo, [avCrestMat, steelDarkMat]));
-    addBoxCollider(0, -1, 48, 36, 52.2, 212, true);
+    grp.add(registerTarget(new THREE.Mesh(shaftGeo, [avCrestMat, steelDarkMat])));
+    addBoxCollider(0, -1, 48, 36, 52.35, 212, true);
 
     const padShape = new THREE.Shape();
     padShape.moveTo(-21, 9); padShape.lineTo(21, 9); padShape.lineTo(21, 24); padShape.absarc(0, 24, 21, 0, Math.PI, false); padShape.closePath();
     const padGeo = new THREE.ExtrudeGeometry(padShape, { depth: 6, bevelEnabled: true, bevelThickness: 0.7, bevelSize: 0.6, bevelSegments: 2 });
     padGeo.rotateX(Math.PI / 2); padGeo.translate(0, 213, 0);
-    grp.add(new THREE.Mesh(padGeo, steelSilverMat));
-    addBoxCollider(0, 26, 40, 34, 207, 213.4, true);
+    grp.add(registerTarget(new THREE.Mesh(padGeo, steelSilverMat)));
+    addBoxCollider(0, 26, 40, 34, 207, 213.5, true);
 
-    const padDisc = new THREE.Mesh(new THREE.CylinderGeometry(16.5, 16.5, 0.3, 36), new THREE.MeshStandardMaterial({ map: makePadTex(), roughness: 0.6, metalness: 0.35 }));
-    padDisc.position.set(0, 213.45, 25); grp.add(padDisc);
+    const padDisc = registerTarget(new THREE.Mesh(new THREE.CylinderGeometry(16.5, 16.5, 0.3, 36), new THREE.MeshStandardMaterial({ map: makePadTex(), roughness: 0.6, metalness: 0.35 })));
+    padDisc.position.set(0, 213.85, 25); grp.add(padDisc);
 
     const crestShape = new THREE.Shape();
     crestShape.moveTo(-18, 212); crestShape.lineTo(10, 212); crestShape.lineTo(10, 240); crestShape.lineTo(6, 294); crestShape.lineTo(-4, 326); crestShape.lineTo(-14, 326); crestShape.lineTo(-18, 290); crestShape.closePath();
     const crestGeo = new THREE.ExtrudeGeometry(crestShape, { depth: 38, bevelEnabled: true, bevelThickness: 1.0, bevelSize: 0.8, bevelSegments: 2 });
     crestGeo.translate(0, 0, -19); crestGeo.rotateY(-Math.PI / 2);
-    grp.add(new THREE.Mesh(crestGeo, [avCrestMat, steelDarkMat]));
+    grp.add(registerTarget(new THREE.Mesh(crestGeo, [avCrestMat, steelDarkMat])));
     addBoxCollider(0, -4, 40, 28, 212, 326, true);
 
-    const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 1.15, 36, 8), steelSilverMat);
+    const spire = registerTarget(new THREE.Mesh(new THREE.CylinderGeometry(0.28, 1.15, 36, 8), steelSilverMat));
     spire.position.set(-9, 344, -9); grp.add(spire);
     const topBeacon = new THREE.Mesh(new THREE.SphereGeometry(1.15, 10, 10), beaconMat.clone());
     topBeacon.position.set(-9, 362.5, -9); grp.add(topBeacon);
@@ -372,22 +523,22 @@ try {
     const frontLogo = new THREE.Group();
     const ringS = new THREE.Shape(); ringS.absarc(0, 0, 13.5, 0, Math.PI * 2, false);
     const hole = new THREE.Path(); hole.absarc(0, 0, 10.6, 0, Math.PI * 2, true); ringS.holes.push(hole);
-    frontLogo.add(new THREE.Mesh(new THREE.ExtrudeGeometry(ringS, { depth: 1.6 }), [logoFaceMat, steelDarkMat]));
+    frontLogo.add(registerTarget(new THREE.Mesh(new THREE.ExtrudeGeometry(ringS, { depth: 1.6 }), [logoFaceMat, steelDarkMat])));
     const leftS = new THREE.Shape(); leftS.moveTo(-10.2, -14.5); leftS.lineTo(-5.5, -14.5); leftS.lineTo(2.8, 14.5); leftS.lineTo(-1.8, 14.5); leftS.closePath();
-    frontLogo.add(new THREE.Mesh(new THREE.ExtrudeGeometry(leftS, { depth: 2.2 }), [logoFaceMat, steelDarkMat]));
+    frontLogo.add(registerTarget(new THREE.Mesh(new THREE.ExtrudeGeometry(leftS, { depth: 2.2 }), [logoFaceMat, steelDarkMat])));
     const ruS = new THREE.Shape(); ruS.moveTo(2, 3.3); ruS.lineTo(6.3, 3.3); ruS.lineTo(6.3, 14.5); ruS.lineTo(2, 14.5); ruS.closePath();
-    frontLogo.add(new THREE.Mesh(new THREE.ExtrudeGeometry(ruS, { depth: 2.2 }), [logoFaceMat, steelDarkMat]));
+    frontLogo.add(registerTarget(new THREE.Mesh(new THREE.ExtrudeGeometry(ruS, { depth: 2.2 }), [logoFaceMat, steelDarkMat])));
     const rlS = new THREE.Shape(); rlS.moveTo(2, -10.8); rlS.lineTo(6.3, -10.8); rlS.lineTo(6.3, -3.7); rlS.lineTo(2, -3.7); rlS.closePath();
-    frontLogo.add(new THREE.Mesh(new THREE.ExtrudeGeometry(rlS, { depth: 2.2 }), [logoFaceMat, steelDarkMat]));
+    frontLogo.add(registerTarget(new THREE.Mesh(new THREE.ExtrudeGeometry(rlS, { depth: 2.2 }), [logoFaceMat, steelDarkMat])));
     const barS = new THREE.Shape(); barS.moveTo(-4.6, -2.5); barS.lineTo(2.2, -2.5); barS.lineTo(2.2, -4.7); barS.lineTo(8.9, -0.3); barS.lineTo(2.2, 4.1); barS.lineTo(2.2, 1.9); barS.lineTo(-3.1, 1.9); barS.closePath();
-    frontLogo.add(new THREE.Mesh(new THREE.ExtrudeGeometry(barS, { depth: 2.4 }), [logoFaceMat, steelDarkMat]));
+    frontLogo.add(registerTarget(new THREE.Mesh(new THREE.ExtrudeGeometry(barS, { depth: 2.4 }), [logoFaceMat, steelDarkMat])));
     frontLogo.position.set(0, 266, 11.4); frontLogo.rotation.x = -0.07; frontLogo.scale.setScalar(1.15);
     grp.add(frontLogo);
 
     scene.add(grp);
   }
 
-  // === YÜKSEK GÖKDELENLER ===
+  // === YÜKSEK GÖKDELENLER (İkiz kuleler arası açık, gerçek çarpışma ve raycast) ===
   const rand = (a, b) => a + Math.random() * (b - a);
   for (let ix = 0; ix < N; ix++) {
     for (let iz = 0; iz < N; iz++) {
@@ -411,7 +562,7 @@ try {
       }
       if (isSpawnBlock) {
         const h = 48;
-        const m = new THREE.Mesh(new THREE.BoxGeometry(46, h, 46), bldgMats[0]);
+        const m = registerTarget(new THREE.Mesh(new THREE.BoxGeometry(46, h, 46), bldgMats[0]));
         m.position.set(cx, CURB_H + h / 2, cz); scene.add(m);
         addBoxCollider(cx, cz, 46, 46, CURB_H, CURB_H + h, true);
         continue;
@@ -424,108 +575,144 @@ try {
 
       if (style === 0) {
         const bw = rand(38, 48), bd = rand(38, 48);
-        const t1 = new THREE.Mesh(new THREE.BoxGeometry(bw, baseH * 0.7, bd), mat);
-        t1.position.set(cx, CURB_H + baseH * 0.35, cz); scene.add(t1);
-        const t2 = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.7, baseH * 0.25, bd * 0.7), mat);
-        t2.position.set(cx, CURB_H + baseH * 0.7 + baseH * 0.125, cz); scene.add(t2);
-        const t3 = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.42, baseH * 0.15, bd * 0.42), steelSilverMat);
-        t3.position.set(cx, CURB_H + baseH * 0.95 + baseH * 0.075, cz); scene.add(t3);
-        const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.85, 34, 6), steelSilverMat);
-        sp.position.set(cx, CURB_H + baseH * 1.1 + 17, cz); scene.add(sp);
-        addBoxCollider(cx, cz, bw, bd, CURB_H, CURB_H + baseH * 0.95, true);
+        const h1 = baseH * 0.7, h2 = baseH * 0.25, h3 = baseH * 0.15;
+        const t1 = registerTarget(new THREE.Mesh(new THREE.BoxGeometry(bw, h1, bd), mat));
+        t1.position.set(cx, CURB_H + h1 / 2, cz); scene.add(t1);
+        addBoxCollider(cx, cz, bw, bd, CURB_H, CURB_H + h1, true);
+
+        const t2 = registerTarget(new THREE.Mesh(new THREE.BoxGeometry(bw * 0.7, h2, bd * 0.7), mat));
+        t2.position.set(cx, CURB_H + h1 + h2 / 2, cz); scene.add(t2);
+        addBoxCollider(cx, cz, bw * 0.7, bd * 0.7, CURB_H + h1, CURB_H + h1 + h2, true);
+
+        const t3 = registerTarget(new THREE.Mesh(new THREE.BoxGeometry(bw * 0.42, h3, bd * 0.42), steelSilverMat));
+        t3.position.set(cx, CURB_H + h1 + h2 + h3 / 2, cz); scene.add(t3);
+        addBoxCollider(cx, cz, bw * 0.42, bd * 0.42, CURB_H + h1 + h2, CURB_H + h1 + h2 + h3, true);
+
+        const sp = registerTarget(new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.85, 34, 6), steelSilverMat));
+        sp.position.set(cx, CURB_H + h1 + h2 + h3 + 17, cz); scene.add(sp);
       } else if (style === 1) {
         const r = rand(18, 23);
-        const cyl = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.9, r, baseH, 16), mat);
+        const cyl = registerTarget(new THREE.Mesh(new THREE.CylinderGeometry(r * 0.9, r, baseH, 16), mat));
         cyl.position.set(cx, CURB_H + baseH / 2, cz); scene.add(cyl);
-        const crown = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.6, r * 0.9, 18, 16), steelSilverMat);
+        const crown = registerTarget(new THREE.Mesh(new THREE.CylinderGeometry(r * 0.6, r * 0.9, 18, 16), steelSilverMat));
         crown.position.set(cx, CURB_H + baseH + 9, cz); scene.add(crown);
-        addBoxCollider(cx, cz, r * 1.9, r * 1.9, CURB_H, CURB_H + baseH, true);
+        addCylCollider(cx, cz, r * 0.95, CURB_H, CURB_H + baseH, true);
       } else if (style === 2) {
-        const tw = 22, td = 36, h = baseH * 0.95;
-        [-14, 14].forEach((ox) => {
-          const t = new THREE.Mesh(new THREE.BoxGeometry(tw, h, td), mat);
+        const tw = 21, td = 36, h = baseH * 0.95;
+        [-15, 15].forEach((ox) => {
+          const t = registerTarget(new THREE.Mesh(new THREE.BoxGeometry(tw, h, td), mat));
           t.position.set(cx + ox, CURB_H + h / 2, cz); scene.add(t);
+          addBoxCollider(cx + ox, cz, tw, td, CURB_H, CURB_H + h, true);
         });
-        const bridge = new THREE.Mesh(new THREE.BoxGeometry(10, 6, 12), steelSilverMat);
+        const bridge = registerTarget(new THREE.Mesh(new THREE.BoxGeometry(10, 6, 12), steelSilverMat));
         bridge.position.set(cx, CURB_H + h * 0.65, cz); scene.add(bridge);
-        addBoxCollider(cx, cz, 48, td, CURB_H, CURB_H + h, true);
+        addBoxCollider(cx, cz, 10, 12, CURB_H + h * 0.65 - 3, CURB_H + h * 0.65 + 3, true);
       } else if (style === 3) {
-        const bw = rand(36, 46), bd = rand(36, 46);
-        const body = new THREE.Mesh(new THREE.BoxGeometry(bw, baseH * 0.85, bd), mat);
-        body.position.set(cx, CURB_H + baseH * 0.425, cz); scene.add(body);
-        const pyr = new THREE.Mesh(new THREE.ConeGeometry(bw * 0.65, 38, 4), steelDarkMat);
+        const bw = rand(36, 46), bd = rand(36, 46), bh = baseH * 0.85;
+        const body = registerTarget(new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), mat));
+        body.position.set(cx, CURB_H + bh / 2, cz); scene.add(body);
+        const pyr = registerTarget(new THREE.Mesh(new THREE.ConeGeometry(bw * 0.65, 38, 4), steelDarkMat));
         pyr.rotation.y = Math.PI / 4;
-        pyr.position.set(cx, CURB_H + baseH * 0.85 + 19, cz); scene.add(pyr);
-        addBoxCollider(cx, cz, bw, bd, CURB_H, CURB_H + baseH * 0.85, true);
+        pyr.position.set(cx, CURB_H + bh + 19, cz); scene.add(pyr);
+        addBoxCollider(cx, cz, bw, bd, CURB_H, CURB_H + bh, true);
       } else {
-        const r = rand(20, 25);
-        const hex = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.78, r, baseH * 1.05, 6), mat);
-        hex.position.set(cx, CURB_H + baseH * 0.525, cz); scene.add(hex);
-        const cap = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.45, r * 0.78, 16, 6), roofMat);
-        cap.position.set(cx, CURB_H + baseH * 1.05 + 8, cz); scene.add(cap);
-        addBoxCollider(cx, cz, r * 1.85, r * 1.85, CURB_H, CURB_H + baseH * 1.05, true);
+        const r = rand(20, 25), hh = baseH * 1.05;
+        const hex = registerTarget(new THREE.Mesh(new THREE.CylinderGeometry(r * 0.78, r, hh, 6), mat));
+        hex.position.set(cx, CURB_H + hh / 2, cz); scene.add(hex);
+        const cap = registerTarget(new THREE.Mesh(new THREE.CylinderGeometry(r * 0.45, r * 0.78, 16, 6), roofMat));
+        cap.position.set(cx, CURB_H + hh + 8, cz); scene.add(cap);
+        addCylCollider(cx, cz, r * 0.88, CURB_H, CURB_H + hh, true);
       }
     }
   }
+  // Tüm statik bina matrislerini baştan hesapla (tam isabetli raycast)
+  scene.updateMatrixWorld(true);
 
   // === THE AMAZING SPIDER-MAN ELDİVENLERİ ===
-  const tasmWebMat = new THREE.MeshStandardMaterial({ map: makeTASMGloveTex(), roughness: 0.36, metalness: 0.14 });
-  const tasmBlueMat = new THREE.MeshStandardMaterial({ color: 0x163c82, roughness: 0.46, metalness: 0.14 });
-  const tasmPadMat = new THREE.MeshStandardMaterial({ color: 0x9b1016, roughness: 0.72, metalness: 0.08 });
-  const shooterMetalMat = new THREE.MeshStandardMaterial({ color: 0xb5c0ce, roughness: 0.24, metalness: 0.88 });
-  const shooterDarkMat = new THREE.MeshStandardMaterial({ color: 0x1f2632, roughness: 0.35, metalness: 0.82 });
-  const nozzleGlowMat = new THREE.MeshBasicMaterial({ color: 0x6ce5ff });
+  const tasmMaps = makeTASMGloveMaps();
+  const tasmWebMat = new THREE.MeshStandardMaterial({
+    map: tasmMaps.map,
+    bumpMap: tasmMaps.bumpMap,
+    bumpScale: 0.0028,
+    roughness: 0.34,
+    metalness: 0.16
+  });
+  const tasmBlueMat = new THREE.MeshStandardMaterial({ map: makeTASMBlueTex(), roughness: 0.44, metalness: 0.18 });
+  const tasmPadMat = new THREE.MeshStandardMaterial({ color: 0x9b1218, roughness: 0.74, metalness: 0.08 });
+  const shooterMetalMat = new THREE.MeshStandardMaterial({ color: 0xc2cddb, roughness: 0.22, metalness: 0.9 });
+  const shooterDarkMat = new THREE.MeshStandardMaterial({ color: 0x1b212b, roughness: 0.35, metalness: 0.84 });
+
+  function makeLedMat() {
+    return new THREE.MeshBasicMaterial({ color: 0x5be0ff });
+  }
 
   function createTASMControllerHand(side) {
     const root = new THREE.Group(), hand = new THREE.Group();
     root.add(hand);
 
-    const palmTop = new THREE.Mesh(new THREE.BoxGeometry(0.088, 0.014, 0.094), tasmWebMat);
+    const ledMat = makeLedMat();
+    // Eldiven üst kırmızı ağ paneli + yan mavi + iç kırmızı kavrama pedi
+    const palmTop = new THREE.Mesh(new THREE.BoxGeometry(0.086, 0.014, 0.094), tasmWebMat);
     palmTop.position.set(0, 0.008, -0.025);
-    const palmBottom = new THREE.Mesh(new THREE.BoxGeometry(0.084, 0.015, 0.090), tasmBlueMat);
-    palmBottom.position.set(0, -0.008, -0.025);
-    const palmPad = new THREE.Mesh(new THREE.BoxGeometry(0.064, 0.005, 0.062), tasmPadMat);
-    palmPad.position.set(0, -0.016, -0.024);
-    hand.add(palmTop, palmBottom, palmPad);
+    const palmBottom = new THREE.Mesh(new THREE.BoxGeometry(0.084, 0.014, 0.090), tasmBlueMat);
+    palmBottom.position.set(0, -0.007, -0.025);
+    const palmPad = new THREE.Mesh(new THREE.BoxGeometry(0.056, 0.006, 0.054), tasmPadMat);
+    palmPad.position.set(0, -0.015, -0.023);
+    const sideStripL = new THREE.Mesh(new THREE.BoxGeometry(0.007, 0.026, 0.086), tasmBlueMat);
+    sideStripL.position.set(-0.043, 0, -0.024);
+    const sideStripR = new THREE.Mesh(new THREE.BoxGeometry(0.007, 0.026, 0.086), tasmBlueMat);
+    sideStripR.position.set(0.043, 0, -0.024);
+    hand.add(palmTop, palmBottom, palmPad, sideStripL, sideStripR);
 
-    const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.039, 0.036, 0.062, 14), tasmBlueMat);
-    cuff.rotation.x = Math.PI / 2; cuff.position.set(0, 0, 0.052);
-    const shooter = new THREE.Mesh(new THREE.BoxGeometry(0.034, 0.016, 0.044), shooterMetalMat);
-    shooter.position.set(0, -0.034, 0.036);
-    const shooterTrim = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.008, 0.030), shooterDarkMat);
-    shooterTrim.position.set(0, -0.042, 0.032);
-    const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.0055, 0.016, 8), nozzleGlowMat);
-    nozzle.rotation.x = Math.PI / 2; nozzle.position.set(0, -0.034, 0.009);
-    hand.add(cuff, shooter, shooterTrim, nozzle);
+    // TASM bilek manşeti ve metal web-shooter mekanizması
+    const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.035, 0.068, 14), tasmBlueMat);
+    cuff.rotation.x = Math.PI / 2; cuff.position.set(0, 0, 0.053);
+    const cuffRing = new THREE.Mesh(new THREE.CylinderGeometry(0.0405, 0.0405, 0.012, 14), shooterDarkMat);
+    cuffRing.rotation.x = Math.PI / 2; cuffRing.position.set(0, 0, 0.024);
+    const shooter = new THREE.Mesh(new THREE.BoxGeometry(0.034, 0.014, 0.046), shooterMetalMat);
+    shooter.position.set(0, -0.035, 0.035);
+    const cartridge = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.009, 0.032), shooterDarkMat);
+    cartridge.position.set(0, -0.042, 0.031);
+    const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.0048, 0.0052, 0.018, 10), shooterMetalMat);
+    nozzle.rotation.x = Math.PI / 2; nozzle.position.set(0, -0.035, 0.006);
+    const led = new THREE.Mesh(new THREE.SphereGeometry(0.0045, 8, 8), ledMat);
+    led.position.set(0, -0.035, -0.003);
+    hand.add(cuff, cuffRing, shooter, cartridge, nozzle, led);
 
     const fingers = {};
     [
-      { name: 'index', x: -side * 0.030, z: -0.072, l1: 0.042, l2: 0.036, r: 0.0096 },
-      { name: 'middle', x: -side * 0.009, z: -0.075, l1: 0.047, l2: 0.039, r: 0.010 },
-      { name: 'ring', x: side * 0.013, z: -0.073, l1: 0.043, l2: 0.036, r: 0.0096 },
-      { name: 'pinky', x: side * 0.034, z: -0.068, l1: 0.035, l2: 0.029, r: 0.0084 }
+      { name: 'index', x: -side * 0.030, z: -0.072, l1: 0.042, l2: 0.036, r: 0.0095 },
+      { name: 'middle', x: -side * 0.009, z: -0.075, l1: 0.047, l2: 0.039, r: 0.0098 },
+      { name: 'ring', x: side * 0.013, z: -0.073, l1: 0.043, l2: 0.036, r: 0.0095 },
+      { name: 'pinky', x: side * 0.034, z: -0.068, l1: 0.035, l2: 0.029, r: 0.0083 }
     ].forEach((sp) => {
       const p1 = new THREE.Group(); p1.position.set(sp.x, 0.002, sp.z);
-      const b1 = new THREE.Mesh(new THREE.CylinderGeometry(sp.r * 0.9, sp.r, sp.l1, 8), tasmWebMat);
+      const b1 = new THREE.Mesh(new THREE.CylinderGeometry(sp.r * 0.9, sp.r, sp.l1, 10), tasmWebMat);
       b1.rotation.x = Math.PI / 2; b1.position.z = -sp.l1 / 2;
+      const kn = new THREE.Mesh(new THREE.SphereGeometry(sp.r * 0.96, 8, 8), tasmWebMat);
       const p2 = new THREE.Group(); p2.position.z = -sp.l1;
-      const b2 = new THREE.Mesh(new THREE.CylinderGeometry(sp.r * 0.72, sp.r * 0.88, sp.l2, 8), tasmWebMat);
+      const kn2 = new THREE.Mesh(new THREE.SphereGeometry(sp.r * 0.88, 8, 8), tasmWebMat);
+      const b2 = new THREE.Mesh(new THREE.CylinderGeometry(sp.r * 0.72, sp.r * 0.88, sp.l2, 10), tasmWebMat);
       b2.rotation.x = Math.PI / 2; b2.position.z = -sp.l2 / 2;
-      p2.add(b2); p1.add(b1, p2); hand.add(p1);
+      const tip = new THREE.Mesh(new THREE.SphereGeometry(sp.r * 0.72, 8, 8), tasmBlueMat);
+      tip.position.z = -sp.l2;
+      p2.add(kn2, b2, tip); p1.add(kn, b1, p2); hand.add(p1);
       fingers[sp.name] = { p1, p2, a1: -0.22, a2: -0.28 };
     });
     const tp1 = new THREE.Group(); tp1.position.set(-side * 0.044, -0.004, -0.015); tp1.rotation.y = side * 0.58;
-    const tb1 = new THREE.Mesh(new THREE.CylinderGeometry(0.0095, 0.0115, 0.040, 8), tasmWebMat);
+    const tb1 = new THREE.Mesh(new THREE.CylinderGeometry(0.0094, 0.0112, 0.040, 10), tasmWebMat);
     tb1.rotation.x = Math.PI / 2; tb1.position.z = -0.020;
     const tp2 = new THREE.Group(); tp2.position.z = -0.040;
-    const tb2 = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.0095, 0.032, 8), tasmWebMat);
+    const tb2 = new THREE.Mesh(new THREE.CylinderGeometry(0.0078, 0.0094, 0.032, 10), tasmWebMat);
     tb2.rotation.x = Math.PI / 2; tb2.position.z = -0.016;
-    tp2.add(tb2); tp1.add(tb1, tp2); hand.add(tp1);
+    const ttip = new THREE.Mesh(new THREE.SphereGeometry(0.0078, 8, 8), tasmBlueMat);
+    ttip.position.z = -0.032;
+    tp2.add(tb2, ttip); tp1.add(tb1, tp2); hand.add(tp1);
     fingers.thumb = { p1: tp1, p2: tp2, a1: -0.2, a2: -0.25 };
 
     hand.rotation.z = -side * (Math.PI / 2);
     hand.rotation.x = 0.22;
-    return { root, nozzle, fingers, pose: 'idle' };
+    return { root, nozzle: led, ledMat, fingers, pose: 'idle' };
   }
 
   function animateSpiderHand(hObj, pose, dt) {
@@ -543,6 +730,7 @@ try {
     });
   }
 
+  // 25 eklemli gerçek el takibi için TASM eldiveni
   const HAND_BONES = [
     ['wrist', 'thumb-metacarpal'], ['thumb-metacarpal', 'thumb-phalanx-proximal'], ['thumb-phalanx-proximal', 'thumb-phalanx-distal'], ['thumb-phalanx-distal', 'thumb-tip'],
     ['wrist', 'index-finger-metacarpal'], ['index-finger-metacarpal', 'index-finger-phalanx-proximal'], ['index-finger-phalanx-proximal', 'index-finger-phalanx-intermediate'], ['index-finger-phalanx-intermediate', 'index-finger-phalanx-distal'], ['index-finger-phalanx-distal', 'index-finger-tip'],
@@ -551,12 +739,13 @@ try {
     ['wrist', 'pinky-finger-metacarpal'], ['pinky-finger-metacarpal', 'pinky-finger-phalanx-proximal'], ['pinky-finger-phalanx-proximal', 'pinky-finger-phalanx-intermediate'], ['pinky-finger-phalanx-intermediate', 'pinky-finger-phalanx-distal'], ['pinky-finger-phalanx-distal', 'pinky-finger-tip']
   ];
   const JOINT_NAMES = Array.from(new Set(HAND_BONES.flat()));
-  const _vDir = new THREE.Vector3(), _vMid = new THREE.Vector3(), _vUp = new THREE.Vector3(0, 1, 0);
+  const _vDir = new THREE.Vector3(), _vMid = new THREE.Vector3(), _vUp = new THREE.Vector3(0, 1, 0), _vZAxis = new THREE.Vector3(0, 0, 1);
   const _vW = new THREE.Vector3(), _vIdx = new THREE.Vector3(), _vPnk = new THREE.Vector3();
   const _vX = new THREE.Vector3(), _vY = new THREE.Vector3(), _vZ = new THREE.Vector3(), _mat4 = new THREE.Matrix4();
 
   function createTrackedSpiderHandVisual(handObj) {
     const grp = new THREE.Group(); grp.visible = false;
+    const ledMat = makeLedMat();
     const boneGeo = new THREE.CylinderGeometry(0.85, 1.0, 1.0, 8);
     const bones = HAND_BONES.map(([a, b]) => {
       const m = new THREE.Mesh(boneGeo, (a === 'wrist' || b.includes('metacarpal')) ? tasmBlueMat : tasmWebMat);
@@ -564,19 +753,26 @@ try {
     });
     const joints = {};
     const jointGeo = new THREE.SphereGeometry(1.0, 8, 8);
-    JOINT_NAMES.forEach((n) => { const m = new THREE.Mesh(jointGeo, tasmWebMat); grp.add(m); joints[n] = m; });
-    const palm = new THREE.Mesh(new THREE.BoxGeometry(0.082, 0.025, 0.088), [tasmBlueMat, tasmBlueMat, tasmWebMat, tasmBlueMat, tasmBlueMat, tasmBlueMat]);
-    const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.034, 0.055, 12), shooterMetalMat); cuff.rotation.x = Math.PI / 2;
-    const nozzle = new THREE.Mesh(new THREE.SphereGeometry(0.009, 8, 8), nozzleGlowMat);
-    grp.add(palm, cuff, nozzle); handObj.add(grp);
-    return { grp, bones, joints, palm, cuff, nozzle };
+    JOINT_NAMES.forEach((n) => {
+      const isTip = n.endsWith('-tip');
+      const m = new THREE.Mesh(jointGeo, isTip ? tasmBlueMat : tasmWebMat);
+      grp.add(m); joints[n] = m;
+    });
+    const palm = new THREE.Mesh(new THREE.BoxGeometry(0.080, 0.022, 0.086), [tasmBlueMat, tasmBlueMat, tasmWebMat, tasmBlueMat, tasmBlueMat, tasmBlueMat]);
+    const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.034, 0.056, 12), tasmBlueMat);
+    const shooter = new THREE.Mesh(new THREE.BoxGeometry(0.030, 0.012, 0.040), shooterMetalMat);
+    const nozzle = new THREE.Mesh(new THREE.SphereGeometry(0.0055, 8, 8), ledMat);
+    grp.add(palm, cuff, shooter, nozzle);
+    handObj.add(grp);
+    return { grp, bones, joints, palm, cuff, shooter, nozzle, ledMat, localAim: new THREE.Vector3(0, 0, -1) };
   }
 
-  function updateTrackedSpiderHand(vrHand, vis, side) {
+  function updateTrackedSpiderHand(vrHand, vis, side, slot) {
     const wj = vrHand.joints['wrist'], ij = vrHand.joints['index-finger-phalanx-proximal'];
     const pj = vrHand.joints['pinky-finger-phalanx-proximal'], mj = vrHand.joints['middle-finger-phalanx-proximal'];
     if (!wj || !wj.visible || !ij || !ij.visible || !pj || !pj.visible || !mj || !mj.visible) {
-      vis.grp.visible = false; return { tracked: false, pose: 'idle' };
+      vis.grp.visible = false;
+      return { tracked: false, rawThwip: false, rawFist: false };
     }
     vis.grp.visible = true;
     vis.bones.forEach(({ a, b, mesh }) => {
@@ -586,13 +782,13 @@ try {
       const len = Math.max(0.004, _vDir.length());
       _vMid.addVectors(ja.position, jb.position).multiplyScalar(0.5);
       mesh.position.copy(_vMid); mesh.quaternion.setFromUnitVectors(_vUp, _vDir.normalize());
-      const rad = Math.max(0.0068, ((ja.jointRadius || 0.0085) + (jb.jointRadius || 0.0085)) * 0.56);
+      const rad = Math.max(0.0066, ((ja.jointRadius || 0.0085) + (jb.jointRadius || 0.0085)) * 0.56);
       mesh.scale.set(rad, len, rad);
     });
     JOINT_NAMES.forEach((n) => {
       const j = vrHand.joints[n], m = vis.joints[n];
       if (!j || !j.visible) { m.visible = false; return; }
-      m.visible = true; m.position.copy(j.position); m.scale.setScalar(Math.max(0.0072, (j.jointRadius || 0.0085) * 1.12));
+      m.visible = true; m.position.copy(j.position); m.scale.setScalar(Math.max(0.007, (j.jointRadius || 0.0085) * 1.1));
     });
     _vW.copy(wj.position); _vIdx.copy(ij.position); _vPnk.copy(pj.position);
     _vZ.subVectors(_vW, mj.position).normalize();
@@ -600,71 +796,226 @@ try {
     _vY.crossVectors(_vZ, _vX).normalize(); _vX.crossVectors(_vY, _vZ).normalize();
     _mat4.makeBasis(_vX, _vY, _vZ);
     vis.palm.position.addVectors(_vW, mj.position).multiplyScalar(0.5); vis.palm.quaternion.setFromRotationMatrix(_mat4);
-    vis.cuff.position.copy(_vW).addScaledVector(_vZ, 0.032); vis.cuff.quaternion.setFromRotationMatrix(_mat4); vis.cuff.rotateX(Math.PI / 2);
-    vis.nozzle.position.copy(_vW).addScaledVector(_vY, -0.026).addScaledVector(_vZ, -0.008);
+    vis.cuff.position.copy(_vW).addScaledVector(_vZ, 0.030); vis.cuff.quaternion.setFromRotationMatrix(_mat4); vis.cuff.rotateX(Math.PI / 2);
+    vis.shooter.position.copy(_vW).addScaledVector(_vY, -0.025).addScaledVector(_vZ, 0.018); vis.shooter.quaternion.setFromRotationMatrix(_mat4);
+    vis.nozzle.position.copy(_vW).addScaledVector(_vY, -0.025).addScaledVector(_vZ, -0.008);
+    // Lokal nişan yönü: bilekten orta parmak köküne doğru (el dönüşünden bağımsız doğru dünya yönü için sonra matrixWorld ile dönüştürülür)
+    vis.localAim.subVectors(mj.position, _vW).normalize();
 
     const palmLen = Math.max(0.04, _vW.distanceTo(mj.position));
     const ext = (tip) => { const jt = vrHand.joints[tip]; return jt && jt.visible ? _vW.distanceTo(jt.position) / palmLen : 1.0; };
     const eI = ext('index-finger-tip'), eM = ext('middle-finger-tip'), eR = ext('ring-finger-tip'), eP = ext('pinky-finger-tip');
-    let pose = 'idle';
-    if (eI > 1.44 && eP > 1.36 && eM < 1.32 && eR < 1.32) pose = 'thwip';
-    else if (eI < 1.28 && eM < 1.28 && eR < 1.28 && eP < 1.28) pose = 'fist';
-    return { tracked: true, pose };
+
+    // Çift eşikli (hysteresis) stabil thwip algılama: titremeyi ve bilek ağ bug'ını önler
+    const enterThwip = (eI > 1.38 && eP > 1.30 && eM < 1.34 && eR < 1.34);
+    const keepThwip = (eI > 1.26 && eP > 1.18 && eM < 1.44 && eR < 1.44);
+    const rawThwip = slot.thwipLatched ? keepThwip : enterThwip;
+    const rawFist = (eI < 1.28 && eM < 1.28 && eR < 1.28 && eP < 1.28);
+    return { tracked: true, rawThwip, rawFist };
   }
 
-  // === İNCE AĞ & SADECE BİNA ÜZERİNDEKİ NİŞAN SİMGESİ (ÇUBUK YOK) ===
-  const thinWebMat = new THREE.MeshStandardMaterial({ color: 0xf5f8ff, roughness: 0.45, metalness: 0.05 });
-  const aimOuterRingMat = new THREE.MeshBasicMaterial({ color: 0x6ce5ff, side: THREE.DoubleSide, transparent: true, opacity: 0.92 });
-  const aimCenterDotMat = new THREE.MeshBasicMaterial({ color: 0xff4b54, side: THREE.DoubleSide });
-  const anchorNodeMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.35 });
+  // === GERÇEKÇİ İNCE EĞRİ AĞ, AĞ İZİ (SPLAT) VE ÇUBUKSUZ HEDEF SİMGESİ ===
+  const silkTex = makeSilkStrandTex();
+  const webMat = new THREE.MeshStandardMaterial({
+    color: 0xf4f8ff,
+    map: silkTex,
+    roughness: 0.36,
+    metalness: 0.08,
+    emissive: 0x2c3b50,
+    emissiveIntensity: 0.3,
+    transparent: true,
+    opacity: 0.94,
+    side: THREE.DoubleSide
+  });
+  const webSplatTex = makeWebSplatTex();
+  const webSplatMat = new THREE.MeshBasicMaterial({
+    map: webSplatTex,
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    opacity: 0.95
+  });
 
-  function makeHandWebRig() {
-    const strand = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 1, 6), thinWebMat);
-    strand.visible = false;
+  const WEB_SEG = 12;
+  const WEB_RAD = 5;
+  const _cP0 = new THREE.Vector3(), _cPM = new THREE.Vector3(), _cP1 = new THREE.Vector3();
+  const _cPt = new THREE.Vector3(), _cTan = new THREE.Vector3(), _cRef = new THREE.Vector3();
+  const _cB = new THREE.Vector3(), _cN = new THREE.Vector3();
 
-    // Binanın yüzeyine yapışan nişan simgesi (dış halka + iç nokta)
-    const aimMarker = new THREE.Group();
-    aimMarker.visible = false;
-    const outerRing = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.85, 24), aimOuterRingMat);
-    const centerDot = new THREE.Mesh(new THREE.CircleGeometry(0.22, 16), aimCenterDotMat);
-    centerDot.position.z = 0.02;
-    aimMarker.add(outerRing, centerDot);
+  function createCurvedWebMesh() {
+    const vCount = (WEB_SEG + 1) * WEB_RAD;
+    const pos = new Float32Array(vCount * 3);
+    const nrm = new Float32Array(vCount * 3);
+    const uv = new Float32Array(vCount * 2);
+    const idx = [];
+    for (let i = 0; i <= WEB_SEG; i++) {
+      const v = i / WEB_SEG;
+      for (let j = 0; j < WEB_RAD; j++) {
+        const k = i * WEB_RAD + j;
+        uv[k * 2] = j / WEB_RAD;
+        uv[k * 2 + 1] = v * 12;
+        if (i < WEB_SEG) {
+          const j2 = (j + 1) % WEB_RAD;
+          const a = i * WEB_RAD + j;
+          const b = (i + 1) * WEB_RAD + j;
+          const c = (i + 1) * WEB_RAD + j2;
+          const d = i * WEB_RAD + j2;
+          idx.push(a, b, d, b, c, d);
+        }
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
+    geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    geo.setIndex(idx);
+    const mesh = new THREE.Mesh(geo, webMat);
+    mesh.visible = false;
+    mesh.frustumCulled = false; // Hiçbir açıda bilekten kaybolmasın!
+    scene.add(mesh);
+    return mesh;
+  }
 
-    const webAnchorNode = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 8), anchorNodeMat);
-    webAnchorNode.visible = false;
-    scene.add(strand, aimMarker, webAnchorNode);
+  function updateCurvedWebMesh(mesh, start, end, restLen, shootProg, whipTime) {
+    const posAttr = mesh.geometry.getAttribute('position');
+    const nrmAttr = mesh.geometry.getAttribute('normal');
+    const pos = posAttr.array;
+    const nrm = nrmAttr.array;
+
+    _cP0.copy(start);
+    _cP1.lerpVectors(start, end, Math.max(0.04, Math.min(1, shootProg)));
+    const dist = Math.max(0.05, _cP0.distanceTo(_cP1));
+    _cPM.addVectors(_cP0, _cP1).multiplyScalar(0.5);
+
+    // Gerginken dümdüz, gevşekken doğal sarkma ve fırlatma anında hafif titreşim
+    const slackAmt = shootProg >= 0.99 ? Math.max(0, restLen - dist) : 0;
+    const sag = shootProg >= 0.99 ? Math.min(3.8, slackAmt * 0.28 + 0.04) : 0.08 * (1 - shootProg);
+    _cPM.y -= sag;
+    if (whipTime > 0) {
+      const wave = Math.sin(whipTime * 52) * whipTime * 0.42;
+      _cPM.x += wave * 0.5;
+      _cPM.y += wave;
+    }
+
+    const rBase = 0.0042; // Bilekte ~4.2 mm gerçekçi ince iplik
+    for (let i = 0; i <= WEB_SEG; i++) {
+      const t = i / WEB_SEG;
+      const omt = 1 - t;
+      // Kuadratik Bézier noktası
+      _cPt.set(
+        omt * omt * _cP0.x + 2 * omt * t * _cPM.x + t * t * _cP1.x,
+        omt * omt * _cP0.y + 2 * omt * t * _cPM.y + t * t * _cP1.y,
+        omt * omt * _cP0.z + 2 * omt * t * _cPM.z + t * t * _cP1.z
+      );
+      // Teğet vektörü
+      _cTan.set(
+        2 * omt * (_cPM.x - _cP0.x) + 2 * t * (_cP1.x - _cPM.x),
+        2 * omt * (_cPM.y - _cP0.y) + 2 * t * (_cP1.y - _cPM.y),
+        2 * omt * (_cPM.z - _cP0.z) + 2 * t * (_cP1.z - _cPM.z)
+      );
+      if (_cTan.lengthSq() < 1e-6) _cTan.set(0, 0, -1); else _cTan.normalize();
+      _cRef.set(Math.abs(_cTan.y) > 0.9 ? 1 : 0, Math.abs(_cTan.y) > 0.9 ? 0 : 1, 0);
+      _cB.crossVectors(_cTan, _cRef).normalize();
+      _cN.crossVectors(_cB, _cTan).normalize();
+
+      // Uzakta piksel kopması olmasın diye çok hafif perspektif kalınlık koruması
+      const rad = rBase + Math.min(0.011, (dist * t) * 0.00012);
+      for (let j = 0; j < WEB_RAD; j++) {
+        const ang = (j / WEB_RAD) * Math.PI * 2;
+        const ca = Math.cos(ang), sa = Math.sin(ang);
+        const nx = _cB.x * ca + _cN.x * sa;
+        const ny = _cB.y * ca + _cN.y * sa;
+        const nz = _cB.z * ca + _cN.z * sa;
+        const idx = (i * WEB_RAD + j) * 3;
+        pos[idx] = _cPt.x + nx * rad;
+        pos[idx + 1] = _cPt.y + ny * rad;
+        pos[idx + 2] = _cPt.z + nz * rad;
+        nrm[idx] = nx; nrm[idx + 1] = ny; nrm[idx + 2] = nz;
+      }
+    }
+    posAttr.needsUpdate = true;
+    nrmAttr.needsUpdate = true;
+  }
+
+  // Sadece binanın yüzeyine düz oturan şık hedef simgesi (çubuk yok!)
+  function createSurfaceReticle(dotHex) {
+    const grp = new THREE.Group();
+    grp.visible = false;
+    const ringMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.92, side: THREE.DoubleSide, depthTest: true });
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.46, 0.60, 28), ringMat);
+    const dot = new THREE.Mesh(new THREE.CircleGeometry(0.14, 16), new THREE.MeshBasicMaterial({ color: dotHex, side: THREE.DoubleSide }));
+    dot.position.z = 0.01;
+    grp.add(ring, dot);
+
+    const tickMat = new THREE.MeshBasicMaterial({ color: dotHex, transparent: true, opacity: 0.95, side: THREE.DoubleSide });
+    const tickGeo = new THREE.PlaneGeometry(0.11, 0.28);
+    [[0, 0.72, 0], [0, -0.72, 0], [0.72, 0, Math.PI / 2], [-0.72, 0, Math.PI / 2]].forEach(([tx, ty, rz]) => {
+      const tk = new THREE.Mesh(tickGeo, tickMat);
+      tk.position.set(tx, ty, 0.01);
+      tk.rotation.z = rz;
+      grp.add(tk);
+    });
+    grp.renderOrder = 5;
+    scene.add(grp);
+    return grp;
+  }
+
+  function makeHandWebRig(dotColor) {
+    const strand = createCurvedWebMesh();
+    const splat = new THREE.Mesh(new THREE.PlaneGeometry(1.35, 1.35), webSplatMat);
+    splat.visible = false;
+    splat.renderOrder = 4;
+    scene.add(splat);
+    const reticle = createSurfaceReticle(dotColor);
     return {
       attached: false,
       anchor: new THREE.Vector3(),
+      anchorNormal: new THREE.Vector3(0, 0, 1),
       aimPoint: new THREE.Vector3(),
       aimNormal: new THREE.Vector3(0, 0, 1),
       hasAim: false,
       len: 35,
       cooldown: 0,
+      shootProg: 0,
+      whipTime: 0,
       strand,
-      aimMarker,
-      webAnchorNode
+      splat,
+      reticle
     };
   }
 
   const slots = [0, 1].map((idx) => {
-    const grip = renderer.xr.getControllerGrip(idx), ctrl = renderer.xr.getController(idx), vrHand = renderer.xr.getHand(idx);
+    const grip = renderer.xr.getControllerGrip(idx);
+    const ctrl = renderer.xr.getController(idx);
+    const vrHand = renderer.xr.getHand(idx);
+    const initHand = idx === 0 ? 'left' : 'right';
+    const initSide = idx === 0 ? -1 : 1;
     const slot = {
-      idx, grip, ctrl, vrHand, handedness: idx === 0 ? 'left' : 'right', side: idx === 0 ? -1 : 1,
-      ctrlVisual: createTASMControllerHand(idx === 0 ? -1 : 1),
+      idx, grip, ctrl, vrHand,
+      handedness: initHand, side: initSide,
+      connected: false,
+      ctrlVisual: createTASMControllerHand(initSide),
       handVisual: createTrackedSpiderHandVisual(vrHand),
-      web: makeHandWebRig(),
-      isHandTracked: false, trigger: false, squeeze: false, gamepad: null,
-      pose: 'idle', prevThwip: false, prevJumpBtn: false, lastLocalY: null, velY: 0
+      web: makeHandWebRig(initHand === 'left' ? 0xff4b54 : 0x5be0ff),
+      wasTracked: false,
+      trigger: false, squeeze: false, gamepad: null,
+      thwipLatched: false, thwipHoldT: 0, thwipReleaseT: 0,
+      prevThwip: false, prevJumpBtn: false, prevResetBtn: false,
+      lastLocalY: null, velY: 0, fistNow: false
     };
     grip.add(slot.ctrlVisual.root);
+
     ctrl.addEventListener('connected', (ev) => {
+      slot.connected = true;
       slot.handedness = ev.data.handedness || slot.handedness;
       slot.side = slot.handedness === 'left' ? -1 : 1;
       slot.gamepad = ev.data.gamepad || null;
       grip.remove(slot.ctrlVisual.root);
       slot.ctrlVisual = createTASMControllerHand(slot.side);
       grip.add(slot.ctrlVisual.root);
+    });
+    ctrl.addEventListener('disconnected', () => {
+      slot.connected = false; slot.trigger = false; slot.squeeze = false; slot.gamepad = null;
     });
     ctrl.addEventListener('selectstart', () => { slot.trigger = true; });
     ctrl.addEventListener('selectend', () => { slot.trigger = false; });
@@ -678,157 +1029,195 @@ try {
     return slot;
   });
 
-  const pcLeft = createTASMControllerHand(-1), pcRight = createTASMControllerHand(1);
-  pcLeft.root.position.set(-0.32, -0.25, -0.52); pcRight.root.position.set(0.32, -0.25, -0.52);
+  // PC elleri (sol ve sağ bağımsız iki ağ!)
+  const pcLeft = createTASMControllerHand(-1);
+  const pcRight = createTASMControllerHand(1);
+  pcLeft.root.position.set(-0.34, -0.26, -0.52);
+  pcRight.root.position.set(0.34, -0.26, -0.52);
   camera.add(pcLeft.root, pcRight.root);
-  const pcRightWeb = makeHandWebRig();
+  const pcLeftWeb = makeHandWebRig(0xff4b54);
+  const pcRightWeb = makeHandWebRig(0x5be0ff);
 
   const SPAWN = new THREE.Vector3(0, 48.35, 146);
   const vel = new THREE.Vector3();
-  let onGround = false, flightDir = new THREE.Vector3(0, 0, -1);
-  let pcActive = false, yaw = 0, pitch = 0.24, dragLook = false, lastMX = 0, lastMY = 0, snapCooldown = 0;
+  let onGround = false;
+  let pcActive = false, yaw = 0, pitch = 0.22, dragLook = false, lastMX = 0, lastMY = 0, snapCooldown = 0;
   const keys = {};
 
   function clearHandWeb(wRig) {
     wRig.attached = false;
+    wRig.shootProg = 0;
+    wRig.whipTime = 0;
     wRig.strand.visible = false;
-    wRig.webAnchorNode.visible = false;
+    wRig.splat.visible = false;
   }
 
   function resetPlayer() {
-    rig.position.copy(SPAWN); vel.set(0, 0, 0); yaw = 0; pitch = 0.24;
-    clearHandWeb(slots[0].web); clearHandWeb(slots[1].web); clearHandWeb(pcRightWeb);
+    rig.position.copy(SPAWN);
+    rig.rotation.set(0, 0, 0);
+    vel.set(0, 0, 0);
+    yaw = 0; pitch = 0.22;
+    clearHandWeb(slots[0].web);
+    clearHandWeb(slots[1].web);
+    clearHandWeb(pcLeftWeb);
+    clearHandWeb(pcRightWeb);
     camera.rotation.set(pitch, yaw, 0, 'YXZ');
   }
   resetPlayer();
 
-  // Gerçek ışın-kutu kesişimi: tam nişan aldığın bina yüzeyindeki noktayı ve yüzey normalini bulur
-  const _hitPt = new THREE.Vector3(), _hitNorm = new THREE.Vector3(), _nozzleWorld = new THREE.Vector3(), _tmpDir = new THREE.Vector3();
-  function raycastBuildings(origin, dir, maxDist = 260) {
-    const dx = dir.x, dy = dir.y, dz = dir.z;
-    const invX = Math.abs(dx) > 1e-6 ? 1 / dx : 1e9;
-    const invY = Math.abs(dy) > 1e-6 ? 1 / dy : 1e9;
-    const invZ = Math.abs(dz) > 1e-6 ? 1 / dz : 1e9;
+  // === GERÇEK 3D MESH RAYCAST (Tam nişan aldığın yer!) ===
+  const raycaster = new THREE.Raycaster();
+  raycaster.near = 1.5;
+  raycaster.far = 280;
+  const _nrmMat = new THREE.Matrix3();
+  const _camPos = new THREE.Vector3(), _camDir = new THREE.Vector3();
+  const _playerRef = new THREE.Vector3(), _nozzleWorld = new THREE.Vector3(), _aimDirWorld = new THREE.Vector3();
+  const _toPlayer = new THREE.Vector3(), _pullDir = new THREE.Vector3(), _fwd = new THREE.Vector3(), _right = new THREE.Vector3(), _move = new THREE.Vector3();
+  const _launchDir = new THREE.Vector3(), _handPosTmp = new THREE.Vector3();
 
-    let closestT = maxDist;
-    let found = false;
-
-    for (let i = 0; i < colliders.length; i++) {
-      const c = colliders[i];
-      if (!c.isRoof || c.topY <= c.bottomY) continue;
-
-      const t1 = (c.minX - origin.x) * invX;
-      const t2 = (c.maxX - origin.x) * invX;
-      const t3 = (c.bottomY - origin.y) * invY;
-      const t4 = (c.topY - origin.y) * invY;
-      const t5 = (c.minZ - origin.z) * invZ;
-      const t6 = (c.maxZ - origin.z) * invZ;
-
-      const tmin = Math.max(Math.min(t1, t2), Math.min(t3, t4), Math.min(t5, t6));
-      const tmax = Math.min(Math.max(t1, t2), Math.max(t3, t4), Math.max(t5, t6));
-
-      if (tmax < 0 || tmin > tmax) continue;
-      const tHit = tmin >= 0 ? tmin : tmax;
-      if (tHit > 1.5 && tHit < closestT) {
-        closestT = tHit;
-        found = true;
-        _hitPt.set(origin.x + dx * tHit, origin.y + dy * tHit, origin.z + dz * tHit);
-        if (tmin >= 0) {
-          if (tmin === Math.min(t1, t2)) _hitNorm.set(t1 < t2 ? -1 : 1, 0, 0);
-          else if (tmin === Math.min(t3, t4)) _hitNorm.set(0, t3 < t4 ? -1 : 1, 0);
-          else _hitNorm.set(0, 0, t5 < t6 ? -1 : 1);
-        } else {
-          _hitNorm.set(-dx, -dy, -dz).normalize();
-        }
-      }
+  function raycastExact(origin, dir) {
+    raycaster.set(origin, dir);
+    const hits = raycaster.intersectObjects(webTargetMeshes, false);
+    if (!hits || hits.length === 0) return null;
+    const h = hits[0];
+    const normal = new THREE.Vector3(0, 0, 1);
+    if (h.face) {
+      _nrmMat.getNormalMatrix(h.object.matrixWorld);
+      normal.copy(h.face.normal).applyMatrix3(_nrmMat).normalize();
+      if (normal.dot(dir) > 0) normal.negate();
+    } else {
+      normal.copy(dir).negate();
     }
-
-    if (!found) return null;
-    return { point: _hitPt.clone(), normal: _hitNorm.clone() };
+    return { point: h.point.clone(), normal };
   }
 
-  function pressWebToggle(wRig, origin, dir) {
+  function pressWebToggle(wRig, rayOrigin, rayDir, slotForHaptic = null) {
     if (wRig.cooldown > 0) return;
-    wRig.cooldown = 0.25;
+    wRig.cooldown = 0.35;
+
+    // 2. Basış: Ağı bırak ve yumuşakça ileri-yukarı fırlat!
     if (wRig.attached) {
       clearHandWeb(wRig);
+      playThwip(false);
+      pulseHaptic(slotForHaptic, 0.25, 35);
       const speed = vel.length();
-      if (speed > 5) {
-        flightDir.copy(dir).normalize();
-        vel.copy(flightDir).multiplyScalar(Math.min(56, speed * 1.14));
-        vel.y = Math.max(vel.y, 6.5);
+      if (speed > 4) {
+        camera.getWorldDirection(_launchDir);
+        _launchDir.y = 0;
+        if (_launchDir.lengthSq() > 1e-4) _launchDir.normalize(); else _launchDir.set(0, 0, -1);
+        const horiz = new THREE.Vector3(vel.x, 0, vel.z);
+        const hLen = Math.max(speed * 0.72, horiz.length());
+        if (horiz.lengthSq() > 0.1) horiz.normalize(); else horiz.copy(_launchDir);
+        horiz.lerp(_launchDir, 0.32).normalize();
+        const boost = Math.min(58, hLen * 1.12);
+        vel.x = horiz.x * boost;
+        vel.z = horiz.z * boost;
+        vel.y = Math.max(vel.y + 2.5, Math.min(18, speed * 0.32));
       }
       return;
     }
-    const hit = raycastBuildings(origin, dir, 260);
+
+    // 1. Basış: Tam işaretli noktaya ağı fırlat & bilekte tut!
+    const hit = wRig.hasAim ? { point: wRig.aimPoint.clone(), normal: wRig.aimNormal.clone() } : raycastExact(rayOrigin, rayDir);
     if (!hit) return;
+
     wRig.attached = true;
     wRig.anchor.copy(hit.point);
-    wRig.len = Math.max(8, Math.min(200, origin.distanceTo(hit.point)));
+    wRig.anchorNormal.copy(hit.normal);
+    _playerRef.copy(rig.position); _playerRef.y += 1.3;
+    wRig.len = Math.max(4, Math.min(240, _playerRef.distanceTo(hit.point)));
+    wRig.shootProg = 0.08;
+    wRig.whipTime = 0.28;
+    wRig.reticle.visible = false;
+    wRig.splat.visible = true;
+    wRig.splat.position.copy(hit.point).addScaledVector(hit.normal, 0.11);
+    wRig.splat.quaternion.setFromUnitVectors(_vZAxis, hit.normal);
     wRig.strand.visible = true;
-    wRig.webAnchorNode.visible = true;
-    wRig.webAnchorNode.position.copy(hit.point);
+    playThwip(true);
+    pulseHaptic(slotForHaptic, 0.55, 65);
   }
 
-  function updateAimAndWebVisuals(wRig, nozzleObj, origin, dir) {
-    nozzleObj.getWorldPosition(origin);
-    const hit = raycastBuildings(origin, dir, 260);
-    if (hit) {
-      wRig.hasAim = true;
-      wRig.aimPoint.copy(hit.point);
-      wRig.aimNormal.copy(hit.normal);
-      wRig.aimMarker.visible = true;
-      wRig.aimMarker.position.copy(hit.point).addScaledVector(hit.normal, 0.08);
-      const lookTarget = wRig.aimMarker.position.clone().add(hit.normal);
-      wRig.aimMarker.lookAt(lookTarget);
-      const distScale = Math.max(0.75, Math.min(2.6, origin.distanceTo(hit.point) * 0.025));
-      wRig.aimMarker.scale.setScalar(distScale);
-    } else {
-      wRig.hasAim = false;
-      wRig.aimMarker.visible = false;
-    }
-
-    if (wRig.attached) {
-      _vDir.subVectors(wRig.anchor, origin);
-      const dist = Math.max(0.1, _vDir.length());
-      _vMid.addVectors(origin, wRig.anchor).multiplyScalar(0.5);
-      wRig.strand.visible = true;
-      wRig.strand.position.copy(_vMid);
-      const slack = Math.max(0.7, Math.min(1.35, dist / Math.max(1, wRig.len)));
-      wRig.strand.scale.set(slack, dist, slack);
-      wRig.strand.quaternion.setFromUnitVectors(_vUp, _vDir.normalize());
-      wRig.webAnchorNode.visible = true;
-      wRig.webAnchorNode.position.copy(wRig.anchor);
-    } else {
+  function updateHandVisualsAndAim(wRig, nozzleObj, rayOrigin, rayDir, showReticle, dt, ledMat, tAccum) {
+    // 1. Önizleme (sadece ağ bağlı değilken ve binanın yüzeyinde düz simge)
+    if (!wRig.attached) {
+      const hit = raycastExact(rayOrigin, rayDir);
+      if (hit) {
+        wRig.hasAim = true;
+        wRig.aimPoint.copy(hit.point);
+        wRig.aimNormal.copy(hit.normal);
+        if (showReticle) {
+          wRig.reticle.visible = true;
+          wRig.reticle.position.copy(hit.point).addScaledVector(hit.normal, 0.15);
+          wRig.reticle.quaternion.setFromUnitVectors(_vZAxis, hit.normal);
+          camera.getWorldPosition(_camPos);
+          const dist = _camPos.distanceTo(hit.point);
+          const pulse = 1 + Math.sin(tAccum * 6.5) * 0.08;
+          wRig.reticle.scale.setScalar(Math.max(0.45, Math.min(4.2, dist * 0.021)) * pulse);
+        } else {
+          wRig.reticle.visible = false;
+        }
+      } else {
+        wRig.hasAim = false;
+        wRig.reticle.visible = false;
+      }
       wRig.strand.visible = false;
-      wRig.webAnchorNode.visible = false;
+      wRig.splat.visible = false;
+      if (ledMat) ledMat.color.setHex(wRig.hasAim ? 0x5be0ff : 0x204d78);
+    } else {
+      // 2. Ağ bağlı: nişanı gizle, bilekten hedefe gerçekçi ince kıvrımlı ağ çiz
+      wRig.reticle.visible = false;
+      wRig.shootProg = Math.min(1, wRig.shootProg + dt * 9.0);
+      wRig.whipTime = Math.max(0, wRig.whipTime - dt);
+      nozzleObj.getWorldPosition(_nozzleWorld);
+      wRig.strand.visible = true;
+      updateCurvedWebMesh(wRig.strand, _nozzleWorld, wRig.anchor, wRig.len, wRig.shootProg, wRig.whipTime);
+      wRig.splat.visible = (wRig.shootProg > 0.85);
+      if (ledMat) ledMat.color.setHex(0xffffff);
     }
   }
 
   function nearWallCheck() {
-    const reach = 2.8;
+    const reach = 2.0;
     for (let i = 0; i < colliders.length; i++) {
-      const c = colliders[i]; if (!c.isRoof) continue;
-      if (rig.position.y > c.topY + 1) continue;
-      const dx = Math.max(c.minX - rig.position.x, 0, rig.position.x - c.maxX);
-      const dz = Math.max(c.minZ - rig.position.z, 0, rig.position.z - c.maxZ);
-      if (Math.hypot(dx, dz) <= reach) return true;
+      const c = colliders[i];
+      if (!c.isRoof) continue;
+      if (rig.position.y > c.topY + 0.8 || rig.position.y < c.bottomY - 1.5) continue;
+      if (c.type === 'cyl') {
+        const d = Math.hypot(rig.position.x - c.cx, rig.position.z - c.cz) - c.r;
+        if (d <= reach) return true;
+      } else {
+        const dx = Math.max(c.minX - rig.position.x, 0, rig.position.x - c.maxX);
+        const dz = Math.max(c.minZ - rig.position.z, 0, rig.position.z - c.maxZ);
+        if (Math.hypot(dx, dz) <= reach) return true;
+      }
     }
     return false;
   }
 
+  // === PC GİRDİLERİ ===
   window.addEventListener('keydown', (e) => {
     keys[e.code] = true;
     if (e.code === 'KeyR') resetPlayer();
-    if (e.code === 'Space' && onGround && !renderer.xr.isPresenting) { vel.y = 17; onGround = false; }
+    if (e.code === 'Space' && onGround && pcActive && !renderer.xr.isPresenting) {
+      vel.y = 17.5; onGround = false;
+    }
+    if (e.code === 'KeyQ' && pcActive && !renderer.xr.isPresenting) {
+      initAudio();
+      camera.updateMatrixWorld(true);
+      camera.getWorldPosition(_camPos);
+      camera.getWorldDirection(_camDir);
+      pressWebToggle(pcLeftWeb, _camPos, _camDir);
+    }
   });
   window.addEventListener('keyup', (e) => { keys[e.code] = false; });
   renderer.domElement.addEventListener('mousedown', (e) => {
     if (!pcActive || renderer.xr.isPresenting) return;
+    initAudio();
     if (e.button === 0) {
-      pcRight.nozzle.getWorldPosition(_nozzleWorld);
-      camera.getWorldDirection(_tmpDir);
-      pressWebToggle(pcRightWeb, _nozzleWorld, _tmpDir);
+      camera.updateMatrixWorld(true);
+      camera.getWorldPosition(_camPos);
+      camera.getWorldDirection(_camDir);
+      pressWebToggle(pcRightWeb, _camPos, _camDir);
     }
     if (e.button === 2) { dragLook = true; lastMX = e.clientX; lastMY = e.clientY; }
   });
@@ -837,58 +1226,88 @@ try {
     if (!pcActive || renderer.xr.isPresenting) return;
     if (dragLook) {
       yaw -= (e.clientX - lastMX) * 0.004;
-      pitch = Math.max(-1.35, Math.min(1.4, pitch - (e.clientY - lastMY) * 0.004));
+      pitch = Math.max(-1.38, Math.min(1.42, pitch - (e.clientY - lastMY) * 0.004));
       lastMX = e.clientX; lastMY = e.clientY;
     }
   });
   renderer.domElement.addEventListener('contextmenu', (e) => e.preventDefault());
 
+  // === TÜM META QUEST VE WEBXR GÖZLÜKLERİ İÇİN UYUMLU BAŞLATMA ===
   let xrSupported = false;
   if ('xr' in navigator) {
     navigator.xr.isSessionSupported('immersive-vr').then((ok) => {
-      xrSupported = ok; vrBtn.disabled = !ok;
-      statusEl.textContent = ok ? 'Hazır! (Meta Quest VR algılandı)' : 'Hazır! (PC Modu)';
-    }).catch(() => { statusEl.textContent = 'Hazır! (PC Modu)'; });
-  } else { statusEl.textContent = 'Hazır! (PC Modu)'; }
+      xrSupported = ok;
+      vrBtn.disabled = !ok;
+      statusEl.textContent = ok
+        ? 'Hazır! (Meta Quest / WebXR VR algılandı)'
+        : 'VR gözlük algılanmadı — PC Modunda oynayabilirsin.';
+    }).catch(() => {
+      statusEl.textContent = 'Hazır! (PC Modu — VR için HTTPS gerekir)';
+    });
+  } else {
+    statusEl.textContent = 'Tarayıcıda WebXR bulunamadı — PC Modunda oyna.';
+  }
 
   vrBtn.addEventListener('click', async () => {
     if (!xrSupported) return;
+    initAudio();
     try {
       const session = await navigator.xr.requestSession('immersive-vr', {
         optionalFeatures: ['local-floor', 'bounded-floor', 'hand-tracking']
       });
-      renderer.xr.setReferenceSpaceType('local-floor');
+      let refType = 'local-floor';
+      try { await session.requestReferenceSpace('local-floor'); }
+      catch {
+        refType = 'local';
+        try { await session.requestReferenceSpace('local'); }
+        catch { refType = 'viewer'; }
+      }
+      renderer.xr.setReferenceSpaceType(refType);
       await renderer.xr.setSession(session);
+
       ovEl.style.display = 'none'; hudEl.style.display = 'none'; crossEl.style.display = 'none';
-      pcActive = false; pcLeft.root.visible = false; pcRight.root.visible = false;
-      clearHandWeb(pcRightWeb);
+      pcActive = false;
+      pcLeft.root.visible = false; pcRight.root.visible = false;
+      clearHandWeb(pcLeftWeb); clearHandWeb(pcRightWeb);
+      pcLeftWeb.reticle.visible = false; pcRightWeb.reticle.visible = false;
       camera.position.set(0, 0, 0);
+
       session.addEventListener('end', () => {
-        ovEl.style.display = 'flex'; pcLeft.root.visible = true; pcRight.root.visible = true;
+        clearHandWeb(slots[0].web); clearHandWeb(slots[1].web);
+        slots[0].prevThwip = false; slots[1].prevThwip = false;
+        slots[0].thwipLatched = false; slots[1].thwipLatched = false;
+        ovEl.style.display = 'flex';
+        pcLeft.root.visible = true; pcRight.root.visible = true;
         camera.position.set(0, 1.65, 0);
       });
     } catch (e) { showErr(e); }
   });
 
   pcBtn.addEventListener('click', () => {
-    pcActive = true; ovEl.style.display = 'none'; hudEl.style.display = 'block'; crossEl.style.display = 'block';
-    camera.position.set(0, 1.65, 0); camera.rotation.order = 'YXZ';
+    initAudio();
+    pcActive = true;
+    ovEl.style.display = 'none';
+    hudEl.style.display = 'block';
+    crossEl.style.display = 'block';
+    camera.position.set(0, 1.65, 0);
+    camera.rotation.order = 'YXZ';
     pcLeft.root.visible = true; pcRight.root.visible = true;
   });
 
   window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
   });
 
+  // === ANA OYUN DÖNGÜSÜ ===
   const clock = new THREE.Clock();
-  const _fwd = new THREE.Vector3(), _right = new THREE.Vector3(), _move = new THREE.Vector3(), _posTmp = new THREE.Vector3();
-  const _handAimDir = new THREE.Vector3();
   let tAccum = 0;
 
   renderer.setAnimationLoop(() => {
     const dt = Math.max(0.001, Math.min(0.05, clock.getDelta()));
-    tAccum += dt; snapCooldown = Math.max(0, snapCooldown - dt);
+    tAccum += dt;
+    snapCooldown = Math.max(0, snapCooldown - dt);
     const inVR = renderer.xr.isPresenting;
 
     for (let i = 0; i < beacons.length; i++) {
@@ -896,151 +1315,234 @@ try {
       b.mat.color.setRGB(v, v * 0.14, v * 0.14);
     }
 
-    let fistCount = 0, climbPull = 0, jumpTrigger = false;
+    let climbPull = 0, jumpTrigger = false, resetTrigger = false;
     let moveX = 0, moveZ = 0;
-    const attachedWebs = [];
+    const attachedEntries = [];
+    let pcFist = false;
 
     if (inVR) {
+      // Önce el takibi ve kontrolcü matrislerini güncel tut
+      rig.updateMatrixWorld(true);
+
       slots.forEach((slot) => {
         slot.web.cooldown = Math.max(0, slot.web.cooldown - dt);
-        const res = updateTrackedSpiderHand(slot.vrHand, slot.handVisual, slot.side);
-        slot.isHandTracked = res.tracked;
-        slot.ctrlVisual.root.visible = !res.tracked;
+        const hRes = updateTrackedSpiderHand(slot.vrHand, slot.handVisual, slot.side, slot);
+        const tracked = hRes.tracked;
 
-        let thwipNow = false, fistNow = false;
-        const trackObj = res.tracked ? slot.handVisual.palm : slot.ctrl;
-        _posTmp.copy(trackObj.position);
-        const curY = _posTmp.y;
-        if (slot.lastLocalY !== null) slot.velY = (curY - slot.lastLocalY) / dt;
-        slot.lastLocalY = curY;
+        // El takibi <-> Kontrolcü geçişinde hayalet tetiklenmeyi önle
+        if (tracked !== slot.wasTracked) {
+          slot.prevThwip = false;
+          slot.thwipLatched = false;
+          slot.thwipHoldT = 0;
+          slot.thwipReleaseT = 0;
+          slot.wasTracked = tracked;
+        }
+        slot.ctrlVisual.root.visible = !tracked && slot.connected;
 
-        if (res.tracked) {
-          thwipNow = (res.pose === 'thwip');
-          fistNow = (res.pose === 'fist');
-        } else {
+        let thwipNow = false;
+        slot.fistNow = false;
+
+        if (tracked) {
+          if (hRes.rawThwip) {
+            slot.thwipHoldT += dt; slot.thwipReleaseT = 0;
+            if (slot.thwipHoldT >= 0.055) slot.thwipLatched = true;
+          } else {
+            slot.thwipReleaseT += dt; slot.thwipHoldT = 0;
+            if (slot.thwipReleaseT >= 0.075) slot.thwipLatched = false;
+          }
+          thwipNow = slot.thwipLatched;
+          slot.fistNow = hRes.rawFist;
+
+          _handPosTmp.copy(slot.handVisual.palm.position);
+          _aimDirWorld.copy(slot.handVisual.localAim).transformDirection(slot.vrHand.matrixWorld).normalize();
+          slot.handVisual.palm.getWorldPosition(_camPos);
+          if (_aimDirWorld.lengthSq() < 0.01) camera.getWorldDirection(_aimDirWorld);
+          slot.handVisual.grp.updateMatrixWorld(true);
+        } else if (slot.connected) {
           thwipNow = !!(slot.trigger || (slot.gamepad && slot.gamepad.buttons[0] && slot.gamepad.buttons[0].pressed));
-          fistNow = !!(slot.squeeze || (slot.gamepad && slot.gamepad.buttons[1] && slot.gamepad.buttons[1].pressed));
-          animateSpiderHand(slot.ctrlVisual, thwipNow ? 'thwip' : fistNow ? 'fist' : 'idle', dt);
+          slot.fistNow = !!(slot.squeeze || (slot.gamepad && slot.gamepad.buttons[1] && slot.gamepad.buttons[1].pressed));
+          animateSpiderHand(slot.ctrlVisual, thwipNow ? 'thwip' : slot.fistNow ? 'fist' : 'idle', dt);
+
+          _handPosTmp.copy(slot.ctrl.position);
+          slot.ctrl.getWorldPosition(_camPos);
+          // WebXR targetRaySpace yönü: local -Z
+          slot.ctrl.getWorldDirection(_aimDirWorld).negate().normalize();
+          slot.ctrlVisual.root.updateMatrixWorld(true);
+
           if (slot.gamepad) {
             if (slot.gamepad.axes && slot.gamepad.axes.length >= 4) {
-              const ax = slot.gamepad.axes[2], ay = slot.gamepad.axes[3];
+              const ax = Math.abs(slot.gamepad.axes[2]) > 0.12 ? slot.gamepad.axes[2] : 0;
+              const ay = Math.abs(slot.gamepad.axes[3]) > 0.12 ? slot.gamepad.axes[3] : 0;
               if (slot.handedness === 'left') { moveX = ax; moveZ = ay; }
               if (slot.handedness === 'right' && Math.abs(ax) > 0.65 && snapCooldown <= 0) {
-                rig.rotation.y -= Math.sign(ax) * THREE.MathUtils.degToRad(35); snapCooldown = 0.28;
+                rig.rotation.y -= Math.sign(ax) * THREE.MathUtils.degToRad(35);
+                snapCooldown = 0.28;
               }
             }
-            const jumpPressed = !!(slot.gamepad.buttons[4] && slot.gamepad.buttons[4].pressed);
-            if (jumpPressed && !slot.prevJumpBtn && onGround) jumpTrigger = true;
-            slot.prevJumpBtn = jumpPressed;
+            const jumpBtn = !!(slot.gamepad.buttons[4] && slot.gamepad.buttons[4].pressed);
+            if (jumpBtn && !slot.prevJumpBtn && onGround) jumpTrigger = true;
+            slot.prevJumpBtn = jumpBtn;
+
+            const resetBtn = (slot.handedness === 'left') && !!(slot.gamepad.buttons[5] && slot.gamepad.buttons[5].pressed);
+            if (resetBtn && !slot.prevResetBtn) resetTrigger = true;
+            slot.prevResetBtn = resetBtn;
           }
+        } else {
+          slot.web.reticle.visible = false;
+          slot.web.strand.visible = false;
+          slot.web.splat.visible = false;
+          return;
         }
 
-        const nz = res.tracked ? slot.handVisual.nozzle : slot.ctrlVisual.nozzle;
-        if (res.tracked) {
-          _handAimDir.subVectors(slot.handVisual.palm.position, slot.handVisual.cuff.position).normalize();
-          if (_handAimDir.lengthSq() < 0.01) camera.getWorldDirection(_handAimDir);
-        } else {
-          slot.ctrl.getWorldDirection(_handAimDir).negate();
-        }
-        updateAimAndWebVisuals(slot.web, nz, _nozzleWorld, _handAimDir);
+        // Yalnızca duvar tırmanışı için el dikey hızı (yürüme veya zıplama yok!)
+        if (slot.lastLocalY !== null) slot.velY = (_handPosTmp.y - slot.lastLocalY) / dt;
+        slot.lastLocalY = _handPosTmp.y;
+
+        const nz = tracked ? slot.handVisual.nozzle : slot.ctrlVisual.nozzle;
+        const led = tracked ? slot.handVisual.ledMat : slot.ctrlVisual.ledMat;
+
+        updateHandVisualsAndAim(slot.web, nz, _camPos, _aimDirWorld, true, dt, led, tAccum);
 
         if (thwipNow && !slot.prevThwip) {
-          pressWebToggle(slot.web, _nozzleWorld, _handAimDir);
+          pressWebToggle(slot.web, _camPos, _aimDirWorld, slot);
         }
         slot.prevThwip = thwipNow;
 
-        if (slot.web.attached) attachedWebs.push(slot.web);
-
-        if (fistNow) {
-          fistCount++;
-          if (slot.velY < -0.35) climbPull += (-slot.velY);
+        if (slot.web.attached) {
+          attachedEntries.push({ web: slot.web, fist: slot.fistNow });
         }
+        if (slot.fistNow && slot.velY < -0.5) climbPull += (-slot.velY);
       });
     } else if (pcActive) {
+      pcLeftWeb.cooldown = Math.max(0, pcLeftWeb.cooldown - dt);
       pcRightWeb.cooldown = Math.max(0, pcRightWeb.cooldown - dt);
       camera.rotation.set(pitch, yaw, 0, 'YXZ');
+      camera.updateMatrixWorld(true);
+
       if (keys['KeyW'] || keys['ArrowUp']) moveZ -= 1;
       if (keys['KeyS'] || keys['ArrowDown']) moveZ += 1;
       if (keys['KeyA'] || keys['ArrowLeft']) moveX -= 1;
       if (keys['KeyD'] || keys['ArrowRight']) moveX += 1;
-      if (keys['ShiftLeft'] || keys['ShiftRight'] || keys['KeyE']) fistCount = 2;
-      pcRight.pose = pcRightWeb.attached ? 'thwip' : fistCount ? 'fist' : 'idle';
-      pcLeft.pose = fistCount ? 'fist' : 'idle';
+      pcFist = !!(keys['ShiftLeft'] || keys['ShiftRight'] || keys['KeyE']);
+
+      pcRight.pose = pcRightWeb.attached ? 'thwip' : pcFist ? 'fist' : 'idle';
+      pcLeft.pose = pcLeftWeb.attached ? 'thwip' : pcFist ? 'fist' : 'idle';
       animateSpiderHand(pcRight, pcRight.pose, dt);
       animateSpiderHand(pcLeft, pcLeft.pose, dt);
-      camera.getWorldDirection(_tmpDir);
-      updateAimAndWebVisuals(pcRightWeb, pcRight.nozzle, _nozzleWorld, _tmpDir);
-      if (pcRightWeb.attached) attachedWebs.push(pcRightWeb);
+
+      camera.getWorldPosition(_camPos);
+      camera.getWorldDirection(_camDir);
+      // PC'de üst üste binmeyen tek temiz nişan halkası göster
+      const showRightRet = !pcRightWeb.attached;
+      const showLeftRet = !pcLeftWeb.attached && !showRightRet;
+      updateHandVisualsAndAim(pcRightWeb, pcRight.nozzle, _camPos, _camDir, showRightRet, dt, pcRight.ledMat, tAccum);
+      updateHandVisualsAndAim(pcLeftWeb, pcLeft.nozzle, _camPos, _camDir, showLeftRet, dt, pcLeft.ledMat, tAccum);
+
+      if (pcRightWeb.attached) attachedEntries.push({ web: pcRightWeb, fist: pcFist });
+      if (pcLeftWeb.attached) attachedEntries.push({ web: pcLeftWeb, fist: pcFist });
     }
 
-    camera.getWorldDirection(_fwd); _fwd.y = 0;
-    if (_fwd.lengthSq() > 0.0001) _fwd.normalize();
+    if (resetTrigger) resetPlayer();
+
+    camera.getWorldDirection(_fwd);
+    _fwd.y = 0;
+    if (_fwd.lengthSq() > 1e-4) _fwd.normalize();
     _right.crossVectors(_fwd, _vUp).normalize();
 
-    // Sadece analog çubuk / klavye ile yürüme
+    // SADECE analog çubuk / klavye ile yürüme (kol sallama tamamen kapalı)
     _move.set(0, 0, 0).addScaledVector(_fwd, -moveZ).addScaledVector(_right, moveX);
     if (_move.lengthSq() > 0.001) {
       _move.normalize();
-      vel.x += _move.x * (onGround ? 26 : 12) * dt;
-      vel.z += _move.z * (onGround ? 26 : 12) * dt;
+      vel.x += _move.x * (onGround ? 28 : 13) * dt;
+      vel.z += _move.z * (onGround ? 28 : 13) * dt;
     }
 
-    if (jumpTrigger) { vel.y = 17; onGround = false; }
+    // SADECE A/X veya Boşluk ile zıplama
+    if (jumpTrigger) { vel.y = 17.5; onGround = false; }
 
-    const anyAttached = attachedWebs.length > 0;
+    const anyAttached = attachedEntries.length > 0;
+    const anyFistPull = inVR
+      ? (slots[0].fistNow || slots[1].fistNow)
+      : pcFist;
+
     const wallNear = nearWallCheck();
-    if (!anyAttached && wallNear && fistCount > 0 && climbPull > 0.2) {
-      vel.y = Math.min(12, 4.5 + climbPull * 2.4);
+    if (!anyAttached && wallNear && anyFistPull && climbPull > 0.2) {
+      vel.y = Math.min(12.5, 4.5 + climbPull * 2.4);
       vel.x *= 0.85; vel.z *= 0.85;
     } else {
-      vel.y -= 16.5 * dt;
+      vel.y -= 17.5 * dt;
     }
 
+    // Tek veya iki el bağlı ağ fiziği (biri veya ikisi yumruk/grip ile çekilir!)
     if (anyAttached) {
-      const playerRef = rig.position.clone().add(new THREE.Vector3(0, 1.4, 0));
-      const webCount = attachedWebs.length;
-      attachedWebs.forEach((wRig) => {
-        const toPlayer = playerRef.clone().sub(wRig.anchor);
-        const dist = toPlayer.length();
-        if (fistCount > 0) {
-          const pullPower = (fistCount >= 2 ? 56 : 36) / webCount;
-          wRig.len = Math.max(8, wRig.len - (fistCount >= 2 ? 48 : 32) * dt);
-          const pullDir = toPlayer.clone().negate().normalize();
-          vel.addScaledVector(pullDir, pullPower * dt);
+      _playerRef.copy(rig.position); _playerRef.y += 1.3;
+      const webCount = attachedEntries.length;
+      attachedEntries.forEach(({ web: wRig, fist }) => {
+        _toPlayer.subVectors(_playerRef, wRig.anchor);
+        const dist = _toPlayer.length();
+        const shouldPull = fist || (webCount === 1 && anyFistPull);
+        if (shouldPull) {
+          const pullPower = (anyFistPull && slots[0].fistNow && slots[1].fistNow ? 58 : 40) / webCount;
+          wRig.len = Math.max(5.5, wRig.len - (webCount >= 2 ? 46 : 36) * dt);
+          _pullDir.copy(_toPlayer).negate().normalize();
+          vel.addScaledVector(_pullDir, pullPower * dt);
         }
-        if (dist > wRig.len) {
-          const n = toPlayer.divideScalar(Math.max(0.001, dist));
+        if (dist > wRig.len && dist > 0.01) {
+          const n = _toPlayer.divideScalar(dist);
           const radial = vel.dot(n);
           if (radial > 0) vel.addScaledVector(n, -radial / webCount);
-          rig.position.addScaledVector(n, (-(dist - wRig.len) * 0.72) / webCount);
+          const corr = Math.min(3.0, (dist - wRig.len) * 0.72) / webCount;
+          rig.position.addScaledVector(n, -corr);
         }
       });
+
       const flatSpeed = Math.hypot(vel.x, vel.z);
-      if (flatSpeed > 4) {
-        const target = new THREE.Vector3(_fwd.x, 0, _fwd.z).normalize();
-        vel.x = THREE.MathUtils.lerp(vel.x, target.x * flatSpeed, dt * 1.4);
-        vel.z = THREE.MathUtils.lerp(vel.z, target.z * flatSpeed, dt * 1.4);
+      if (flatSpeed > 4.5) {
+        const tx = _fwd.x * flatSpeed, tz = _fwd.z * flatSpeed;
+        vel.x = THREE.MathUtils.lerp(vel.x, tx, dt * 1.15);
+        vel.z = THREE.MathUtils.lerp(vel.z, tz, dt * 1.15);
       }
     }
 
     const damp = onGround ? 0.84 : anyAttached ? 0.996 : 0.994;
-    vel.x *= Math.pow(damp, dt * 60); vel.z *= Math.pow(damp, dt * 60);
+    vel.x *= Math.pow(damp, dt * 60);
+    vel.z *= Math.pow(damp, dt * 60);
     if (vel.length() > 58) vel.setLength(58);
     rig.position.addScaledVector(vel, dt);
 
-    let floorY = 0; const radP = 2.1;
+    // Çarpışma (Kutu ve Silindir binalar + tavan/taban koruması)
+    let floorY = 0;
+    const radP = 2.0;
     for (let i = 0; i < colliders.length; i++) {
       const c = colliders[i];
-      if (rig.position.x > c.minX - radP && rig.position.x < c.maxX + radP && rig.position.z > c.minZ - radP && rig.position.z < c.maxZ + radP) {
-        if (rig.position.y >= c.topY - 2.3) { if (c.topY > floorY) floorY = c.topY; }
-        else if (c.isRoof) {
-          const dx1 = Math.abs(rig.position.x - (c.minX - radP)), dx2 = Math.abs((c.maxX + radP) - rig.position.x);
-          const dz1 = Math.abs(rig.position.z - (c.minZ - radP)), dz2 = Math.abs((c.maxZ + radP) - rig.position.z);
-          const m = Math.min(dx1, dx2, dz1, dz2);
-          if (m === dx1) { rig.position.x = c.minX - radP; vel.x = Math.min(0, vel.x); }
-          else if (m === dx2) { rig.position.x = c.maxX + radP; vel.x = Math.max(0, vel.x); }
-          else if (m === dz1) { rig.position.z = c.minZ - radP; vel.z = Math.min(0, vel.z); }
-          else { rig.position.z = c.maxZ + radP; vel.z = Math.max(0, vel.z); }
+      if (c.type === 'cyl') {
+        const dx = rig.position.x - c.cx, dz = rig.position.z - c.cz;
+        const dist = Math.hypot(dx, dz);
+        if (dist < c.r + radP) {
+          if (rig.position.y >= c.topY - 2.3) {
+            if (c.topY > floorY) floorY = c.topY;
+          } else if (c.isRoof && rig.position.y >= c.bottomY - 2.0) {
+            const safeDist = Math.max(0.01, dist);
+            rig.position.x = c.cx + (dx / safeDist) * (c.r + radP);
+            rig.position.z = c.cz + (dz / safeDist) * (c.r + radP);
+          }
+        }
+      } else {
+        if (rig.position.x > c.minX - radP && rig.position.x < c.maxX + radP &&
+            rig.position.z > c.minZ - radP && rig.position.z < c.maxZ + radP) {
+          if (rig.position.y >= c.topY - 2.3) {
+            if (c.topY > floorY) floorY = c.topY;
+          } else if (c.isRoof && rig.position.y >= c.bottomY - 2.0) {
+            const dx1 = Math.abs(rig.position.x - (c.minX - radP));
+            const dx2 = Math.abs((c.maxX + radP) - rig.position.x);
+            const dz1 = Math.abs(rig.position.z - (c.minZ - radP));
+            const dz2 = Math.abs((c.maxZ + radP) - rig.position.z);
+            const m = Math.min(dx1, dx2, dz1, dz2);
+            if (m === dx1) { rig.position.x = c.minX - radP; vel.x = Math.min(0, vel.x); }
+            else if (m === dx2) { rig.position.x = c.maxX + radP; vel.x = Math.max(0, vel.x); }
+            else if (m === dz1) { rig.position.z = c.minZ - radP; vel.z = Math.min(0, vel.z); }
+            else { rig.position.z = c.maxZ + radP; vel.z = Math.max(0, vel.z); }
+          }
         }
       }
     }
@@ -1053,7 +1555,8 @@ try {
     if (pcActive && !inVR) {
       spEl.textContent = Math.round(vel.length() * 3.6);
       alEl.textContent = Math.round(rig.position.y);
-      wbEl.textContent = pcRightWeb.attached ? 'Asılı (2. Basış: Fırlat)' : (pcRightWeb.hasAim ? 'Nişan Hazır' : 'Hedef Yok');
+      wblEl.textContent = pcLeftWeb.attached ? 'Asılı' : (pcLeftWeb.hasAim ? 'Nişanda' : 'Hedef Yok');
+      wbrEl.textContent = pcRightWeb.attached ? 'Asılı' : (pcRightWeb.hasAim ? 'Nişanda' : 'Hedef Yok');
     }
     renderer.render(scene, camera);
   });
