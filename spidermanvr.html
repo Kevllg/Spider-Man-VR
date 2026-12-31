@@ -35,7 +35,7 @@ button:hover{transform:translateY(-1px)}
     <div class="badge">MANHATTAN WEBXR</div>
     <h1>Spider-Man <span>VR &amp; PC</span></h1>
     <p class="sub">Bilekte asılı kalan ağ (toggle), iki elle çekme, düz uçuş, rahat mesafeli duvar tırmanışı ve el sallayarak yürüme.</p>
-    <div id="status">Yükleniyor...</div>
+    <div id="status">Hazır!</div>
     <div class="row">
       <button id="vrBtn" disabled>QUEST 3S VR BAŞLAT</button>
       <button id="pcBtn">PC MODUNDA OYNA</button>
@@ -50,7 +50,7 @@ button:hover{transform:translateY(-1px)}
 </div>
 
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/three.module.js';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
 const errEl = document.getElementById('err');
 const statusEl = document.getElementById('status');
@@ -267,7 +267,7 @@ try {
     return t;
   }
 
-  // === ŞEHİR GRİDİ (Tek asfalt düzlemi, Z-fighting yok) ===
+  // === ŞEHİR GRİDİ ===
   const TILE = 80, N = 11, CITY = TILE * N, HALF = CITY / 2, BLOCK_W = 64, CURB_H = 0.35;
   const roadTex = makeRoadTileTexture();
   roadTex.repeat.set(N, N);
@@ -329,7 +329,6 @@ try {
     const avGlassMat = new THREE.MeshStandardMaterial({ map: avTex, roughness: 0.18, metalness: 0.72, emissive: 0x0b1f36, emissiveIntensity: 0.45 });
     const avGlassExtrude = avTex.clone(); avGlassExtrude.needsUpdate = true; avGlassExtrude.repeat.set(0.025, 0.013);
     const avCrestMat = new THREE.MeshStandardMaterial({ map: avGlassExtrude, roughness: 0.18, metalness: 0.74, emissive: 0x0e2845, emissiveIntensity: 0.48 });
-    const cyanGlowMat = new THREE.MeshBasicMaterial({ color: 0x5be0ff });
     const logoFaceMat = new THREE.MeshBasicMaterial({ color: 0xe6fbff });
 
     const podium = new THREE.Mesh(new THREE.BoxGeometry(54, 52, 42), avGlassMat);
@@ -384,7 +383,7 @@ try {
     scene.add(grp);
   }
 
-  // === HER BİRİ FARKLI ŞEKİLDE YÜKSEK GÖKDELENLER ===
+  // === YÜKSEK GÖKDELENLER ===
   const rand = (a, b) => a + Math.random() * (b - a);
   for (let ix = 0; ix < N; ix++) {
     for (let iz = 0; iz < N; iz++) {
@@ -415,12 +414,11 @@ try {
       }
 
       const dist = Math.hypot(ix - 5, iz - 5);
-      const style = (ix * 7 + iz * 13) % 5; // 5 farklı mimari gökdelen tipi!
+      const style = (ix * 7 + iz * 13) % 5;
       const mat = bldgMats[(ix + iz * 2) % bldgMats.length];
       const baseH = dist < 2.5 ? rand(165, 250) : rand(115, 215);
 
       if (style === 0) {
-        // Tip 1: Kademeli Art Deco Kule + Anten
         const bw = rand(38, 48), bd = rand(38, 48);
         const t1 = new THREE.Mesh(new THREE.BoxGeometry(bw, baseH * 0.7, bd), mat);
         t1.position.set(cx, CURB_H + baseH * 0.35, cz); scene.add(t1);
@@ -432,7 +430,6 @@ try {
         sp.position.set(cx, CURB_H + baseH * 1.1 + 17, cz); scene.add(sp);
         addBoxCollider(cx, cz, bw, bd, CURB_H + baseH * 0.95, true);
       } else if (style === 1) {
-        // Tip 2: Silindirik / Modern Cam Kule
         const r = rand(18, 23);
         const cyl = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.9, r, baseH, 16), mat);
         cyl.position.set(cx, CURB_H + baseH / 2, cz); scene.add(cyl);
@@ -440,7 +437,6 @@ try {
         crown.position.set(cx, CURB_H + baseH + 9, cz); scene.add(crown);
         addBoxCollider(cx, cz, r * 1.9, r * 1.9, CURB_H + baseH, true);
       } else if (style === 2) {
-        // Tip 3: İkiz Gökdelen + Gökyüzü Köprüsü
         const tw = 22, td = 36, h = baseH * 0.95;
         [-14, 14].forEach((ox) => {
           const t = new THREE.Mesh(new THREE.BoxGeometry(tw, h, td), mat);
@@ -450,7 +446,6 @@ try {
         bridge.position.set(cx, CURB_H + h * 0.65, cz); scene.add(bridge);
         addBoxCollider(cx, cz, 48, td, CURB_H + h, true);
       } else if (style === 3) {
-        // Tip 4: Sivri Piramit Çatılı Gökdelen
         const bw = rand(36, 46), bd = rand(36, 46);
         const body = new THREE.Mesh(new THREE.BoxGeometry(bw, baseH * 0.85, bd), mat);
         body.position.set(cx, CURB_H + baseH * 0.425, cz); scene.add(body);
@@ -459,7 +454,6 @@ try {
         pyr.position.set(cx, CURB_H + baseH * 0.85 + 19, cz); scene.add(pyr);
         addBoxCollider(cx, cz, bw, bd, CURB_H + baseH * 0.85, true);
       } else {
-        // Tip 5: Altıgen / Açılı Yüksek Kule
         const r = rand(20, 25);
         const hex = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.78, r, baseH * 1.05, 6), mat);
         hex.position.set(cx, CURB_H + baseH * 0.525, cz); scene.add(hex);
@@ -538,9 +532,9 @@ try {
   const HAND_BONES = [
     ['wrist', 'thumb-metacarpal'], ['thumb-metacarpal', 'thumb-phalanx-proximal'], ['thumb-phalanx-proximal', 'thumb-phalanx-distal'], ['thumb-phalanx-distal', 'thumb-tip'],
     ['wrist', 'index-finger-metacarpal'], ['index-finger-metacarpal', 'index-finger-phalanx-proximal'], ['index-finger-phalanx-proximal', 'index-finger-phalanx-intermediate'], ['index-finger-phalanx-intermediate', 'index-finger-phalanx-distal'], ['index-finger-phalanx-distal', 'index-finger-tip'],
-    ['wrist', 'middle-finger-metacarpal'], ['middle-finger-metacarpal', 'middle-finger-phalanx-proximal'], ['middle-finger-phalanx-proximal', 'middle-finger-phalanx-intermediate'], ['middle-finger-phalanx-intermediate', 'middle-finger-phalanx-distal'], ['middle-finger-phalanx-distal', 'middle-tip'],
-    ['wrist', 'ring-finger-metacarpal'], ['ring-finger-metacarpal', 'ring-finger-phalanx-proximal'], ['ring-finger-phalanx-proximal', 'ring-finger-phalanx-intermediate'], ['ring-finger-phalanx-intermediate', 'ring-finger-phalanx-distal'], ['ring-finger-phalanx-distal', 'ring-tip'],
-    ['wrist', 'pinky-finger-metacarpal'], ['pinky-finger-metacarpal', 'pinky-finger-phalanx-proximal'], ['pinky-finger-phalanx-proximal', 'pinky-finger-phalanx-intermediate'], ['pinky-finger-phalanx-intermediate', 'pinky-finger-phalanx-distal'], ['pinky-finger-phalanx-distal', 'pinky-tip']
+    ['wrist', 'middle-finger-metacarpal'], ['middle-finger-metacarpal', 'middle-finger-phalanx-proximal'], ['middle-finger-phalanx-proximal', 'middle-finger-phalanx-intermediate'], ['middle-finger-phalanx-intermediate', 'middle-finger-phalanx-distal'], ['middle-finger-phalanx-distal', 'middle-finger-tip'],
+    ['wrist', 'ring-finger-metacarpal'], ['ring-finger-metacarpal', 'ring-finger-phalanx-proximal'], ['ring-finger-phalanx-proximal', 'ring-finger-phalanx-intermediate'], ['ring-finger-phalanx-intermediate', 'ring-finger-phalanx-distal'], ['ring-finger-phalanx-distal', 'ring-finger-tip'],
+    ['wrist', 'pinky-finger-metacarpal'], ['pinky-finger-metacarpal', 'pinky-finger-phalanx-proximal'], ['pinky-finger-phalanx-proximal', 'pinky-finger-phalanx-intermediate'], ['pinky-finger-phalanx-intermediate', 'pinky-finger-phalanx-distal'], ['pinky-finger-phalanx-distal', 'pinky-finger-tip']
   ];
   const JOINT_NAMES = Array.from(new Set(HAND_BONES.flat()));
   const _vDir = new THREE.Vector3(), _vMid = new THREE.Vector3(), _vUp = new THREE.Vector3(0, 1, 0);
@@ -578,7 +572,8 @@ try {
       const len = Math.max(0.004, _vDir.length());
       _vMid.addVectors(ja.position, jb.position).multiplyScalar(0.5);
       mesh.position.copy(_vMid); mesh.quaternion.setFromUnitVectors(_vUp, _vDir.normalize());
-      mesh.scale.set(Math.max(0.0068, ((ja.jointRadius || 0.0085) + (jb.jointRadius || 0.0085)) * 0.56), len, Math.max(0.0068, ((ja.jointRadius || 0.0085) + (jb.jointRadius || 0.0085)) * 0.56));
+      const rad = Math.max(0.0068, ((ja.jointRadius || 0.0085) + (jb.jointRadius || 0.0085)) * 0.56);
+      mesh.scale.set(rad, len, rad);
     });
     JOINT_NAMES.forEach((n) => {
       const j = vrHand.joints[n], m = vis.joints[n];
@@ -637,7 +632,7 @@ try {
   pcLeft.root.position.set(-0.32, -0.25, -0.52); pcRight.root.position.set(0.32, -0.25, -0.52);
   camera.add(pcLeft.root, pcRight.root);
 
-  // === AĞ ÇİZGİSİ (Toggle - Bilekte Asılı Kalır) ===
+  // === AĞ ÇİZGİSİ ===
   const webStrand = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 1, 6), new THREE.MeshBasicMaterial({ color: 0xf4f8ff }));
   webStrand.visible = false; scene.add(webStrand);
   const webDot = new THREE.Mesh(new THREE.SphereGeometry(0.55, 8, 8), new THREE.MeshBasicMaterial({ color: 0x6ce5ff }));
@@ -646,7 +641,7 @@ try {
   const SPAWN = new THREE.Vector3(0, 48.35, 146);
   const vel = new THREE.Vector3();
   let onGround = false, webActive = false, webAnchor = new THREE.Vector3(), webLen = 40, webSlot = null, webCooldown = 0;
-  let flightDir = new THREE.Vector3(0, 0, -1); // Düz uçuş kilidi
+  let flightDir = new THREE.Vector3(0, 0, -1);
   let pcActive = false, yaw = 0, pitch = 0.24, dragLook = false, lastMX = 0, lastMY = 0, snapCooldown = 0;
   const keys = {};
 
@@ -679,7 +674,6 @@ try {
     if (webCooldown > 0) return;
     webCooldown = 0.35;
     if (webActive) {
-      // İkinci kez basınca bilekten bırak ve DÜZ fırlat (zikzak yok!)
       webActive = false; webSlot = null; webStrand.visible = false; webDot.visible = false;
       const speed = vel.length();
       if (speed > 6) {
@@ -698,7 +692,6 @@ try {
   }
 
   function nearWallCheck() {
-    // Duvara çok yapışık DEĞİL: 2.8m rahat mesafeden tırmanma algılar (motion sickness önler)
     const reach = 2.8;
     for (let i = 0; i < colliders.length; i++) {
       const c = colliders[i]; if (!c.isRoof) continue;
@@ -710,7 +703,6 @@ try {
     return false;
   }
 
-  // === GİRİŞLER (PC) ===
   window.addEventListener('keydown', (e) => {
     keys[e.code] = true;
     if (e.code === 'KeyR') resetPlayer();
@@ -737,7 +729,6 @@ try {
   });
   renderer.domElement.addEventListener('contextmenu', (e) => e.preventDefault());
 
-  // === WEBXR ===
   let xrSupported = false;
   if ('xr' in navigator) {
     navigator.xr.isSessionSupported('immersive-vr').then((ok) => {
@@ -775,7 +766,6 @@ try {
     renderer.setSize(window.innerWidth, window.innerHeight);
   });
 
-  // === ANA DÖNGÜ ===
   const clock = new THREE.Clock();
   const _fwd = new THREE.Vector3(), _right = new THREE.Vector3(), _move = new THREE.Vector3(), _posTmp = new THREE.Vector3();
   let tAccum = 0;
@@ -825,7 +815,6 @@ try {
           }
         }
 
-        // Toggle: Thwip/Tetik'e yeni basıldıysa ağı at veya bırak!
         if (thwipNow && !slot.prevThwip) {
           const nz = res.tracked ? slot.handVisual.nozzle : slot.ctrlVisual.nozzle;
           nz.getWorldPosition(_nozzleWorld);
@@ -836,12 +825,9 @@ try {
 
         if (fistNow) {
           fistCount++;
-          // Duvar tırmanışı: yumruk yapıp elini aşağı çek -> yukarı çık
           if (slot.velY < -0.35) climbPull += (-slot.velY);
         }
-        // Yerde el sallayarak yürüme (makul hız limiti)
         if (onGround && slot.speedSwing > 0.45 && slot.speedSwing < 4.5) swingWalk += slot.speedSwing;
-        // Yukarı iterek zıplama
         if (onGround && slot.velY > 1.55) jumpPush = true;
       });
       if (webActive && webSlot) activeNozzleObj = webSlot.isHandTracked ? webSlot.handVisual.nozzle : webSlot.ctrlVisual.nozzle;
@@ -863,14 +849,12 @@ try {
     if (_fwd.lengthSq() > 0.0001) _fwd.normalize();
     _right.crossVectors(_fwd, _vUp).normalize();
 
-    // 1. El sallayarak yürüme (dengeli hız, aşırı hızlı değil!)
     if (onGround && swingWalk > 0.5) {
       const walkSpeed = Math.min(9.5, swingWalk * 2.1);
       vel.x = THREE.MathUtils.lerp(vel.x, _fwd.x * walkSpeed, dt * 6);
       vel.z = THREE.MathUtils.lerp(vel.z, _fwd.z * walkSpeed, dt * 6);
     }
 
-    // Normal analog/klavye hareketi
     _move.set(0, 0, 0).addScaledVector(_fwd, -moveZ).addScaledVector(_right, moveX);
     if (_move.lengthSq() > 0.001) {
       _move.normalize();
@@ -878,10 +862,8 @@ try {
       vel.z += _move.z * (onGround ? 24 : 12) * dt;
     }
 
-    // 2. Yukarı iterek zıplama
     if (jumpPush) { vel.y = 16.5; onGround = false; }
 
-    // 3. Rahat mesafeli Duvar Tırmanışı (2.8m mesafeden, yumuşak)
     const wallNear = nearWallCheck();
     if (!webActive && wallNear && fistCount > 0 && climbPull > 0.2) {
       vel.y = Math.min(12, 4.5 + climbPull * 2.4);
@@ -890,13 +872,12 @@ try {
       vel.y -= 16.5 * dt;
     }
 
-    // 4. Bilekte asılı ağ + 1 veya 2 elle yumruk çekme + DÜZ uçuş
     if (webActive) {
       const playerRef = rig.position.clone().add(new THREE.Vector3(0, 1.4, 0));
       const toPlayer = playerRef.sub(webAnchor);
       const dist = toPlayer.length();
       if (fistCount > 0) {
-        const pullPower = fistCount >= 2 ? 56 : 36; // 2 elle daha güçlü!
+        const pullPower = fistCount >= 2 ? 56 : 36;
         webLen = Math.max(8, webLen - (fistCount >= 2 ? 48 : 32) * dt);
         const pullDir = toPlayer.clone().negate().normalize();
         vel.addScaledVector(pullDir, pullPower * dt);
@@ -907,7 +888,6 @@ try {
         if (radial > 0) vel.addScaledVector(n, -radial);
         rig.position.addScaledVector(n, -(dist - webLen) * 0.72);
       }
-      // Zikzak önleyici yanal sönümleme -> düz çizgide temiz uçuş
       const flatSpeed = Math.hypot(vel.x, vel.z);
       if (flatSpeed > 4) {
         const target = new THREE.Vector3(_fwd.x, 0, _fwd.z).normalize();
@@ -921,7 +901,6 @@ try {
     if (vel.length() > 58) vel.setLength(58);
     rig.position.addScaledVector(vel, dt);
 
-    // Çarpışma (Duvara çok yapışmamak için 2.1m güvenli tampon!)
     let floorY = 0; const radP = 2.1;
     for (let i = 0; i < colliders.length; i++) {
       const c = colliders[i];
