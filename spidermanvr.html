@@ -10,7 +10,7 @@ body{margin:0;overflow:hidden;background:#070b14;font-family:'Segoe UI',system-u
 canvas{position:fixed;inset:0;display:block;z-index:1}
 #err{display:none;position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:100;width:min(680px,94vw);background:rgba(160,22,30,.95);border:1px solid #ff8c92;border-radius:10px;padding:12px 16px;font-size:13px;line-height:1.4;white-space:pre-wrap}
 #ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(18,26,48,.76),rgba(5,8,16,.93));z-index:20}
-.card{width:min(550px,94vw);max-height:94vh;overflow:auto;padding:22px 24px;border-radius:16px;background:rgba(12,17,30,.98);border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 70px rgba(0,0,0,.65);text-align:center}
+.card{width:min(560px,94vw);max-height:94vh;overflow:auto;padding:22px 24px;border-radius:16px;background:rgba(12,17,30,.98);border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 70px rgba(0,0,0,.65);text-align:center}
 .badge{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(230,36,41,.22);border:1px solid rgba(230,36,41,.5);color:#ff868a;font-size:11px;font-weight:700;letter-spacing:1.2px;margin-bottom:10px}
 h1{margin:0 0 8px;font-size:24px;line-height:1.2}h1 span{color:#ff474d}
 .sub{margin:0 0 14px;color:#b7c4dd;font-size:13px;line-height:1.45}
@@ -29,22 +29,22 @@ button:hover{transform:translateY(-1px)}
 <body>
 <div id="err"></div>
 <div id="cross"></div>
-<div id="hud">Hız: <b id="sp">0</b> km/s | Yükseklik: <b id="al">0</b> m | Ağ: <b id="wb">Hazır (1. Basış: Tut)</b><br>Sol Tık: 1. Basış Tut / 2. Basış Fırlat • Shift: Çek • W/A/S/D: Hareket • R: Başlangıç</div>
+<div id="hud">Hız: <b id="sp">0</b> km/s | Yükseklik: <b id="al">0</b> m | Ağ: <b id="wb">Hazır (1. Basış: Tut)</b><br>Sol Tık: 1. Basış Tut / 2. Basış Fırlat • Shift: Çek • W/A/S/D: Yürü • Boşluk: Zıpla • R: Başlangıç</div>
 <div id="ov">
   <div class="card">
-    <div class="badge">MANHATTAN WEBXR</div>
+    <div class="badge">MANHATTAN WEBXR • ALL QUEST</div>
     <h1>Spider-Man <span>VR &amp; PC</span></h1>
-    <p class="sub">TASM eldivenleri, nişan önizlemesi, iki elle ağ, iki basışta fırlatma, düz uçuş ve rahat tırmanış.</p>
+    <p class="sub">Quest 2 / 3 / 3S / Pro uyumlu. Gerçek nişan noktası, iki basışta bilek ağı, TASM eldivenleri ve yüksek Manhattan.</p>
     <div id="status">Hazır!</div>
     <div class="row">
-      <button id="vrBtn" disabled>QUEST 3S VR BAŞLAT</button>
+      <button id="vrBtn" disabled>META QUEST VR BAŞLAT</button>
       <button id="pcBtn">PC MODUNDA OYNA</button>
     </div>
     <div class="keys">
-      <b>İki Basışlı Ağ:</b> 1. Thwip/Tetik/Sol Tık = bilekte asılı &amp; nişan • 2. Thwip/Tetik/Sol Tık = fırlat/bırak<br>
+      <b>İki Basışlı Ağ:</b> 1. Thwip/Tetik/Sol Tık = işaretli noktaya tutun • 2. Thwip/Tetik/Sol Tık = fırlat/bırak<br>
       <b>Ağ Çekme:</b> 1 veya 2 el yumruk (veya Grip / Shift) = kendine çek<br>
-      <b>Duvar Tırmanışı:</b> Bina yanında yumruk yapıp elini aşağı çek<br>
-      <b>Yürü / Zıpla:</b> Yerde kollarını salla = yürü • Ellerini yukarı it = zıpla
+      <b>Yürüme &amp; Zıplama:</b> Sol çubuk (veya W/A/S/D) = yürü • A/X tuşu (veya Boşluk) = zıpla • R = sıfırla<br>
+      <b>Duvar Tırmanışı:</b> Bina yanında yumruk yapıp elini aşağı çek
     </div>
   </div>
 </div>
@@ -117,7 +117,6 @@ try {
   rim.position.set(-220, 140, -180);
   scene.add(rim);
 
-  // Doku üreticileri
   function makeRoadTileTexture() {
     const c = document.createElement('canvas');
     c.width = c.height = 1024;
@@ -218,26 +217,19 @@ try {
     return t;
   }
 
-  // The Amazing Spider-Man tarzı kabartmalı ağ desenli eldiven dokusu
   function makeTASMGloveTex() {
     const c = document.createElement('canvas');
     c.width = c.height = 512;
     const x = c.getContext('2d');
     const g = x.createRadialGradient(256, 235, 20, 256, 256, 370);
-    g.addColorStop(0, '#ef232a');
-    g.addColorStop(0.68, '#c21218');
-    g.addColorStop(1, '#7c080d');
+    g.addColorStop(0, '#ef232a'); g.addColorStop(0.68, '#c21218'); g.addColorStop(1, '#7c080d');
     x.fillStyle = g; x.fillRect(0, 0, 512, 512);
-
-    // TASM eldivenindeki ince geometrik/petek ağ çizgileri
     x.strokeStyle = 'rgba(20, 14, 18, 0.88)';
     x.lineWidth = 4.2;
     for (let a = 0; a < 12; a++) {
       const ang = (a / 12) * Math.PI * 2;
-      x.beginPath();
-      x.moveTo(256, 255);
-      x.lineTo(256 + Math.cos(ang) * 420, 255 + Math.sin(ang) * 420);
-      x.stroke();
+      x.beginPath(); x.moveTo(256, 255);
+      x.lineTo(256 + Math.cos(ang) * 420, 255 + Math.sin(ang) * 420); x.stroke();
     }
     for (let rad = 36; rad <= 390; rad += 42) {
       x.beginPath();
@@ -250,16 +242,6 @@ try {
         x.quadraticCurveTo(cx, cy, ex, ey);
       }
       x.closePath(); x.stroke();
-    }
-    // Ağ kesişim noktalarına ince TASM vurgu noktaları
-    x.fillStyle = 'rgba(255, 130, 135, 0.35)';
-    for (let rad = 78; rad <= 330; rad += 84) {
-      for (let a = 0; a < 12; a++) {
-        const ang = (a / 12) * Math.PI * 2;
-        x.beginPath();
-        x.arc(256 + Math.cos(ang) * rad, 255 + Math.sin(ang) * rad, 2.5, 0, Math.PI * 2);
-        x.fill();
-      }
     }
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
@@ -327,8 +309,12 @@ try {
   const beacons = [];
   const colliders = [];
 
-  function addBoxCollider(cx, cz, w, d, topY, isRoof = true) {
-    colliders.push({ minX: cx - w / 2, maxX: cx + w / 2, minZ: cz - d / 2, maxZ: cz + d / 2, topY, isRoof });
+  function addBoxCollider(cx, cz, w, d, bottomY, topY, isRoof = true) {
+    colliders.push({
+      minX: cx - w / 2, maxX: cx + w / 2,
+      minZ: cz - d / 2, maxZ: cz + d / 2,
+      bottomY, topY, isRoof
+    });
   }
 
   function makeTree(x, y, z, scale = 1) {
@@ -351,21 +337,21 @@ try {
 
     const podium = new THREE.Mesh(new THREE.BoxGeometry(54, 52, 42), avGlassMat);
     podium.position.set(0, 26.2, -1); grp.add(podium);
-    addBoxCollider(0, -1, 54, 42, 52.2, true);
+    addBoxCollider(0, -1, 54, 42, 0.35, 52.2, true);
 
     const shaftShape = new THREE.Shape();
     shaftShape.moveTo(-22, 52); shaftShape.lineTo(20, 52); shaftShape.lineTo(16, 212); shaftShape.lineTo(-18, 212); shaftShape.closePath();
     const shaftGeo = new THREE.ExtrudeGeometry(shaftShape, { depth: 46, bevelEnabled: true, bevelThickness: 1.2, bevelSize: 1.0, bevelSegments: 2 });
     shaftGeo.translate(0, 0, -23); shaftGeo.rotateY(-Math.PI / 2);
     grp.add(new THREE.Mesh(shaftGeo, [avCrestMat, steelDarkMat]));
-    addBoxCollider(0, -1, 48, 36, 212, true);
+    addBoxCollider(0, -1, 48, 36, 52.2, 212, true);
 
     const padShape = new THREE.Shape();
     padShape.moveTo(-21, 9); padShape.lineTo(21, 9); padShape.lineTo(21, 24); padShape.absarc(0, 24, 21, 0, Math.PI, false); padShape.closePath();
     const padGeo = new THREE.ExtrudeGeometry(padShape, { depth: 6, bevelEnabled: true, bevelThickness: 0.7, bevelSize: 0.6, bevelSegments: 2 });
     padGeo.rotateX(Math.PI / 2); padGeo.translate(0, 213, 0);
     grp.add(new THREE.Mesh(padGeo, steelSilverMat));
-    addBoxCollider(0, 26, 40, 34, 213.4, true);
+    addBoxCollider(0, 26, 40, 34, 207, 213.4, true);
 
     const padDisc = new THREE.Mesh(new THREE.CylinderGeometry(16.5, 16.5, 0.3, 36), new THREE.MeshStandardMaterial({ map: makePadTex(), roughness: 0.6, metalness: 0.35 }));
     padDisc.position.set(0, 213.45, 25); grp.add(padDisc);
@@ -375,7 +361,7 @@ try {
     const crestGeo = new THREE.ExtrudeGeometry(crestShape, { depth: 38, bevelEnabled: true, bevelThickness: 1.0, bevelSize: 0.8, bevelSegments: 2 });
     crestGeo.translate(0, 0, -19); crestGeo.rotateY(-Math.PI / 2);
     grp.add(new THREE.Mesh(crestGeo, [avCrestMat, steelDarkMat]));
-    addBoxCollider(0, -4, 40, 28, 326, true);
+    addBoxCollider(0, -4, 40, 28, 212, 326, true);
 
     const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 1.15, 36, 8), steelSilverMat);
     spire.position.set(-9, 344, -9); grp.add(spire);
@@ -416,7 +402,7 @@ try {
       );
       baseTop.position.set(cx, CURB_H / 2, cz);
       scene.add(baseTop);
-      addBoxCollider(cx, cz, BLOCK_W, BLOCK_W, CURB_H, false);
+      addBoxCollider(cx, cz, BLOCK_W, BLOCK_W, 0, CURB_H, false);
 
       if (isAvengers) { buildAvengersTower(); continue; }
       if (isPlaza) {
@@ -427,7 +413,7 @@ try {
         const h = 48;
         const m = new THREE.Mesh(new THREE.BoxGeometry(46, h, 46), bldgMats[0]);
         m.position.set(cx, CURB_H + h / 2, cz); scene.add(m);
-        addBoxCollider(cx, cz, 46, 46, CURB_H + h, true);
+        addBoxCollider(cx, cz, 46, 46, CURB_H, CURB_H + h, true);
         continue;
       }
 
@@ -446,14 +432,14 @@ try {
         t3.position.set(cx, CURB_H + baseH * 0.95 + baseH * 0.075, cz); scene.add(t3);
         const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.85, 34, 6), steelSilverMat);
         sp.position.set(cx, CURB_H + baseH * 1.1 + 17, cz); scene.add(sp);
-        addBoxCollider(cx, cz, bw, bd, CURB_H + baseH * 0.95, true);
+        addBoxCollider(cx, cz, bw, bd, CURB_H, CURB_H + baseH * 0.95, true);
       } else if (style === 1) {
         const r = rand(18, 23);
         const cyl = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.9, r, baseH, 16), mat);
         cyl.position.set(cx, CURB_H + baseH / 2, cz); scene.add(cyl);
         const crown = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.6, r * 0.9, 18, 16), steelSilverMat);
         crown.position.set(cx, CURB_H + baseH + 9, cz); scene.add(crown);
-        addBoxCollider(cx, cz, r * 1.9, r * 1.9, CURB_H + baseH, true);
+        addBoxCollider(cx, cz, r * 1.9, r * 1.9, CURB_H, CURB_H + baseH, true);
       } else if (style === 2) {
         const tw = 22, td = 36, h = baseH * 0.95;
         [-14, 14].forEach((ox) => {
@@ -462,7 +448,7 @@ try {
         });
         const bridge = new THREE.Mesh(new THREE.BoxGeometry(10, 6, 12), steelSilverMat);
         bridge.position.set(cx, CURB_H + h * 0.65, cz); scene.add(bridge);
-        addBoxCollider(cx, cz, 48, td, CURB_H + h, true);
+        addBoxCollider(cx, cz, 48, td, CURB_H, CURB_H + h, true);
       } else if (style === 3) {
         const bw = rand(36, 46), bd = rand(36, 46);
         const body = new THREE.Mesh(new THREE.BoxGeometry(bw, baseH * 0.85, bd), mat);
@@ -470,14 +456,14 @@ try {
         const pyr = new THREE.Mesh(new THREE.ConeGeometry(bw * 0.65, 38, 4), steelDarkMat);
         pyr.rotation.y = Math.PI / 4;
         pyr.position.set(cx, CURB_H + baseH * 0.85 + 19, cz); scene.add(pyr);
-        addBoxCollider(cx, cz, bw, bd, CURB_H + baseH * 0.85, true);
+        addBoxCollider(cx, cz, bw, bd, CURB_H, CURB_H + baseH * 0.85, true);
       } else {
         const r = rand(20, 25);
         const hex = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.78, r, baseH * 1.05, 6), mat);
         hex.position.set(cx, CURB_H + baseH * 0.525, cz); scene.add(hex);
         const cap = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.45, r * 0.78, 16, 6), roofMat);
         cap.position.set(cx, CURB_H + baseH * 1.05 + 8, cz); scene.add(cap);
-        addBoxCollider(cx, cz, r * 1.85, r * 1.85, CURB_H + baseH * 1.05, true);
+        addBoxCollider(cx, cz, r * 1.85, r * 1.85, CURB_H, CURB_H + baseH * 1.05, true);
       }
     }
   }
@@ -494,7 +480,6 @@ try {
     const root = new THREE.Group(), hand = new THREE.Group();
     root.add(hand);
 
-    // TASM eldiven gövdesi: üstte kabartmalı ağlı kırmızı, yanlarda ve avuç içinde derin mavi panel
     const palmTop = new THREE.Mesh(new THREE.BoxGeometry(0.088, 0.014, 0.094), tasmWebMat);
     palmTop.position.set(0, 0.008, -0.025);
     const palmBottom = new THREE.Mesh(new THREE.BoxGeometry(0.084, 0.015, 0.090), tasmBlueMat);
@@ -503,7 +488,6 @@ try {
     palmPad.position.set(0, -0.016, -0.024);
     hand.add(palmTop, palmBottom, palmPad);
 
-    // TASM bilek web-shooter kapsülü + nişan ucu
     const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.039, 0.036, 0.062, 14), tasmBlueMat);
     cuff.rotation.x = Math.PI / 2; cuff.position.set(0, 0, 0.052);
     const shooter = new THREE.Mesh(new THREE.BoxGeometry(0.034, 0.016, 0.044), shooterMetalMat);
@@ -628,32 +612,37 @@ try {
     return { tracked: true, pose };
   }
 
-  // === İKİ EL BAĞIMSIZ AĞ, NİŞAN ÖNİZLEMESİ VE İNCE GERÇEKÇİ AĞ ===
+  // === İNCE AĞ & SADECE BİNA ÜZERİNDEKİ NİŞAN SİMGESİ (ÇUBUK YOK) ===
   const thinWebMat = new THREE.MeshStandardMaterial({ color: 0xf5f8ff, roughness: 0.45, metalness: 0.05 });
-  const aimLineMat = new THREE.MeshBasicMaterial({ color: 0x6ce5ff, transparent: true, opacity: 0.55 });
-  const aimRingMat = new THREE.MeshBasicMaterial({ color: 0x6ce5ff, transparent: true, opacity: 0.85 });
+  const aimOuterRingMat = new THREE.MeshBasicMaterial({ color: 0x6ce5ff, side: THREE.DoubleSide, transparent: true, opacity: 0.92 });
+  const aimCenterDotMat = new THREE.MeshBasicMaterial({ color: 0xff4b54, side: THREE.DoubleSide });
   const anchorNodeMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.35 });
 
   function makeHandWebRig() {
     const strand = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 1, 6), thinWebMat);
     strand.visible = false;
-    const aimBeam = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0045, 1, 5), aimLineMat);
-    aimBeam.visible = false;
-    const aimReticle = new THREE.Mesh(new THREE.RingGeometry(0.32, 0.52, 20), aimRingMat);
-    aimReticle.visible = false;
+
+    // Binanın yüzeyine yapışan nişan simgesi (dış halka + iç nokta)
+    const aimMarker = new THREE.Group();
+    aimMarker.visible = false;
+    const outerRing = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.85, 24), aimOuterRingMat);
+    const centerDot = new THREE.Mesh(new THREE.CircleGeometry(0.22, 16), aimCenterDotMat);
+    centerDot.position.z = 0.02;
+    aimMarker.add(outerRing, centerDot);
+
     const webAnchorNode = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 8), anchorNodeMat);
     webAnchorNode.visible = false;
-    scene.add(strand, aimBeam, aimReticle, webAnchorNode);
+    scene.add(strand, aimMarker, webAnchorNode);
     return {
       attached: false,
       anchor: new THREE.Vector3(),
       aimPoint: new THREE.Vector3(),
+      aimNormal: new THREE.Vector3(0, 0, 1),
       hasAim: false,
       len: 35,
       cooldown: 0,
       strand,
-      aimBeam,
-      aimReticle,
+      aimMarker,
       webAnchorNode
     };
   }
@@ -666,7 +655,7 @@ try {
       handVisual: createTrackedSpiderHandVisual(vrHand),
       web: makeHandWebRig(),
       isHandTracked: false, trigger: false, squeeze: false, gamepad: null,
-      pose: 'idle', prevThwip: false, lastLocalY: null, velY: 0, speedSwing: 0
+      pose: 'idle', prevThwip: false, prevJumpBtn: false, lastLocalY: null, velY: 0
     };
     grip.add(slot.ctrlVisual.root);
     ctrl.addEventListener('connected', (ev) => {
@@ -713,29 +702,54 @@ try {
   }
   resetPlayer();
 
-  const _hitP = new THREE.Vector3(), _nozzleWorld = new THREE.Vector3(), _tmpDir = new THREE.Vector3();
-  function findAnchor(origin, dir) {
-    let best = null, bestScore = Infinity;
+  // Gerçek ışın-kutu kesişimi: tam nişan aldığın bina yüzeyindeki noktayı ve yüzey normalini bulur
+  const _hitPt = new THREE.Vector3(), _hitNorm = new THREE.Vector3(), _nozzleWorld = new THREE.Vector3(), _tmpDir = new THREE.Vector3();
+  function raycastBuildings(origin, dir, maxDist = 260) {
+    const dx = dir.x, dy = dir.y, dz = dir.z;
+    const invX = Math.abs(dx) > 1e-6 ? 1 / dx : 1e9;
+    const invY = Math.abs(dy) > 1e-6 ? 1 / dy : 1e9;
+    const invZ = Math.abs(dz) > 1e-6 ? 1 / dz : 1e9;
+
+    let closestT = maxDist;
+    let found = false;
+
     for (let i = 0; i < colliders.length; i++) {
-      const c = colliders[i]; if (!c.isRoof || c.topY < 16) continue;
-      const nx = Math.max(c.minX, Math.min(origin.x, c.maxX));
-      const nz = Math.max(c.minZ, Math.min(origin.z, c.maxZ));
-      const ny = Math.max(12, Math.min(origin.y + 42, c.topY - 2));
-      const dx = nx - origin.x, dy = ny - origin.y, dz = nz - origin.z, dist = Math.hypot(dx, dy, dz);
-      if (dist < 12 || dist > 240) continue;
-      const dot = (dx * dir.x + dy * dir.y + dz * dir.z) / dist;
-      if (dot < 0.22) continue;
-      const score = dist * (1.28 - dot * 0.95);
-      if (score < bestScore) { bestScore = score; _hitP.set(nx, ny, nz); best = _hitP.clone(); }
+      const c = colliders[i];
+      if (!c.isRoof || c.topY <= c.bottomY) continue;
+
+      const t1 = (c.minX - origin.x) * invX;
+      const t2 = (c.maxX - origin.x) * invX;
+      const t3 = (c.bottomY - origin.y) * invY;
+      const t4 = (c.topY - origin.y) * invY;
+      const t5 = (c.minZ - origin.z) * invZ;
+      const t6 = (c.maxZ - origin.z) * invZ;
+
+      const tmin = Math.max(Math.min(t1, t2), Math.min(t3, t4), Math.min(t5, t6));
+      const tmax = Math.min(Math.max(t1, t2), Math.max(t3, t4), Math.max(t5, t6));
+
+      if (tmax < 0 || tmin > tmax) continue;
+      const tHit = tmin >= 0 ? tmin : tmax;
+      if (tHit > 1.5 && tHit < closestT) {
+        closestT = tHit;
+        found = true;
+        _hitPt.set(origin.x + dx * tHit, origin.y + dy * tHit, origin.z + dz * tHit);
+        if (tmin >= 0) {
+          if (tmin === Math.min(t1, t2)) _hitNorm.set(t1 < t2 ? -1 : 1, 0, 0);
+          else if (tmin === Math.min(t3, t4)) _hitNorm.set(0, t3 < t4 ? -1 : 1, 0);
+          else _hitNorm.set(0, 0, t5 < t6 ? -1 : 1);
+        } else {
+          _hitNorm.set(-dx, -dy, -dz).normalize();
+        }
+      }
     }
-    return best;
+
+    if (!found) return null;
+    return { point: _hitPt.clone(), normal: _hitNorm.clone() };
   }
 
-  // Miles Morales / Peter B. Parker mantığı:
-  // 1. basış = bilekte asılı kalsın (nişanla tuttur), 2. basış = fırlatıp bırak!
   function pressWebToggle(wRig, origin, dir) {
     if (wRig.cooldown > 0) return;
-    wRig.cooldown = 0.28;
+    wRig.cooldown = 0.25;
     if (wRig.attached) {
       clearHandWeb(wRig);
       const speed = vel.length();
@@ -746,36 +760,32 @@ try {
       }
       return;
     }
-    const target = wRig.hasAim ? wRig.aimPoint.clone() : findAnchor(origin, dir);
-    if (!target) return;
+    const hit = raycastBuildings(origin, dir, 260);
+    if (!hit) return;
     wRig.attached = true;
-    wRig.anchor.copy(target);
-    wRig.len = Math.max(10, Math.min(190, origin.distanceTo(target)));
+    wRig.anchor.copy(hit.point);
+    wRig.len = Math.max(8, Math.min(200, origin.distanceTo(hit.point)));
     wRig.strand.visible = true;
     wRig.webAnchorNode.visible = true;
-    wRig.webAnchorNode.position.copy(target);
+    wRig.webAnchorNode.position.copy(hit.point);
   }
 
   function updateAimAndWebVisuals(wRig, nozzleObj, origin, dir) {
     nozzleObj.getWorldPosition(origin);
-    const anchorTarget = findAnchor(origin, dir);
-    if (anchorTarget) {
+    const hit = raycastBuildings(origin, dir, 260);
+    if (hit) {
       wRig.hasAim = true;
-      wRig.aimPoint.copy(anchorTarget);
-      wRig.aimBeam.visible = true;
-      _vDir.subVectors(wRig.aimPoint, origin);
-      _vMid.addVectors(origin, wRig.aimPoint).multiplyScalar(0.5);
-      wRig.aimBeam.position.copy(_vMid);
-      wRig.aimBeam.scale.set(1, Math.max(0.1, _vDir.length()), 1);
-      wRig.aimBeam.quaternion.setFromUnitVectors(_vUp, _vDir.normalize());
-
-      wRig.aimReticle.visible = true;
-      wRig.aimReticle.position.copy(wRig.aimPoint);
-      wRig.aimReticle.lookAt(camera.position);
+      wRig.aimPoint.copy(hit.point);
+      wRig.aimNormal.copy(hit.normal);
+      wRig.aimMarker.visible = true;
+      wRig.aimMarker.position.copy(hit.point).addScaledVector(hit.normal, 0.08);
+      const lookTarget = wRig.aimMarker.position.clone().add(hit.normal);
+      wRig.aimMarker.lookAt(lookTarget);
+      const distScale = Math.max(0.75, Math.min(2.6, origin.distanceTo(hit.point) * 0.025));
+      wRig.aimMarker.scale.setScalar(distScale);
     } else {
       wRig.hasAim = false;
-      wRig.aimBeam.visible = false;
-      wRig.aimReticle.visible = false;
+      wRig.aimMarker.visible = false;
     }
 
     if (wRig.attached) {
@@ -784,12 +794,14 @@ try {
       _vMid.addVectors(origin, wRig.anchor).multiplyScalar(0.5);
       wRig.strand.visible = true;
       wRig.strand.position.copy(_vMid);
-      // Gerçekçi ince ağ: gerginken ince, yaklaşınca hafif gevşek
       const slack = Math.max(0.7, Math.min(1.35, dist / Math.max(1, wRig.len)));
       wRig.strand.scale.set(slack, dist, slack);
       wRig.strand.quaternion.setFromUnitVectors(_vUp, _vDir.normalize());
       wRig.webAnchorNode.visible = true;
       wRig.webAnchorNode.position.copy(wRig.anchor);
+    } else {
+      wRig.strand.visible = false;
+      wRig.webAnchorNode.visible = false;
     }
   }
 
@@ -884,7 +896,7 @@ try {
       b.mat.color.setRGB(v, v * 0.14, v * 0.14);
     }
 
-    let fistCount = 0, climbPull = 0, swingWalk = 0, jumpPush = false;
+    let fistCount = 0, climbPull = 0, jumpTrigger = false;
     let moveX = 0, moveZ = 0;
     const attachedWebs = [];
 
@@ -899,10 +911,7 @@ try {
         const trackObj = res.tracked ? slot.handVisual.palm : slot.ctrl;
         _posTmp.copy(trackObj.position);
         const curY = _posTmp.y;
-        if (slot.lastLocalY !== null) {
-          slot.velY = (curY - slot.lastLocalY) / dt;
-          slot.speedSwing = Math.abs(slot.velY);
-        }
+        if (slot.lastLocalY !== null) slot.velY = (curY - slot.lastLocalY) / dt;
         slot.lastLocalY = curY;
 
         if (res.tracked) {
@@ -912,12 +921,17 @@ try {
           thwipNow = !!(slot.trigger || (slot.gamepad && slot.gamepad.buttons[0] && slot.gamepad.buttons[0].pressed));
           fistNow = !!(slot.squeeze || (slot.gamepad && slot.gamepad.buttons[1] && slot.gamepad.buttons[1].pressed));
           animateSpiderHand(slot.ctrlVisual, thwipNow ? 'thwip' : fistNow ? 'fist' : 'idle', dt);
-          if (slot.gamepad && slot.gamepad.axes && slot.gamepad.axes.length >= 4) {
-            const ax = slot.gamepad.axes[2], ay = slot.gamepad.axes[3];
-            if (slot.handedness === 'left') { moveX = ax; moveZ = ay; }
-            if (slot.handedness === 'right' && Math.abs(ax) > 0.65 && snapCooldown <= 0) {
-              rig.rotation.y -= Math.sign(ax) * THREE.MathUtils.degToRad(35); snapCooldown = 0.28;
+          if (slot.gamepad) {
+            if (slot.gamepad.axes && slot.gamepad.axes.length >= 4) {
+              const ax = slot.gamepad.axes[2], ay = slot.gamepad.axes[3];
+              if (slot.handedness === 'left') { moveX = ax; moveZ = ay; }
+              if (slot.handedness === 'right' && Math.abs(ax) > 0.65 && snapCooldown <= 0) {
+                rig.rotation.y -= Math.sign(ax) * THREE.MathUtils.degToRad(35); snapCooldown = 0.28;
+              }
             }
+            const jumpPressed = !!(slot.gamepad.buttons[4] && slot.gamepad.buttons[4].pressed);
+            if (jumpPressed && !slot.prevJumpBtn && onGround) jumpTrigger = true;
+            slot.prevJumpBtn = jumpPressed;
           }
         }
 
@@ -930,7 +944,6 @@ try {
         }
         updateAimAndWebVisuals(slot.web, nz, _nozzleWorld, _handAimDir);
 
-        // İki basışlı toggle: 1. basış bilekte tutar, 2. basış bırakır
         if (thwipNow && !slot.prevThwip) {
           pressWebToggle(slot.web, _nozzleWorld, _handAimDir);
         }
@@ -942,8 +955,6 @@ try {
           fistCount++;
           if (slot.velY < -0.35) climbPull += (-slot.velY);
         }
-        if (onGround && slot.speedSwing > 0.45 && slot.speedSwing < 4.5) swingWalk += slot.speedSwing;
-        if (onGround && slot.velY > 1.55) jumpPush = true;
       });
     } else if (pcActive) {
       pcRightWeb.cooldown = Math.max(0, pcRightWeb.cooldown - dt);
@@ -966,20 +977,15 @@ try {
     if (_fwd.lengthSq() > 0.0001) _fwd.normalize();
     _right.crossVectors(_fwd, _vUp).normalize();
 
-    if (onGround && swingWalk > 0.5) {
-      const walkSpeed = Math.min(9.5, swingWalk * 2.1);
-      vel.x = THREE.MathUtils.lerp(vel.x, _fwd.x * walkSpeed, dt * 6);
-      vel.z = THREE.MathUtils.lerp(vel.z, _fwd.z * walkSpeed, dt * 6);
-    }
-
+    // Sadece analog çubuk / klavye ile yürüme
     _move.set(0, 0, 0).addScaledVector(_fwd, -moveZ).addScaledVector(_right, moveX);
     if (_move.lengthSq() > 0.001) {
       _move.normalize();
-      vel.x += _move.x * (onGround ? 24 : 12) * dt;
-      vel.z += _move.z * (onGround ? 24 : 12) * dt;
+      vel.x += _move.x * (onGround ? 26 : 12) * dt;
+      vel.z += _move.z * (onGround ? 26 : 12) * dt;
     }
 
-    if (jumpPush) { vel.y = 16.5; onGround = false; }
+    if (jumpTrigger) { vel.y = 17; onGround = false; }
 
     const anyAttached = attachedWebs.length > 0;
     const wallNear = nearWallCheck();
@@ -990,7 +996,6 @@ try {
       vel.y -= 16.5 * dt;
     }
 
-    // Tek veya iki el bağlı ağ fiziği + 1 veya 2 elle yumruk çekme + düz uçuş
     if (anyAttached) {
       const playerRef = rig.position.clone().add(new THREE.Vector3(0, 1.4, 0));
       const webCount = attachedWebs.length;
